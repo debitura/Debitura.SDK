@@ -14,7 +14,7 @@
  *   node scripts/generate.mjs python
  */
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, copyFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
@@ -135,6 +135,21 @@ function generatePython() {
   patchSetupPy();
   // Ship the MIT license inside the sdist (referenced via license_files).
   copyLicense("python");
+  normalizePythonManifest();
+}
+
+// Rule: python/.openapi-generator/FILES never lists the per-model test stubs (test/test_*.py).
+// Why: openapi-generator writes a test stub only when it does not exist yet and lists it in FILES only on that
+//   run, so a fresh checkout and an existing one produced different manifests for the same spec. CI's generate
+//   workflow then saw a diff on every new model and failed trying to open a PR.
+// Breaks if: this filter is removed, or the generator is told to overwrite tests (then every run must list them).
+function normalizePythonManifest() {
+  const manifest = resolve(ROOT, "python/.openapi-generator/FILES");
+  if (!existsSync(manifest)) return;
+  const lines = readFileSync(manifest, "utf8").split("\n");
+  const kept = lines.filter((line) => !/^test\/test_.*\.py$/.test(line));
+  if (kept.length !== lines.length) writeFileSync(manifest, kept.join("\n"));
+  console.log(`Normalized python FILES manifest (${lines.length - kept.length} test-stub entries removed).`);
 }
 
 function patchPyProject() {
