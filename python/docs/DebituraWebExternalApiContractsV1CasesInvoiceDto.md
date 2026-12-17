@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **claim_type** | **str** | The type of claim for this case (e.g. \&quot;Unpaid Invoice\&quot;, \&quot;Loan Repayment\&quot;, \&quot;Breach of Contract\&quot;). Null if not set. | [optional] 
 **creditor_division_id** | **str** |  | [optional] 
 **debtor** | [**DebituraWebExternalApiContractsV1CasesDebtorDto**](DebituraWebExternalApiContractsV1CasesDebtorDto.md) |  | [optional] 
+**debtor_found_details** | [**DebituraDomainServicesCompanyLookupsDebtorFoundDetailsDto**](DebituraDomainServicesCompanyLookupsDebtorFoundDetailsDto.md) |  | [optional] 
 **collection_partner** | [**DebituraWebExternalApiContractsV1CasesCollectionPartnerDto**](DebituraWebExternalApiContractsV1CasesCollectionPartnerDto.md) |  | [optional] 
 **creditor** | [**DebituraWebExternalApiContractsV1CasesCreditorDto**](DebituraWebExternalApiContractsV1CasesCreditorDto.md) |  | [optional] 
 **bank_account** | [**DebituraWebExternalApiContractsV1CasesBankAccountDto**](DebituraWebExternalApiContractsV1CasesBankAccountDto.md) |  | [optional] 

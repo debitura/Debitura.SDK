@@ -18,6 +18,9 @@
 import type { DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine } from './debitura-domain-model-receiveables-invoice-economics-fee-line';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DebituraDomainServicesCompanyLookupsDebtorFoundDetailsDto } from './debitura-domain-services-company-lookups-debtor-found-details-dto';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DebituraWebExternalApiContractsV1CasesAssignedUserDto } from './debitura-web-external-api-contracts-v1-cases-assigned-user-dto';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -203,6 +206,12 @@ export interface DebituraWebExternalApiContractsV1CasesInvoiceDto {
      * @memberof DebituraWebExternalApiContractsV1CasesInvoiceDto
      */
     'debtor'?: DebituraWebExternalApiContractsV1CasesDebtorDto;
+    /**
+     * 
+     * @type {DebituraDomainServicesCompanyLookupsDebtorFoundDetailsDto}
+     * @memberof DebituraWebExternalApiContractsV1CasesInvoiceDto
+     */
+    'debtorFoundDetails'?: DebituraDomainServicesCompanyLookupsDebtorFoundDetailsDto;
     /**
      * 
      * @type {DebituraWebExternalApiContractsV1CasesCollectionPartnerDto}

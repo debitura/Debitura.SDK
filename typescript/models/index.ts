@@ -5,6 +5,8 @@ export * from './debitura-domain-model-webhooks-dtos-create-webhook-request';
 export * from './debitura-domain-model-webhooks-dtos-update-webhook-request';
 export * from './debitura-domain-model-webhooks-dtos-webhook-dto';
 export * from './debitura-domain-services-case-validation-case-validation-item-dto';
+export * from './debitura-domain-services-company-lookups-debtor-found-details-dto';
+export * from './debitura-domain-services-company-lookups-found-detail-dto';
 export * from './debitura-domain-services-leads-incumbent-quote-confirmation';
 export * from './debitura-web-external-api-contracts-v1-cases-admission-minimum-dto';
 export * from './debitura-web-external-api-contracts-v1-cases-advance-test-case-response';

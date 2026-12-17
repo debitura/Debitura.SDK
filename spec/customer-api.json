@@ -5982,6 +5982,81 @@
         },
         "additionalProperties": false
       },
+      "Debitura.Domain.Services.CompanyLookups.DebtorFoundDetailsDto": {
+        "type": "object",
+        "properties": {
+          "companyRegistrationNumber": {
+            "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+          },
+          "companyStatus": {
+            "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+          },
+          "website": {
+            "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+          },
+          "phone": {
+            "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+          },
+          "email": {
+            "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+          },
+          "contactPerson": {
+            "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+          },
+          "additionalEmails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+            },
+            "nullable": true
+          },
+          "additionalPhones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+            },
+            "nullable": true
+          },
+          "additionalContactPersons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.FoundDetailDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Debitura.Domain.Services.CompanyLookups.FoundDetailDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "certainty": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "foundAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "hoverText": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "Debitura.Domain.Services.Leads.IncumbentQuoteConfirmation": {
         "type": "object",
         "properties": {
@@ -6671,6 +6746,9 @@
           },
           "debtor": {
             "$ref": "#/components/schemas/Debitura.Web.ExternalApi.Contracts.V1.Cases.DebtorDto"
+          },
+          "debtorFoundDetails": {
+            "$ref": "#/components/schemas/Debitura.Domain.Services.CompanyLookups.DebtorFoundDetailsDto"
           },
           "collectionPartner": {
             "$ref": "#/components/schemas/Debitura.Web.ExternalApi.Contracts.V1.Cases.CollectionPartnerDto"
