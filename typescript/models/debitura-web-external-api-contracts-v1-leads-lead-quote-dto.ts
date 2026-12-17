@@ -122,5 +122,11 @@ export interface DebituraWebExternalApiContractsV1LeadsLeadQuoteDto {
      * @memberof DebituraWebExternalApiContractsV1LeadsLeadQuoteDto
      */
     'dateCreated'?: string;
+    /**
+     * Changes whenever a term shown to the person changes; send it with an accept or decline.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1LeadsLeadQuoteDto
+     */
+    'termsFingerprint'?: string | null;
 }
 

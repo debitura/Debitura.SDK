@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **country_id** | **int** |  | [optional] 
 **country_alpha2** | **str** |  | [optional] 
 **us_state_alpha2** | **str** |  | [optional] 
+**ineligibility_reason_code** | **str** | Admission refusal for this creditor and row. UnsupportedCountry or CreditorBlocked. | [optional] 
 **partners** | [**List[DebituraWebExternalCustomerAPIModelsCoveragesPartnerCoverageApiDTO]**](DebituraWebExternalCustomerAPIModelsCoveragesPartnerCoverageApiDTO.md) | Collection partners available for this jurisdiction. May be empty if no partners are assigned. May contain multiple partners if different conditions apply (e.g., B2B vs B2C). | [optional] 
 
 ## Example

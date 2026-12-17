@@ -5,6 +5,7 @@ All URIs are relative to *https://customer-api.debitura.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**coverage_check_eligibility_post**](CoverageApi.md#coverage_check_eligibility_post) | **POST** /coverage/check-eligibility | Check case eligibility and get assigned partner
+[**coverage_estimate_get**](CoverageApi.md#coverage_estimate_get) | **GET** /coverage/estimate | Estimate coverage for a claim (no API key)
 [**coverage_get**](CoverageApi.md#coverage_get) | **GET** /coverage | List all jurisdiction coverage
 [**coverage_id_get**](CoverageApi.md#coverage_id_get) | **GET** /coverage/{id} | Get jurisdiction coverage by ID
 [**coverage_search_get**](CoverageApi.md#coverage_search_get) | **GET** /coverage/search | [DEPRECATED] Search for jurisdiction coverage
@@ -95,6 +96,87 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Eligibility check completed |  -  |
 **400** | Invalid request (validation errors) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **coverage_estimate_get**
+> DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO coverage_estimate_get(country=country, state_name=state_name, jurisdiction_id=jurisdiction_id, debtor_type=debtor_type, amount=amount, currency_code=currency_code, days_overdue=days_overdue)
+
+Estimate coverage for a claim (no API key)
+
+**General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura's public pricing calculator. It does not apply your account's own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
+
+### Example
+
+
+```python
+import debitura_debt_collection
+from debitura_debt_collection.models.debitura_web_external_customer_api_models_coverages_coverage_estimate_api_dto import DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO
+from debitura_debt_collection.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://customer-api.debitura.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = debitura_debt_collection.Configuration(
+    host = "https://customer-api.debitura.com"
+)
+
+
+# Enter a context with an instance of the API client
+with debitura_debt_collection.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = debitura_debt_collection.CoverageApi(api_client)
+    country = 'country_example' # str | Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany'). (optional)
+    state_name = 'state_name_example' # str | State or region name, or a US two-letter state code. Needed when the country has several jurisdictions. (optional)
+    jurisdiction_id = 'jurisdiction_id_example' # str | Optional jurisdiction id; must agree with stateName when both are given. (optional)
+    debtor_type = 'debtor_type_example' # str | 'Company' or 'Private'. (optional)
+    amount = 'amount_example' # str | Optional positive claim amount. Requires currencyCode. (optional)
+    currency_code = 'currency_code_example' # str | ISO 4217 currency code (e.g. 'EUR', 'USD'). (optional)
+    days_overdue = 'days_overdue_example' # str | Optional whole days overdue (0–36500). Omit for the base fee. (optional)
+
+    try:
+        # Estimate coverage for a claim (no API key)
+        api_response = api_instance.coverage_estimate_get(country=country, state_name=state_name, jurisdiction_id=jurisdiction_id, debtor_type=debtor_type, amount=amount, currency_code=currency_code, days_overdue=days_overdue)
+        print("The response of CoverageApi->coverage_estimate_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CoverageApi->coverage_estimate_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **country** | **str**| Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. &#39;DE&#39;, &#39;DEU&#39;, &#39;Germany&#39;). | [optional] 
+ **state_name** | **str**| State or region name, or a US two-letter state code. Needed when the country has several jurisdictions. | [optional] 
+ **jurisdiction_id** | **str**| Optional jurisdiction id; must agree with stateName when both are given. | [optional] 
+ **debtor_type** | **str**| &#39;Company&#39; or &#39;Private&#39;. | [optional] 
+ **amount** | **str**| Optional positive claim amount. Requires currencyCode. | [optional] 
+ **currency_code** | **str**| ISO 4217 currency code (e.g. &#39;EUR&#39;, &#39;USD&#39;). | [optional] 
+ **days_overdue** | **str**| Optional whole days overdue (0–36500). Omit for the base fee. | [optional] 
+
+### Return type
+
+[**DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO**](DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Estimate returned |  -  |
+**400** | Invalid input |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

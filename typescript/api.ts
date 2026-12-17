@@ -20,6 +20,7 @@ export * from './api/coverage-api';
 export * from './api/divisions-api';
 export * from './api/me-api';
 export * from './api/payments-api';
+export * from './api/quote-decisions-api';
 export * from './api/tasks-api';
 export * from './api/test-cases-api';
 export * from './api/test-webhooks-api';

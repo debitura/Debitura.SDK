@@ -50,5 +50,11 @@ export interface DebituraWebExternalCustomerAPIModelsCoveragesCollectionContract
      * @memberof DebituraWebExternalCustomerAPIModelsCoveragesCollectionContractStatusApiDTO
      */
     'solutionUrl'?: string | null;
+    /**
+     * One administrator link for all pending debt collection agreements. Null when no signatures are due.
+     * @type {string}
+     * @memberof DebituraWebExternalCustomerAPIModelsCoveragesCollectionContractStatusApiDTO
+     */
+    'combinedSigningUrl'?: string | null;
 }
 

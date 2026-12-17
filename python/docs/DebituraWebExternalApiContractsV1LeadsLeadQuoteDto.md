@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **offer_nature** | **str** | Whether declining stops the case (Recommendation / Required). v1: display only. Null &#x3D; unspecified. | [optional] 
 **currency** | **str** |  | 
 **date_created** | **datetime** |  | [optional] 
+**terms_fingerprint** | **str** | Changes whenever a term shown to the person changes; send it with an accept or decline. | [optional] 
 
 ## Example
 

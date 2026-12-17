@@ -20,6 +20,10 @@ Name | Type | Description | Notes
 **full_quote_link** | **str** |  | [optional] 
 **date_created** | **datetime** |  | [optional] 
 **date_updated** | **datetime** |  | [optional] 
+**phase** | **str** | The case phase this quote offers to work in (Pre-legal / Legal / Enforcement). Null &#x3D; unspecified. | [optional] 
+**offer_nature** | **str** | Recommendation or Required: declining a Required legal quote pauses the case. Null &#x3D; unspecified. | [optional] 
+**terms_fingerprint** | **str** | Changes whenever a term shown to the person changes; send it with an accept or decline. | [optional] 
+**decision** | [**DebituraWebExternalApiContractsV1LeadsQuoteDecisionDto**](DebituraWebExternalApiContractsV1LeadsQuoteDecisionDto.md) |  | [optional] 
 
 ## Example
 

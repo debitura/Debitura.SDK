@@ -45,7 +45,8 @@ class DebituraWebExternalApiContractsV1LeadsLeadQuoteDto(BaseModel):
     offer_nature: Optional[StrictStr] = Field(default=None, description="Whether declining stops the case (Recommendation / Required). v1: display only. Null = unspecified.", alias="offerNature")
     currency: Optional[StrictStr]
     date_created: Optional[datetime] = Field(default=None, alias="dateCreated")
-    __properties: ClassVar[List[str]] = ["quoteId", "quoteRequestId", "partnerId", "partnerName", "status", "agreementType", "hourlyRate", "hourlyEstimated", "flatFeeEstimate", "successFee", "hybridEstimate", "proposedSolution", "partnerWhyUsSection", "phase", "offerNature", "currency", "dateCreated"]
+    terms_fingerprint: Optional[StrictStr] = Field(default=None, description="Changes whenever a term shown to the person changes; send it with an accept or decline.", alias="termsFingerprint")
+    __properties: ClassVar[List[str]] = ["quoteId", "quoteRequestId", "partnerId", "partnerName", "status", "agreementType", "hourlyRate", "hourlyEstimated", "flatFeeEstimate", "successFee", "hybridEstimate", "proposedSolution", "partnerWhyUsSection", "phase", "offerNature", "currency", "dateCreated", "termsFingerprint"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -151,6 +152,11 @@ class DebituraWebExternalApiContractsV1LeadsLeadQuoteDto(BaseModel):
         if self.currency is None and "currency" in self.model_fields_set:
             _dict['currency'] = None
 
+        # set to None if terms_fingerprint (nullable) is None
+        # and model_fields_set contains the field
+        if self.terms_fingerprint is None and "terms_fingerprint" in self.model_fields_set:
+            _dict['termsFingerprint'] = None
+
         return _dict
 
     @classmethod
@@ -179,7 +185,8 @@ class DebituraWebExternalApiContractsV1LeadsLeadQuoteDto(BaseModel):
             "phase": obj.get("phase"),
             "offerNature": obj.get("offerNature"),
             "currency": obj.get("currency"),
-            "dateCreated": obj.get("dateCreated")
+            "dateCreated": obj.get("dateCreated"),
+            "termsFingerprint": obj.get("termsFingerprint")
         })
         return _obj
 

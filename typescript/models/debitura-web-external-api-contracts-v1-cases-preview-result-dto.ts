@@ -39,7 +39,7 @@ import type { DebituraWebExternalApiContractsV1CasesSigningHandoffDto } from './
  */
 export interface DebituraWebExternalApiContractsV1CasesPreviewResultDto {
     /**
-     * Whether a collection partner is available and submit\'s monetary admission checks pass. If false, check IneligibilityReason for details.
+     * Whether a collection partner is available and the case admission checks pass. If false, check IneligibilityReason for details.
      * @type {boolean}
      * @memberof DebituraWebExternalApiContractsV1CasesPreviewResultDto
      */
@@ -51,7 +51,7 @@ export interface DebituraWebExternalApiContractsV1CasesPreviewResultDto {
      */
     'ineligibilityReason'?: string | null;
     /**
-     * Stable machine-readable reason, present whenever IneligibilityReason is One of: NoGeographicCoverage, AmountBelowMinimum, AmountAboveMaximum, DebtorTypeNotCovered, NotCoveredByPartnerRules, ExcludedForClient, EligibilityUndetermined.  Only NoGeographicCoverage means we have no partner in the jurisdiction. AmountBelowMinimum means the geography IS covered and only the claim amount fell short. EligibilityUndetermined is a transient failure on our side, not a statement about coverage — retry rather than telling the client their address is wrong.
+     * Stable machine-readable reason, present whenever IneligibilityReason is One of: NoGeographicCoverage, AmountBelowMinimum, AmountAboveMaximum, DebtorTypeNotCovered, NotCoveredByPartnerRules, ExcludedForClient, EligibilityUndetermined, UnsupportedCountry, CreditorBlocked.  Only NoGeographicCoverage means we have no partner in the jurisdiction. AmountBelowMinimum means the geography IS covered and only the claim amount fell short. EligibilityUndetermined is a transient failure on our side, not a statement about coverage — retry rather than telling the client their address is wrong.
      * @type {string}
      * @memberof DebituraWebExternalApiContractsV1CasesPreviewResultDto
      */

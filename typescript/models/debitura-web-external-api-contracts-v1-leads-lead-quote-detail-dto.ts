@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { DebituraWebExternalApiContractsV1LeadsLeadQuotePricingDto } from './debitura-web-external-api-contracts-v1-leads-lead-quote-pricing-dto';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { DebituraWebExternalApiContractsV1LeadsQuoteDecisionDto } from './debitura-web-external-api-contracts-v1-leads-quote-decision-dto';
 
 /**
  * V1 Lead Quote detail DTO for external customer APIs (detailed view)
@@ -107,5 +110,29 @@ export interface DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto {
      * @memberof DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto
      */
     'dateUpdated'?: string | null;
+    /**
+     * The case phase this quote offers to work in (Pre-legal / Legal / Enforcement). Null = unspecified.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto
+     */
+    'phase'?: string | null;
+    /**
+     * Recommendation or Required: declining a Required legal quote pauses the case. Null = unspecified.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto
+     */
+    'offerNature'?: string | null;
+    /**
+     * Changes whenever a term shown to the person changes; send it with an accept or decline.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto
+     */
+    'termsFingerprint'?: string | null;
+    /**
+     * 
+     * @type {DebituraWebExternalApiContractsV1LeadsQuoteDecisionDto}
+     * @memberof DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto
+     */
+    'decision'?: DebituraWebExternalApiContractsV1LeadsQuoteDecisionDto;
 }
 

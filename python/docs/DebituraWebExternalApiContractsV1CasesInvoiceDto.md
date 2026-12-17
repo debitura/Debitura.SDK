@@ -6,6 +6,7 @@ V1 Invoice DTO for external partner APIs
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**fee_lines** | [**List[DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine]**](DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine.md) |  | [optional] 
 **id** | **str** |  | [optional] 
 **date_created** | **datetime** |  | [optional] 
 **date_updated** | **datetime** |  | [optional] 
@@ -31,6 +32,7 @@ Name | Type | Description | Notes
 **claim_type** | **str** | The type of claim for this case (e.g. \&quot;Unpaid Invoice\&quot;, \&quot;Loan Repayment\&quot;, \&quot;Breach of Contract\&quot;). Null if not set. | [optional] 
 **creditor_division_id** | **str** |  | [optional] 
 **debtor** | [**DebituraWebExternalApiContractsV1CasesDebtorDto**](DebituraWebExternalApiContractsV1CasesDebtorDto.md) |  | [optional] 
+**debtor_found_details** | [**DebituraDomainServicesCompanyLookupsDebtorFoundDetailsDto**](DebituraDomainServicesCompanyLookupsDebtorFoundDetailsDto.md) |  | [optional] 
 **collection_partner** | [**DebituraWebExternalApiContractsV1CasesCollectionPartnerDto**](DebituraWebExternalApiContractsV1CasesCollectionPartnerDto.md) |  | [optional] 
 **creditor** | [**DebituraWebExternalApiContractsV1CasesCreditorDto**](DebituraWebExternalApiContractsV1CasesCreditorDto.md) |  | [optional] 
 **bank_account** | [**DebituraWebExternalApiContractsV1CasesBankAccountDto**](DebituraWebExternalApiContractsV1CasesBankAccountDto.md) |  | [optional] 
@@ -43,6 +45,7 @@ Name | Type | Description | Notes
 **validation** | [**DebituraWebExternalApiContractsV1CasesCaseValidationLeanDto**](DebituraWebExternalApiContractsV1CasesCaseValidationLeanDto.md) |  | [optional] 
 **assigned_user** | [**DebituraWebExternalApiContractsV1CasesAssignedUserDto**](DebituraWebExternalApiContractsV1CasesAssignedUserDto.md) |  | [optional] 
 **allocation_outstanding** | [**DebituraWebExternalApiContractsV1CasesInvoiceAllocationOutstandingDto**](DebituraWebExternalApiContractsV1CasesInvoiceAllocationOutstandingDto.md) |  | [optional] 
+**merged_into_case_id** | **str** | Additive field (never remove/rename existing fields, only add). For a case whose Lifecycle is &#x60;Merged&#x60;, the ID of the case it was merged into — payments and collection continue there. Filled on the Customer API&#39;s single-case reads (GET /cases/{id}, /cases/by-creditor-reference/{ref}, /cases/case-reference/{ref}); null for every other case, on list responses and on every other API that shares this contract. Announced by the &#x60;case.merged&#x60; webhook. | [optional] 
 
 ## Example
 

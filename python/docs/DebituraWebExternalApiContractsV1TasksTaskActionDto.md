@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **method** | **str** | HTTP method to use, e.g. &#x60;\&quot;POST\&quot;&#x60;. | [optional] 
 **path** | **str** | Path template for the resolving call, e.g. &#x60;\&quot;/cases/{caseId}/chats\&quot;&#x60;. Relative to the API&#39;s base URL. | [optional] 
+**kind** | **str** | What the call does: &#x60;reply&#x60;, &#x60;uploadFile&#x60;, &#x60;complete&#x60;, &#x60;skip&#x60;, &#x60;rate&#x60; or &#x60;answerValidationRequest&#x60;. | [optional] 
+**needs_person** | **bool** | True when only a signed-in person, through a connected assistant (MCP), may make the call. A plain API key gets &#x60;422 PersonRequired&#x60;. | [optional] 
+**needs_confirmation** | **bool** | True when the person must see and explicitly confirm terms before the call is made. | [optional] 
 
 ## Example
 

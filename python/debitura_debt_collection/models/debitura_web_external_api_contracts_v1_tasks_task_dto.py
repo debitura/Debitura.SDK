@@ -27,7 +27,7 @@ from typing_extensions import Self
 
 class DebituraWebExternalApiContractsV1TasksTaskDto(BaseModel):
     """
-    A creditor-facing action item (\"task\") — something the platform needs the client to do before a case can proceed (e.g. reply to a chat, sign a contract, assign a bank account).              Every task carries a SolutionUrl — an absolute link identical to the one used inside the Creditor app — so a human can resolve any task in one click, even task types that are not yet directly API-actionable. Tasks that ARE directly API-actionable additionally carry a non-null Action pointing at the exact API call that resolves them.
+    A creditor-facing action item (\"task\") — something the platform needs the client to do before a case can proceed (e.g. reply to a chat, sign a contract, assign a bank account).              Every task carries a SolutionUrl — an absolute link identical to the one used inside the Creditor app — where a human can take the required action. API-actionable tasks also carry a non-null Action pointing at the exact API call that resolves them.
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The task's unique ID.")
     type: Optional[StrictStr] = Field(default=None, description="Stable string code for the task type (e.g. `\"ReplyToChat\"`). This is the public, additive-safe contract — it does NOT track the internal integer enum used in storage.")
@@ -35,7 +35,7 @@ class DebituraWebExternalApiContractsV1TasksTaskDto(BaseModel):
     title: Optional[StrictStr] = Field(default=None, description="Short task title, as shown in the Creditor app.")
     description: Optional[StrictStr] = Field(default=None, description="Optional longer description of what the task requires.")
     status: Optional[StrictStr] = Field(default=None, description="Either `\"Open\"` or `\"Solved\"`.")
-    case_id: Optional[StrictStr] = Field(default=None, description="The case (collection case / invoice) this task belongs to, when applicable. Null for account-level tasks not tied to a single case (e.g. SignContract, AssignBankAccount).", alias="caseId")
+    case_id: Optional[StrictStr] = Field(default=None, description="The case (collection case / invoice) this task belongs to, when applicable. A case-level AssignBankAccount request has a case ID. Account-level tasks have a null case ID.", alias="caseId")
     case_reference: Optional[StrictStr] = Field(default=None, description="Your reference for CaseId, if any.", alias="caseReference")
     lead_id: Optional[StrictStr] = Field(default=None, description="The lead this task belongs to, if any. Populated for lead-scoped tasks, and for the quote-review tasks (`IncumbentLegalQuotePending`, `ReviewQuotes`) — which are attached to a case but decided on the lead, so those carry both `caseId` and `leadId`, and their `solutionUrl` points at the lead. Null for every other task type. On the rare quote-review row with no lead recorded, `leadId` is null and `solutionUrl` falls back to the case page — the two never disagree.", alias="leadId")
     deadline: Optional[datetime] = Field(default=None, description="When this task is due, if a deadline is set.")
@@ -43,7 +43,9 @@ class DebituraWebExternalApiContractsV1TasksTaskDto(BaseModel):
     date_solved: Optional[datetime] = Field(default=None, description="When the task was resolved, if it has been.", alias="dateSolved")
     solution_url: Optional[StrictStr] = Field(default=None, description="Absolute URL — identical to the one the Creditor app itself links to — where a human can resolve this task. Always present, regardless of whether Action is populated.", alias="solutionUrl")
     action: Optional[DebituraWebExternalApiContractsV1TasksTaskActionDto] = None
-    __properties: ClassVar[List[str]] = ["id", "type", "typeLabel", "title", "description", "status", "caseId", "caseReference", "leadId", "deadline", "dateCreated", "dateSolved", "solutionUrl", "action"]
+    category: Optional[StrictStr] = Field(default=None, description="`\"setup\"` for work a person does once in the Creditor app (contracts, payout bank account, KYC, accepting a             partner transfer, account-level tasks that close themselves); `\"case\"` for day-to-day work on a case.")
+    actions: Optional[List[DebituraWebExternalApiContractsV1TasksTaskActionDto]] = Field(default=None, description="Every API call that can act on this open task, with the real IDs filled in. Empty when no API call applies (use SolutionUrl) and on solved tasks.")
+    __properties: ClassVar[List[str]] = ["id", "type", "typeLabel", "title", "description", "status", "caseId", "caseReference", "leadId", "deadline", "dateCreated", "dateSolved", "solutionUrl", "action", "category", "actions"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,6 +89,13 @@ class DebituraWebExternalApiContractsV1TasksTaskDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of action
         if self.action:
             _dict['action'] = self.action.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in actions (list)
+        _items = []
+        if self.actions:
+            for _item in self.actions:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['actions'] = _items
         # set to None if type (nullable) is None
         # and model_fields_set contains the field
         if self.type is None and "type" in self.model_fields_set:
@@ -142,6 +151,16 @@ class DebituraWebExternalApiContractsV1TasksTaskDto(BaseModel):
         if self.solution_url is None and "solution_url" in self.model_fields_set:
             _dict['solutionUrl'] = None
 
+        # set to None if category (nullable) is None
+        # and model_fields_set contains the field
+        if self.category is None and "category" in self.model_fields_set:
+            _dict['category'] = None
+
+        # set to None if actions (nullable) is None
+        # and model_fields_set contains the field
+        if self.actions is None and "actions" in self.model_fields_set:
+            _dict['actions'] = None
+
         return _dict
 
     @classmethod
@@ -167,7 +186,9 @@ class DebituraWebExternalApiContractsV1TasksTaskDto(BaseModel):
             "dateCreated": obj.get("dateCreated"),
             "dateSolved": obj.get("dateSolved"),
             "solutionUrl": obj.get("solutionUrl"),
-            "action": DebituraWebExternalApiContractsV1TasksTaskActionDto.from_dict(obj["action"]) if obj.get("action") is not None else None
+            "action": DebituraWebExternalApiContractsV1TasksTaskActionDto.from_dict(obj["action"]) if obj.get("action") is not None else None,
+            "category": obj.get("category"),
+            "actions": [DebituraWebExternalApiContractsV1TasksTaskActionDto.from_dict(_item) for _item in obj["actions"]] if obj.get("actions") is not None else None
         })
         return _obj
 

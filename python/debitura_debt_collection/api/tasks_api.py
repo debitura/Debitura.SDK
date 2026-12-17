@@ -19,6 +19,9 @@ from typing_extensions import Annotated
 
 from pydantic import StrictInt, StrictStr
 from typing import List, Optional
+from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_tasks_rate_task_request import DebituraWebExternalApiContractsV1TasksRateTaskRequest
+from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_tasks_task_action_request import DebituraWebExternalApiContractsV1TasksTaskActionRequest
+from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_tasks_task_dto import DebituraWebExternalApiContractsV1TasksTaskDto
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_tasks_task_list_dto import DebituraWebExternalApiContractsV1TasksTaskListDto
 
 from debitura_debt_collection.api_client import ApiClient, RequestSerialized
@@ -44,6 +47,7 @@ class TasksApi:
         self,
         status: Optional[StrictStr] = None,
         type: Optional[List[StrictStr]] = None,
+        category: Optional[StrictStr] = None,
         page: Optional[StrictInt] = None,
         page_size: Optional[StrictInt] = None,
         _request_timeout: Union[
@@ -61,12 +65,14 @@ class TasksApi:
     ) -> DebituraWebExternalApiContractsV1TasksTaskListDto:
         """List your open tasks
 
-        Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case's chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log. Poll it, don't assume a task you've seen before is still open.  **Every task has a solutionUrl** — an absolute link, identical to the one used inside the Creditor app itself, that a human can open to resolve the task in one click, no matter the task type.  **Some tasks also have an `action`** — a machine-readable hint pointing at the exact existing API call that resolves the task directly, with no human required. Today that's the chat-driven cluster (ReplyToChat, ClientInputRequired, MoreInfoNeeded) — post a message via POST /cases/{caseId}/chats and the task resolves itself once the case leaves its needs-info state. Tasks without an action are `action: null` — resolve those via solutionUrl.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case's lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
+        Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case's chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log; don't assume a task you've seen before is still open. Subscribe to the task.created and task.solved webhooks instead of polling.  **Every task has a solutionUrl** — an absolute link that opens the relevant page in the Creditor app.  **Some tasks also have an `action`** — a machine-readable hint for the API call that resolves the task. A ReplyToChat task for the current conversation can link to POST /cases/{caseId}/chats. Use solutionUrl to reply in an earlier conversation. Other types return `action: null`; use `actions` instead, which lists every call, including POST /tasks/{taskId}/complete for ClientInputRequired and MoreInfoNeeded.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case's lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Every task has a `category` and `actions`.** `category` is `setup` (a person finishes it once in the Creditor app, through solutionUrl: contracts, payout bank account, KYC, accepting a partner transfer) or `case` (day-to-day work on a case). `actions` lists every API call that acts on the open task, with the IDs filled in: `reply`, `uploadFile`, `complete`, `skip` or `rate`. An action with `needsPerson: true` can only be made by a signed-in person through a connected assistant.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types - category — setup or case  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
 
         :param status:
         :type status: str
         :param type:
         :type type: List[str]
+        :param category:
+        :type category: str
         :param page:
         :type page: int
         :param page_size:
@@ -96,6 +102,7 @@ class TasksApi:
         _param = self._tasks_get_serialize(
             status=status,
             type=type,
+            category=category,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -124,6 +131,7 @@ class TasksApi:
         self,
         status: Optional[StrictStr] = None,
         type: Optional[List[StrictStr]] = None,
+        category: Optional[StrictStr] = None,
         page: Optional[StrictInt] = None,
         page_size: Optional[StrictInt] = None,
         _request_timeout: Union[
@@ -141,12 +149,14 @@ class TasksApi:
     ) -> ApiResponse[DebituraWebExternalApiContractsV1TasksTaskListDto]:
         """List your open tasks
 
-        Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case's chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log. Poll it, don't assume a task you've seen before is still open.  **Every task has a solutionUrl** — an absolute link, identical to the one used inside the Creditor app itself, that a human can open to resolve the task in one click, no matter the task type.  **Some tasks also have an `action`** — a machine-readable hint pointing at the exact existing API call that resolves the task directly, with no human required. Today that's the chat-driven cluster (ReplyToChat, ClientInputRequired, MoreInfoNeeded) — post a message via POST /cases/{caseId}/chats and the task resolves itself once the case leaves its needs-info state. Tasks without an action are `action: null` — resolve those via solutionUrl.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case's lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
+        Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case's chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log; don't assume a task you've seen before is still open. Subscribe to the task.created and task.solved webhooks instead of polling.  **Every task has a solutionUrl** — an absolute link that opens the relevant page in the Creditor app.  **Some tasks also have an `action`** — a machine-readable hint for the API call that resolves the task. A ReplyToChat task for the current conversation can link to POST /cases/{caseId}/chats. Use solutionUrl to reply in an earlier conversation. Other types return `action: null`; use `actions` instead, which lists every call, including POST /tasks/{taskId}/complete for ClientInputRequired and MoreInfoNeeded.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case's lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Every task has a `category` and `actions`.** `category` is `setup` (a person finishes it once in the Creditor app, through solutionUrl: contracts, payout bank account, KYC, accepting a partner transfer) or `case` (day-to-day work on a case). `actions` lists every API call that acts on the open task, with the IDs filled in: `reply`, `uploadFile`, `complete`, `skip` or `rate`. An action with `needsPerson: true` can only be made by a signed-in person through a connected assistant.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types - category — setup or case  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
 
         :param status:
         :type status: str
         :param type:
         :type type: List[str]
+        :param category:
+        :type category: str
         :param page:
         :type page: int
         :param page_size:
@@ -176,6 +186,7 @@ class TasksApi:
         _param = self._tasks_get_serialize(
             status=status,
             type=type,
+            category=category,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -204,6 +215,7 @@ class TasksApi:
         self,
         status: Optional[StrictStr] = None,
         type: Optional[List[StrictStr]] = None,
+        category: Optional[StrictStr] = None,
         page: Optional[StrictInt] = None,
         page_size: Optional[StrictInt] = None,
         _request_timeout: Union[
@@ -221,12 +233,14 @@ class TasksApi:
     ) -> RESTResponseType:
         """List your open tasks
 
-        Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case's chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log. Poll it, don't assume a task you've seen before is still open.  **Every task has a solutionUrl** — an absolute link, identical to the one used inside the Creditor app itself, that a human can open to resolve the task in one click, no matter the task type.  **Some tasks also have an `action`** — a machine-readable hint pointing at the exact existing API call that resolves the task directly, with no human required. Today that's the chat-driven cluster (ReplyToChat, ClientInputRequired, MoreInfoNeeded) — post a message via POST /cases/{caseId}/chats and the task resolves itself once the case leaves its needs-info state. Tasks without an action are `action: null` — resolve those via solutionUrl.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case's lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
+        Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case's chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log; don't assume a task you've seen before is still open. Subscribe to the task.created and task.solved webhooks instead of polling.  **Every task has a solutionUrl** — an absolute link that opens the relevant page in the Creditor app.  **Some tasks also have an `action`** — a machine-readable hint for the API call that resolves the task. A ReplyToChat task for the current conversation can link to POST /cases/{caseId}/chats. Use solutionUrl to reply in an earlier conversation. Other types return `action: null`; use `actions` instead, which lists every call, including POST /tasks/{taskId}/complete for ClientInputRequired and MoreInfoNeeded.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case's lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Every task has a `category` and `actions`.** `category` is `setup` (a person finishes it once in the Creditor app, through solutionUrl: contracts, payout bank account, KYC, accepting a partner transfer) or `case` (day-to-day work on a case). `actions` lists every API call that acts on the open task, with the IDs filled in: `reply`, `uploadFile`, `complete`, `skip` or `rate`. An action with `needsPerson: true` can only be made by a signed-in person through a connected assistant.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types - category — setup or case  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
 
         :param status:
         :type status: str
         :param type:
         :type type: List[str]
+        :param category:
+        :type category: str
         :param page:
         :type page: int
         :param page_size:
@@ -256,6 +270,7 @@ class TasksApi:
         _param = self._tasks_get_serialize(
             status=status,
             type=type,
+            category=category,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -279,6 +294,7 @@ class TasksApi:
         self,
         status,
         type,
+        category,
         page,
         page_size,
         _request_auth,
@@ -309,6 +325,10 @@ class TasksApi:
         if type is not None:
             
             _query_params.append(('type', type))
+            
+        if category is not None:
+            
+            _query_params.append(('category', category))
             
         if page is not None:
             
@@ -342,6 +362,1176 @@ class TasksApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/tasks',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tasks_task_id_complete_post(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_task_action_request: Optional[DebituraWebExternalApiContractsV1TasksTaskActionRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DebituraWebExternalApiContractsV1TasksTaskDto:
+        """Complete a task
+
+        Marks an open case task as done, as the Creditor app's \"Mark as done\" does. Only three task types can be completed:  - **ReplyToChat**: no reply is needed. Nothing is sent to the partner. - **ClientInputRequired**: you have done what the partner asked. As in the Creditor app, the partner is not told; the case resumes when the partner resumes it. - **MoreInfoNeeded**: you have sent the information. You must first write in the case chat (POST /cases/{caseId}/chats) or upload a file (POST /cases/{caseId}/files); otherwise 422 ClientResponseRequired. The collection partner is then told that you answered.  Any other task type returns 422 TaskNotCompletable: use its solutionUrl. Completing a task that is already solved returns it unchanged and sends nothing again, so a retry is safe.  **Who:** with an API key, `userEmail` names the team member doing it. Through a connected assistant it is always the person who connected it.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_task_action_request:
+        :type debitura_web_external_api_contracts_v1_tasks_task_action_request: DebituraWebExternalApiContractsV1TasksTaskActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_complete_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_task_action_request=debitura_web_external_api_contracts_v1_tasks_task_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tasks_task_id_complete_post_with_http_info(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_task_action_request: Optional[DebituraWebExternalApiContractsV1TasksTaskActionRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DebituraWebExternalApiContractsV1TasksTaskDto]:
+        """Complete a task
+
+        Marks an open case task as done, as the Creditor app's \"Mark as done\" does. Only three task types can be completed:  - **ReplyToChat**: no reply is needed. Nothing is sent to the partner. - **ClientInputRequired**: you have done what the partner asked. As in the Creditor app, the partner is not told; the case resumes when the partner resumes it. - **MoreInfoNeeded**: you have sent the information. You must first write in the case chat (POST /cases/{caseId}/chats) or upload a file (POST /cases/{caseId}/files); otherwise 422 ClientResponseRequired. The collection partner is then told that you answered.  Any other task type returns 422 TaskNotCompletable: use its solutionUrl. Completing a task that is already solved returns it unchanged and sends nothing again, so a retry is safe.  **Who:** with an API key, `userEmail` names the team member doing it. Through a connected assistant it is always the person who connected it.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_task_action_request:
+        :type debitura_web_external_api_contracts_v1_tasks_task_action_request: DebituraWebExternalApiContractsV1TasksTaskActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_complete_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_task_action_request=debitura_web_external_api_contracts_v1_tasks_task_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tasks_task_id_complete_post_without_preload_content(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_task_action_request: Optional[DebituraWebExternalApiContractsV1TasksTaskActionRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Complete a task
+
+        Marks an open case task as done, as the Creditor app's \"Mark as done\" does. Only three task types can be completed:  - **ReplyToChat**: no reply is needed. Nothing is sent to the partner. - **ClientInputRequired**: you have done what the partner asked. As in the Creditor app, the partner is not told; the case resumes when the partner resumes it. - **MoreInfoNeeded**: you have sent the information. You must first write in the case chat (POST /cases/{caseId}/chats) or upload a file (POST /cases/{caseId}/files); otherwise 422 ClientResponseRequired. The collection partner is then told that you answered.  Any other task type returns 422 TaskNotCompletable: use its solutionUrl. Completing a task that is already solved returns it unchanged and sends nothing again, so a retry is safe.  **Who:** with an API key, `userEmail` names the team member doing it. Through a connected assistant it is always the person who connected it.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_task_action_request:
+        :type debitura_web_external_api_contracts_v1_tasks_task_action_request: DebituraWebExternalApiContractsV1TasksTaskActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_complete_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_task_action_request=debitura_web_external_api_contracts_v1_tasks_task_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tasks_task_id_complete_post_serialize(
+        self,
+        task_id,
+        debitura_web_external_api_contracts_v1_tasks_task_action_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if task_id is not None:
+            _path_params['taskId'] = task_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if debitura_web_external_api_contracts_v1_tasks_task_action_request is not None:
+            _body_params = debitura_web_external_api_contracts_v1_tasks_task_action_request
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'text/plain', 
+                'application/json', 
+                'text/json'
+            ]
+        )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json-patch+json', 
+                        'application/json', 
+                        'text/json', 
+                        'application/*+json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey', 
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/tasks/{taskId}/complete',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tasks_task_id_get(
+        self,
+        task_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DebituraWebExternalApiContractsV1TasksTaskDto:
+        """Get one task
+
+        Returns one task of your account, open or solved, with its `category`, `actions` and solutionUrl. Use it after a `task.created` or `task.solved` webhook to read what the task needs.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_get_serialize(
+            task_id=task_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tasks_task_id_get_with_http_info(
+        self,
+        task_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DebituraWebExternalApiContractsV1TasksTaskDto]:
+        """Get one task
+
+        Returns one task of your account, open or solved, with its `category`, `actions` and solutionUrl. Use it after a `task.created` or `task.solved` webhook to read what the task needs.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_get_serialize(
+            task_id=task_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tasks_task_id_get_without_preload_content(
+        self,
+        task_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get one task
+
+        Returns one task of your account, open or solved, with its `category`, `actions` and solutionUrl. Use it after a `task.created` or `task.solved` webhook to read what the task needs.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_get_serialize(
+            task_id=task_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tasks_task_id_get_serialize(
+        self,
+        task_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if task_id is not None:
+            _path_params['taskId'] = task_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'text/plain', 
+                'application/json', 
+                'text/json'
+            ]
+        )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey', 
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/tasks/{taskId}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tasks_task_id_rate_post(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_rate_task_request: Optional[DebituraWebExternalApiContractsV1TasksRateTaskRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DebituraWebExternalApiContractsV1TasksTaskDto:
+        """Rate the collection partner
+
+        Answers an open ReviewPartner task with a rating of the collection partner on a closed case, the same review as in the Creditor app. **Only a signed-in person, through a connected assistant (MCP), may rate**: the answers must be that person's own. An API key gets 422 PersonRequired; it can skip the request instead (POST /tasks/{taskId}/skip).  `explanationClarity` (did the partner explain why collection was not possible: Yes, Somewhat or No) is required when the case closed without a successful collection, and not allowed otherwise. Rating a case twice returns the first rating's task unchanged.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_rate_task_request:
+        :type debitura_web_external_api_contracts_v1_tasks_rate_task_request: DebituraWebExternalApiContractsV1TasksRateTaskRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_rate_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_rate_task_request=debitura_web_external_api_contracts_v1_tasks_rate_task_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tasks_task_id_rate_post_with_http_info(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_rate_task_request: Optional[DebituraWebExternalApiContractsV1TasksRateTaskRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DebituraWebExternalApiContractsV1TasksTaskDto]:
+        """Rate the collection partner
+
+        Answers an open ReviewPartner task with a rating of the collection partner on a closed case, the same review as in the Creditor app. **Only a signed-in person, through a connected assistant (MCP), may rate**: the answers must be that person's own. An API key gets 422 PersonRequired; it can skip the request instead (POST /tasks/{taskId}/skip).  `explanationClarity` (did the partner explain why collection was not possible: Yes, Somewhat or No) is required when the case closed without a successful collection, and not allowed otherwise. Rating a case twice returns the first rating's task unchanged.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_rate_task_request:
+        :type debitura_web_external_api_contracts_v1_tasks_rate_task_request: DebituraWebExternalApiContractsV1TasksRateTaskRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_rate_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_rate_task_request=debitura_web_external_api_contracts_v1_tasks_rate_task_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tasks_task_id_rate_post_without_preload_content(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_rate_task_request: Optional[DebituraWebExternalApiContractsV1TasksRateTaskRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Rate the collection partner
+
+        Answers an open ReviewPartner task with a rating of the collection partner on a closed case, the same review as in the Creditor app. **Only a signed-in person, through a connected assistant (MCP), may rate**: the answers must be that person's own. An API key gets 422 PersonRequired; it can skip the request instead (POST /tasks/{taskId}/skip).  `explanationClarity` (did the partner explain why collection was not possible: Yes, Somewhat or No) is required when the case closed without a successful collection, and not allowed otherwise. Rating a case twice returns the first rating's task unchanged.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_rate_task_request:
+        :type debitura_web_external_api_contracts_v1_tasks_rate_task_request: DebituraWebExternalApiContractsV1TasksRateTaskRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_rate_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_rate_task_request=debitura_web_external_api_contracts_v1_tasks_rate_task_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tasks_task_id_rate_post_serialize(
+        self,
+        task_id,
+        debitura_web_external_api_contracts_v1_tasks_rate_task_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if task_id is not None:
+            _path_params['taskId'] = task_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if debitura_web_external_api_contracts_v1_tasks_rate_task_request is not None:
+            _body_params = debitura_web_external_api_contracts_v1_tasks_rate_task_request
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'text/plain', 
+                'application/json', 
+                'text/json'
+            ]
+        )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json-patch+json', 
+                        'application/json', 
+                        'text/json', 
+                        'application/*+json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey', 
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/tasks/{taskId}/rate',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tasks_task_id_skip_post(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_task_action_request: Optional[DebituraWebExternalApiContractsV1TasksTaskActionRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DebituraWebExternalApiContractsV1TasksTaskDto:
+        """Skip a partner rating
+
+        Declines an open ReviewPartner task: no rating of the collection partner is given for this case. Any other task type returns 422 TaskNotCompletable. Skipping a request that is already closed returns the task unchanged.  **Who:** with an API key, `userEmail` names the team member doing it; they must be an admin or user of your account. Through a connected assistant it is always the person who connected it.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_task_action_request:
+        :type debitura_web_external_api_contracts_v1_tasks_task_action_request: DebituraWebExternalApiContractsV1TasksTaskActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_skip_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_task_action_request=debitura_web_external_api_contracts_v1_tasks_task_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': None,
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tasks_task_id_skip_post_with_http_info(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_task_action_request: Optional[DebituraWebExternalApiContractsV1TasksTaskActionRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DebituraWebExternalApiContractsV1TasksTaskDto]:
+        """Skip a partner rating
+
+        Declines an open ReviewPartner task: no rating of the collection partner is given for this case. Any other task type returns 422 TaskNotCompletable. Skipping a request that is already closed returns the task unchanged.  **Who:** with an API key, `userEmail` names the team member doing it; they must be an admin or user of your account. Through a connected assistant it is always the person who connected it.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_task_action_request:
+        :type debitura_web_external_api_contracts_v1_tasks_task_action_request: DebituraWebExternalApiContractsV1TasksTaskActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_skip_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_task_action_request=debitura_web_external_api_contracts_v1_tasks_task_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': None,
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tasks_task_id_skip_post_without_preload_content(
+        self,
+        task_id: StrictStr,
+        debitura_web_external_api_contracts_v1_tasks_task_action_request: Optional[DebituraWebExternalApiContractsV1TasksTaskActionRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Skip a partner rating
+
+        Declines an open ReviewPartner task: no rating of the collection partner is given for this case. Any other task type returns 422 TaskNotCompletable. Skipping a request that is already closed returns the task unchanged.  **Who:** with an API key, `userEmail` names the team member doing it; they must be an admin or user of your account. Through a connected assistant it is always the person who connected it.
+
+        :param task_id: (required)
+        :type task_id: str
+        :param debitura_web_external_api_contracts_v1_tasks_task_action_request:
+        :type debitura_web_external_api_contracts_v1_tasks_task_action_request: DebituraWebExternalApiContractsV1TasksTaskActionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tasks_task_id_skip_post_serialize(
+            task_id=task_id,
+            debitura_web_external_api_contracts_v1_tasks_task_action_request=debitura_web_external_api_contracts_v1_tasks_task_action_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1TasksTaskDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': None,
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tasks_task_id_skip_post_serialize(
+        self,
+        task_id,
+        debitura_web_external_api_contracts_v1_tasks_task_action_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if task_id is not None:
+            _path_params['taskId'] = task_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if debitura_web_external_api_contracts_v1_tasks_task_action_request is not None:
+            _body_params = debitura_web_external_api_contracts_v1_tasks_task_action_request
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'text/plain', 
+                'application/json', 
+                'text/json'
+            ]
+        )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json-patch+json', 
+                        'application/json', 
+                        'text/json', 
+                        'application/*+json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey', 
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/tasks/{taskId}/skip',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

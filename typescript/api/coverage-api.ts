@@ -28,6 +28,8 @@ import type { DebituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityReques
 // @ts-ignore
 import type { DebituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityResponseApiDTO } from '../models';
 // @ts-ignore
+import type { DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO } from '../models';
+// @ts-ignore
 import type { DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO } from '../models';
 /**
  * CoverageApi - axios parameter creator
@@ -70,6 +72,71 @@ export const CoverageApiAxiosParamCreator = function (configuration?: Configurat
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(debituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityRequestApiDTO, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura\'s public pricing calculator. It does not apply your account\'s own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
+         * @summary Estimate coverage for a claim (no API key)
+         * @param {string} [country] Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. \&#39;DE\&#39;, \&#39;DEU\&#39;, \&#39;Germany\&#39;).
+         * @param {string} [stateName] State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
+         * @param {string} [jurisdictionId] Optional jurisdiction id; must agree with stateName when both are given.
+         * @param {string} [debtorType] \&#39;Company\&#39; or \&#39;Private\&#39;.
+         * @param {string} [amount] Optional positive claim amount. Requires currencyCode.
+         * @param {string} [currencyCode] ISO 4217 currency code (e.g. \&#39;EUR\&#39;, \&#39;USD\&#39;).
+         * @param {string} [daysOverdue] Optional whole days overdue (0–36500). Omit for the base fee.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        coverageEstimateGet: async (country?: string, stateName?: string, jurisdictionId?: string, debtorType?: string, amount?: string, currencyCode?: string, daysOverdue?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/coverage/estimate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (country !== undefined) {
+                localVarQueryParameter['country'] = country;
+            }
+
+            if (stateName !== undefined) {
+                localVarQueryParameter['stateName'] = stateName;
+            }
+
+            if (jurisdictionId !== undefined) {
+                localVarQueryParameter['jurisdictionId'] = jurisdictionId;
+            }
+
+            if (debtorType !== undefined) {
+                localVarQueryParameter['debtorType'] = debtorType;
+            }
+
+            if (amount !== undefined) {
+                localVarQueryParameter['amount'] = amount;
+            }
+
+            if (currencyCode !== undefined) {
+                localVarQueryParameter['currencyCode'] = currencyCode;
+            }
+
+            if (daysOverdue !== undefined) {
+                localVarQueryParameter['daysOverdue'] = daysOverdue;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -264,6 +331,25 @@ export const CoverageApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura\'s public pricing calculator. It does not apply your account\'s own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
+         * @summary Estimate coverage for a claim (no API key)
+         * @param {string} [country] Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. \&#39;DE\&#39;, \&#39;DEU\&#39;, \&#39;Germany\&#39;).
+         * @param {string} [stateName] State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
+         * @param {string} [jurisdictionId] Optional jurisdiction id; must agree with stateName when both are given.
+         * @param {string} [debtorType] \&#39;Company\&#39; or \&#39;Private\&#39;.
+         * @param {string} [amount] Optional positive claim amount. Requires currencyCode.
+         * @param {string} [currencyCode] ISO 4217 currency code (e.g. \&#39;EUR\&#39;, \&#39;USD\&#39;).
+         * @param {string} [daysOverdue] Optional whole days overdue (0–36500). Omit for the base fee.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async coverageEstimateGet(country?: string, stateName?: string, jurisdictionId?: string, debtorType?: string, amount?: string, currencyCode?: string, daysOverdue?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.coverageEstimateGet(country, stateName, jurisdictionId, debtorType, amount, currencyCode, daysOverdue, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CoverageApi.coverageEstimateGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns complete coverage information for all jurisdictions where Debitura operates, including power of attorney signing status and solution URLs.
          * @summary List all jurisdiction coverage
          * @param {*} [options] Override http request option.
@@ -337,6 +423,16 @@ export const CoverageApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.coverageCheckEligibilityPost(requestParameters.debituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityRequestApiDTO, options).then((request) => request(axios, basePath));
         },
         /**
+         * **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura\'s public pricing calculator. It does not apply your account\'s own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
+         * @summary Estimate coverage for a claim (no API key)
+         * @param {CoverageApiCoverageEstimateGetRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        coverageEstimateGet(requestParameters: CoverageApiCoverageEstimateGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO> {
+            return localVarFp.coverageEstimateGet(requestParameters.country, requestParameters.stateName, requestParameters.jurisdictionId, requestParameters.debtorType, requestParameters.amount, requestParameters.currencyCode, requestParameters.daysOverdue, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns complete coverage information for all jurisdictions where Debitura operates, including power of attorney signing status and solution URLs.
          * @summary List all jurisdiction coverage
          * @param {*} [options] Override http request option.
@@ -392,6 +488,62 @@ export interface CoverageApiCoverageCheckEligibilityPostRequest {
      * @memberof CoverageApiCoverageCheckEligibilityPost
      */
     readonly debituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityRequestApiDTO?: DebituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityRequestApiDTO
+}
+
+/**
+ * Request parameters for coverageEstimateGet operation in CoverageApi.
+ * @export
+ * @interface CoverageApiCoverageEstimateGetRequest
+ */
+export interface CoverageApiCoverageEstimateGetRequest {
+    /**
+     * Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. \&#39;DE\&#39;, \&#39;DEU\&#39;, \&#39;Germany\&#39;).
+     * @type {string}
+     * @memberof CoverageApiCoverageEstimateGet
+     */
+    readonly country?: string
+
+    /**
+     * State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
+     * @type {string}
+     * @memberof CoverageApiCoverageEstimateGet
+     */
+    readonly stateName?: string
+
+    /**
+     * Optional jurisdiction id; must agree with stateName when both are given.
+     * @type {string}
+     * @memberof CoverageApiCoverageEstimateGet
+     */
+    readonly jurisdictionId?: string
+
+    /**
+     * \&#39;Company\&#39; or \&#39;Private\&#39;.
+     * @type {string}
+     * @memberof CoverageApiCoverageEstimateGet
+     */
+    readonly debtorType?: string
+
+    /**
+     * Optional positive claim amount. Requires currencyCode.
+     * @type {string}
+     * @memberof CoverageApiCoverageEstimateGet
+     */
+    readonly amount?: string
+
+    /**
+     * ISO 4217 currency code (e.g. \&#39;EUR\&#39;, \&#39;USD\&#39;).
+     * @type {string}
+     * @memberof CoverageApiCoverageEstimateGet
+     */
+    readonly currencyCode?: string
+
+    /**
+     * Optional whole days overdue (0–36500). Omit for the base fee.
+     * @type {string}
+     * @memberof CoverageApiCoverageEstimateGet
+     */
+    readonly daysOverdue?: string
 }
 
 /**
@@ -453,6 +605,18 @@ export class CoverageApi extends BaseAPI {
      */
     public coverageCheckEligibilityPost(requestParameters: CoverageApiCoverageCheckEligibilityPostRequest = {}, options?: RawAxiosRequestConfig) {
         return CoverageApiFp(this.configuration).coverageCheckEligibilityPost(requestParameters.debituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityRequestApiDTO, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura\'s public pricing calculator. It does not apply your account\'s own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
+     * @summary Estimate coverage for a claim (no API key)
+     * @param {CoverageApiCoverageEstimateGetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CoverageApi
+     */
+    public coverageEstimateGet(requestParameters: CoverageApiCoverageEstimateGetRequest = {}, options?: RawAxiosRequestConfig) {
+        return CoverageApiFp(this.configuration).coverageEstimateGet(requestParameters.country, requestParameters.stateName, requestParameters.jurisdictionId, requestParameters.debtorType, requestParameters.amount, requestParameters.currencyCode, requestParameters.daysOverdue, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

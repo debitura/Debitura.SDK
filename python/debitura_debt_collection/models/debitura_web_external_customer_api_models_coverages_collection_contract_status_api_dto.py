@@ -32,7 +32,8 @@ class DebituraWebExternalCustomerAPIModelsCoveragesCollectionContractStatusApiDT
     invalidation_reason: Optional[StrictStr] = Field(default=None, alias="invalidationReason")
     terms_url: Optional[StrictStr] = Field(default=None, alias="termsUrl")
     solution_url: Optional[StrictStr] = Field(default=None, alias="solutionUrl")
-    __properties: ClassVar[List[str]] = ["signed", "requiresResigning", "invalidationReason", "termsUrl", "solutionUrl"]
+    combined_signing_url: Optional[StrictStr] = Field(default=None, description="One administrator link for all pending debt collection agreements. Null when no signatures are due.", alias="combinedSigningUrl")
+    __properties: ClassVar[List[str]] = ["signed", "requiresResigning", "invalidationReason", "termsUrl", "solutionUrl", "combinedSigningUrl"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,6 +89,11 @@ class DebituraWebExternalCustomerAPIModelsCoveragesCollectionContractStatusApiDT
         if self.solution_url is None and "solution_url" in self.model_fields_set:
             _dict['solutionUrl'] = None
 
+        # set to None if combined_signing_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.combined_signing_url is None and "combined_signing_url" in self.model_fields_set:
+            _dict['combinedSigningUrl'] = None
+
         return _dict
 
     @classmethod
@@ -104,7 +110,8 @@ class DebituraWebExternalCustomerAPIModelsCoveragesCollectionContractStatusApiDT
             "requiresResigning": obj.get("requiresResigning"),
             "invalidationReason": obj.get("invalidationReason"),
             "termsUrl": obj.get("termsUrl"),
-            "solutionUrl": obj.get("solutionUrl")
+            "solutionUrl": obj.get("solutionUrl"),
+            "combinedSigningUrl": obj.get("combinedSigningUrl")
         })
         return _obj
 
