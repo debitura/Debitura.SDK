@@ -6,6 +6,7 @@ V1 Invoice DTO for external partner APIs
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**fee_lines** | [**List[DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine]**](DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine.md) |  | [optional] 
 **id** | **str** |  | [optional] 
 **date_created** | **datetime** |  | [optional] 
 **date_updated** | **datetime** |  | [optional] 
@@ -43,6 +44,7 @@ Name | Type | Description | Notes
 **validation** | [**DebituraWebExternalApiContractsV1CasesCaseValidationLeanDto**](DebituraWebExternalApiContractsV1CasesCaseValidationLeanDto.md) |  | [optional] 
 **assigned_user** | [**DebituraWebExternalApiContractsV1CasesAssignedUserDto**](DebituraWebExternalApiContractsV1CasesAssignedUserDto.md) |  | [optional] 
 **allocation_outstanding** | [**DebituraWebExternalApiContractsV1CasesInvoiceAllocationOutstandingDto**](DebituraWebExternalApiContractsV1CasesInvoiceAllocationOutstandingDto.md) |  | [optional] 
+**merged_into_case_id** | **str** | Additive field (never remove/rename existing fields, only add). For a case whose Lifecycle is &#x60;Merged&#x60;, the ID of the case it was merged into — payments and collection continue there. Filled on the Customer API&#39;s single-case reads (GET /cases/{id}, /cases/by-creditor-reference/{ref}, /cases/case-reference/{ref}); null for every other case, on list responses and on every other API that shares this contract. Announced by the &#x60;case.merged&#x60; webhook. | [optional] 
 
 ## Example
 

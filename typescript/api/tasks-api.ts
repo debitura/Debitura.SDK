@@ -24,6 +24,12 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto } from '../models';
 // @ts-ignore
+import type { DebituraWebExternalApiContractsV1TasksRateTaskRequest } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalApiContractsV1TasksTaskActionRequest } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalApiContractsV1TasksTaskDto } from '../models';
+// @ts-ignore
 import type { DebituraWebExternalApiContractsV1TasksTaskListDto } from '../models';
 /**
  * TasksApi - axios parameter creator
@@ -32,16 +38,17 @@ import type { DebituraWebExternalApiContractsV1TasksTaskListDto } from '../model
 export const TasksApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case\'s chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log. Poll it, don\'t assume a task you\'ve seen before is still open.  **Every task has a solutionUrl** — an absolute link, identical to the one used inside the Creditor app itself, that a human can open to resolve the task in one click, no matter the task type.  **Some tasks also have an `action`** — a machine-readable hint pointing at the exact existing API call that resolves the task directly, with no human required. Today that\'s the chat-driven cluster (ReplyToChat, ClientInputRequired, MoreInfoNeeded) — post a message via POST /cases/{caseId}/chats and the task resolves itself once the case leaves its needs-info state. Tasks without an action are `action: null` — resolve those via solutionUrl.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case\'s lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
+         * Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case\'s chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log; don\'t assume a task you\'ve seen before is still open. Subscribe to the task.created and task.solved webhooks instead of polling.  **Every task has a solutionUrl** — an absolute link that opens the relevant page in the Creditor app.  **Some tasks also have an `action`** — a machine-readable hint for the API call that resolves the task. A ReplyToChat task for the current conversation can link to POST /cases/{caseId}/chats. Use solutionUrl to reply in an earlier conversation. Other types return `action: null`; use `actions` instead, which lists every call, including POST /tasks/{taskId}/complete for ClientInputRequired and MoreInfoNeeded.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case\'s lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Every task has a `category` and `actions`.** `category` is `setup` (a person finishes it once in the Creditor app, through solutionUrl: contracts, payout bank account, KYC, accepting a partner transfer) or `case` (day-to-day work on a case). `actions` lists every API call that acts on the open task, with the IDs filled in: `reply`, `uploadFile`, `complete`, `skip` or `rate`. An action with `needsPerson: true` can only be made by a signed-in person through a connected assistant.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types - category — setup or case  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
          * @summary List your open tasks
          * @param {string} [status] 
          * @param {Array<string>} [type] 
+         * @param {string} [category] 
          * @param {number} [page] 
          * @param {number} [pageSize] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        tasksGet: async (status?: string, type?: Array<string>, page?: number, pageSize?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        tasksGet: async (status?: string, type?: Array<string>, category?: string, page?: number, pageSize?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/tasks`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -69,6 +76,10 @@ export const TasksApiAxiosParamCreator = function (configuration?: Configuration
                 localVarQueryParameter['type'] = type;
             }
 
+            if (category !== undefined) {
+                localVarQueryParameter['category'] = category;
+            }
+
             if (page !== undefined) {
                 localVarQueryParameter['Page'] = page;
             }
@@ -88,6 +99,182 @@ export const TasksApiAxiosParamCreator = function (configuration?: Configuration
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Marks an open case task as done, as the Creditor app\'s \"Mark as done\" does. Only three task types can be completed:  - **ReplyToChat**: no reply is needed. Nothing is sent to the partner. - **ClientInputRequired**: you have done what the partner asked. As in the Creditor app, the partner is not told; the case resumes when the partner resumes it. - **MoreInfoNeeded**: you have sent the information. You must first write in the case chat (POST /cases/{caseId}/chats) or upload a file (POST /cases/{caseId}/files); otherwise 422 ClientResponseRequired. The collection partner is then told that you answered.  Any other task type returns 422 TaskNotCompletable: use its solutionUrl. Completing a task that is already solved returns it unchanged and sends nothing again, so a retry is safe.  **Who:** with an API key, `userEmail` names the team member doing it. Through a connected assistant it is always the person who connected it.
+         * @summary Complete a task
+         * @param {string} taskId 
+         * @param {DebituraWebExternalApiContractsV1TasksTaskActionRequest} [debituraWebExternalApiContractsV1TasksTaskActionRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        tasksTaskIdCompletePost: async (taskId: string, debituraWebExternalApiContractsV1TasksTaskActionRequest?: DebituraWebExternalApiContractsV1TasksTaskActionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('tasksTaskIdCompletePost', 'taskId', taskId)
+            const localVarPath = `/tasks/{taskId}/complete`
+                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKey required
+            await setApiKeyToObject(localVarHeaderParameter, "XApiKey", configuration)
+
+            // authentication Bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(debituraWebExternalApiContractsV1TasksTaskActionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one task of your account, open or solved, with its `category`, `actions` and solutionUrl. Use it after a `task.created` or `task.solved` webhook to read what the task needs.
+         * @summary Get one task
+         * @param {string} taskId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        tasksTaskIdGet: async (taskId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('tasksTaskIdGet', 'taskId', taskId)
+            const localVarPath = `/tasks/{taskId}`
+                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKey required
+            await setApiKeyToObject(localVarHeaderParameter, "XApiKey", configuration)
+
+            // authentication Bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers an open ReviewPartner task with a rating of the collection partner on a closed case, the same review as in the Creditor app. **Only a signed-in person, through a connected assistant (MCP), may rate**: the answers must be that person\'s own. An API key gets 422 PersonRequired; it can skip the request instead (POST /tasks/{taskId}/skip).  `explanationClarity` (did the partner explain why collection was not possible: Yes, Somewhat or No) is required when the case closed without a successful collection, and not allowed otherwise. Rating a case twice returns the first rating\'s task unchanged.
+         * @summary Rate the collection partner
+         * @param {string} taskId 
+         * @param {DebituraWebExternalApiContractsV1TasksRateTaskRequest} [debituraWebExternalApiContractsV1TasksRateTaskRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        tasksTaskIdRatePost: async (taskId: string, debituraWebExternalApiContractsV1TasksRateTaskRequest?: DebituraWebExternalApiContractsV1TasksRateTaskRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('tasksTaskIdRatePost', 'taskId', taskId)
+            const localVarPath = `/tasks/{taskId}/rate`
+                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKey required
+            await setApiKeyToObject(localVarHeaderParameter, "XApiKey", configuration)
+
+            // authentication Bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(debituraWebExternalApiContractsV1TasksRateTaskRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Declines an open ReviewPartner task: no rating of the collection partner is given for this case. Any other task type returns 422 TaskNotCompletable. Skipping a request that is already closed returns the task unchanged.  **Who:** with an API key, `userEmail` names the team member doing it; they must be an admin or user of your account. Through a connected assistant it is always the person who connected it.
+         * @summary Skip a partner rating
+         * @param {string} taskId 
+         * @param {DebituraWebExternalApiContractsV1TasksTaskActionRequest} [debituraWebExternalApiContractsV1TasksTaskActionRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        tasksTaskIdSkipPost: async (taskId: string, debituraWebExternalApiContractsV1TasksTaskActionRequest?: DebituraWebExternalApiContractsV1TasksTaskActionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('tasksTaskIdSkipPost', 'taskId', taskId)
+            const localVarPath = `/tasks/{taskId}/skip`
+                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKey required
+            await setApiKeyToObject(localVarHeaderParameter, "XApiKey", configuration)
+
+            // authentication Bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(debituraWebExternalApiContractsV1TasksTaskActionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -99,19 +286,75 @@ export const TasksApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TasksApiAxiosParamCreator(configuration)
     return {
         /**
-         * Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case\'s chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log. Poll it, don\'t assume a task you\'ve seen before is still open.  **Every task has a solutionUrl** — an absolute link, identical to the one used inside the Creditor app itself, that a human can open to resolve the task in one click, no matter the task type.  **Some tasks also have an `action`** — a machine-readable hint pointing at the exact existing API call that resolves the task directly, with no human required. Today that\'s the chat-driven cluster (ReplyToChat, ClientInputRequired, MoreInfoNeeded) — post a message via POST /cases/{caseId}/chats and the task resolves itself once the case leaves its needs-info state. Tasks without an action are `action: null` — resolve those via solutionUrl.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case\'s lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
+         * Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case\'s chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log; don\'t assume a task you\'ve seen before is still open. Subscribe to the task.created and task.solved webhooks instead of polling.  **Every task has a solutionUrl** — an absolute link that opens the relevant page in the Creditor app.  **Some tasks also have an `action`** — a machine-readable hint for the API call that resolves the task. A ReplyToChat task for the current conversation can link to POST /cases/{caseId}/chats. Use solutionUrl to reply in an earlier conversation. Other types return `action: null`; use `actions` instead, which lists every call, including POST /tasks/{taskId}/complete for ClientInputRequired and MoreInfoNeeded.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case\'s lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Every task has a `category` and `actions`.** `category` is `setup` (a person finishes it once in the Creditor app, through solutionUrl: contracts, payout bank account, KYC, accepting a partner transfer) or `case` (day-to-day work on a case). `actions` lists every API call that acts on the open task, with the IDs filled in: `reply`, `uploadFile`, `complete`, `skip` or `rate`. An action with `needsPerson: true` can only be made by a signed-in person through a connected assistant.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types - category — setup or case  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
          * @summary List your open tasks
          * @param {string} [status] 
          * @param {Array<string>} [type] 
+         * @param {string} [category] 
          * @param {number} [page] 
          * @param {number} [pageSize] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async tasksGet(status?: string, type?: Array<string>, page?: number, pageSize?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskListDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tasksGet(status, type, page, pageSize, options);
+        async tasksGet(status?: string, type?: Array<string>, category?: string, page?: number, pageSize?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskListDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.tasksGet(status, type, category, page, pageSize, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TasksApi.tasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Marks an open case task as done, as the Creditor app\'s \"Mark as done\" does. Only three task types can be completed:  - **ReplyToChat**: no reply is needed. Nothing is sent to the partner. - **ClientInputRequired**: you have done what the partner asked. As in the Creditor app, the partner is not told; the case resumes when the partner resumes it. - **MoreInfoNeeded**: you have sent the information. You must first write in the case chat (POST /cases/{caseId}/chats) or upload a file (POST /cases/{caseId}/files); otherwise 422 ClientResponseRequired. The collection partner is then told that you answered.  Any other task type returns 422 TaskNotCompletable: use its solutionUrl. Completing a task that is already solved returns it unchanged and sends nothing again, so a retry is safe.  **Who:** with an API key, `userEmail` names the team member doing it. Through a connected assistant it is always the person who connected it.
+         * @summary Complete a task
+         * @param {string} taskId 
+         * @param {DebituraWebExternalApiContractsV1TasksTaskActionRequest} [debituraWebExternalApiContractsV1TasksTaskActionRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async tasksTaskIdCompletePost(taskId: string, debituraWebExternalApiContractsV1TasksTaskActionRequest?: DebituraWebExternalApiContractsV1TasksTaskActionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.tasksTaskIdCompletePost(taskId, debituraWebExternalApiContractsV1TasksTaskActionRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TasksApi.tasksTaskIdCompletePost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one task of your account, open or solved, with its `category`, `actions` and solutionUrl. Use it after a `task.created` or `task.solved` webhook to read what the task needs.
+         * @summary Get one task
+         * @param {string} taskId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async tasksTaskIdGet(taskId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.tasksTaskIdGet(taskId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TasksApi.tasksTaskIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers an open ReviewPartner task with a rating of the collection partner on a closed case, the same review as in the Creditor app. **Only a signed-in person, through a connected assistant (MCP), may rate**: the answers must be that person\'s own. An API key gets 422 PersonRequired; it can skip the request instead (POST /tasks/{taskId}/skip).  `explanationClarity` (did the partner explain why collection was not possible: Yes, Somewhat or No) is required when the case closed without a successful collection, and not allowed otherwise. Rating a case twice returns the first rating\'s task unchanged.
+         * @summary Rate the collection partner
+         * @param {string} taskId 
+         * @param {DebituraWebExternalApiContractsV1TasksRateTaskRequest} [debituraWebExternalApiContractsV1TasksRateTaskRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async tasksTaskIdRatePost(taskId: string, debituraWebExternalApiContractsV1TasksRateTaskRequest?: DebituraWebExternalApiContractsV1TasksRateTaskRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.tasksTaskIdRatePost(taskId, debituraWebExternalApiContractsV1TasksRateTaskRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TasksApi.tasksTaskIdRatePost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Declines an open ReviewPartner task: no rating of the collection partner is given for this case. Any other task type returns 422 TaskNotCompletable. Skipping a request that is already closed returns the task unchanged.  **Who:** with an API key, `userEmail` names the team member doing it; they must be an admin or user of your account. Through a connected assistant it is always the person who connected it.
+         * @summary Skip a partner rating
+         * @param {string} taskId 
+         * @param {DebituraWebExternalApiContractsV1TasksTaskActionRequest} [debituraWebExternalApiContractsV1TasksTaskActionRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async tasksTaskIdSkipPost(taskId: string, debituraWebExternalApiContractsV1TasksTaskActionRequest?: DebituraWebExternalApiContractsV1TasksTaskActionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.tasksTaskIdSkipPost(taskId, debituraWebExternalApiContractsV1TasksTaskActionRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TasksApi.tasksTaskIdSkipPost']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -125,14 +368,54 @@ export const TasksApiFactory = function (configuration?: Configuration, basePath
     const localVarFp = TasksApiFp(configuration)
     return {
         /**
-         * Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case\'s chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log. Poll it, don\'t assume a task you\'ve seen before is still open.  **Every task has a solutionUrl** — an absolute link, identical to the one used inside the Creditor app itself, that a human can open to resolve the task in one click, no matter the task type.  **Some tasks also have an `action`** — a machine-readable hint pointing at the exact existing API call that resolves the task directly, with no human required. Today that\'s the chat-driven cluster (ReplyToChat, ClientInputRequired, MoreInfoNeeded) — post a message via POST /cases/{caseId}/chats and the task resolves itself once the case leaves its needs-info state. Tasks without an action are `action: null` — resolve those via solutionUrl.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case\'s lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
+         * Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case\'s chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log; don\'t assume a task you\'ve seen before is still open. Subscribe to the task.created and task.solved webhooks instead of polling.  **Every task has a solutionUrl** — an absolute link that opens the relevant page in the Creditor app.  **Some tasks also have an `action`** — a machine-readable hint for the API call that resolves the task. A ReplyToChat task for the current conversation can link to POST /cases/{caseId}/chats. Use solutionUrl to reply in an earlier conversation. Other types return `action: null`; use `actions` instead, which lists every call, including POST /tasks/{taskId}/complete for ClientInputRequired and MoreInfoNeeded.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case\'s lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Every task has a `category` and `actions`.** `category` is `setup` (a person finishes it once in the Creditor app, through solutionUrl: contracts, payout bank account, KYC, accepting a partner transfer) or `case` (day-to-day work on a case). `actions` lists every API call that acts on the open task, with the IDs filled in: `reply`, `uploadFile`, `complete`, `skip` or `rate`. An action with `needsPerson: true` can only be made by a signed-in person through a connected assistant.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types - category — setup or case  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
          * @summary List your open tasks
          * @param {TasksApiTasksGetRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         tasksGet(requestParameters: TasksApiTasksGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskListDto> {
-            return localVarFp.tasksGet(requestParameters.status, requestParameters.type, requestParameters.page, requestParameters.pageSize, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksGet(requestParameters.status, requestParameters.type, requestParameters.category, requestParameters.page, requestParameters.pageSize, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Marks an open case task as done, as the Creditor app\'s \"Mark as done\" does. Only three task types can be completed:  - **ReplyToChat**: no reply is needed. Nothing is sent to the partner. - **ClientInputRequired**: you have done what the partner asked. As in the Creditor app, the partner is not told; the case resumes when the partner resumes it. - **MoreInfoNeeded**: you have sent the information. You must first write in the case chat (POST /cases/{caseId}/chats) or upload a file (POST /cases/{caseId}/files); otherwise 422 ClientResponseRequired. The collection partner is then told that you answered.  Any other task type returns 422 TaskNotCompletable: use its solutionUrl. Completing a task that is already solved returns it unchanged and sends nothing again, so a retry is safe.  **Who:** with an API key, `userEmail` names the team member doing it. Through a connected assistant it is always the person who connected it.
+         * @summary Complete a task
+         * @param {TasksApiTasksTaskIdCompletePostRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        tasksTaskIdCompletePost(requestParameters: TasksApiTasksTaskIdCompletePostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskDto> {
+            return localVarFp.tasksTaskIdCompletePost(requestParameters.taskId, requestParameters.debituraWebExternalApiContractsV1TasksTaskActionRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one task of your account, open or solved, with its `category`, `actions` and solutionUrl. Use it after a `task.created` or `task.solved` webhook to read what the task needs.
+         * @summary Get one task
+         * @param {TasksApiTasksTaskIdGetRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        tasksTaskIdGet(requestParameters: TasksApiTasksTaskIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskDto> {
+            return localVarFp.tasksTaskIdGet(requestParameters.taskId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers an open ReviewPartner task with a rating of the collection partner on a closed case, the same review as in the Creditor app. **Only a signed-in person, through a connected assistant (MCP), may rate**: the answers must be that person\'s own. An API key gets 422 PersonRequired; it can skip the request instead (POST /tasks/{taskId}/skip).  `explanationClarity` (did the partner explain why collection was not possible: Yes, Somewhat or No) is required when the case closed without a successful collection, and not allowed otherwise. Rating a case twice returns the first rating\'s task unchanged.
+         * @summary Rate the collection partner
+         * @param {TasksApiTasksTaskIdRatePostRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        tasksTaskIdRatePost(requestParameters: TasksApiTasksTaskIdRatePostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskDto> {
+            return localVarFp.tasksTaskIdRatePost(requestParameters.taskId, requestParameters.debituraWebExternalApiContractsV1TasksRateTaskRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Declines an open ReviewPartner task: no rating of the collection partner is given for this case. Any other task type returns 422 TaskNotCompletable. Skipping a request that is already closed returns the task unchanged.  **Who:** with an API key, `userEmail` names the team member doing it; they must be an admin or user of your account. Through a connected assistant it is always the person who connected it.
+         * @summary Skip a partner rating
+         * @param {TasksApiTasksTaskIdSkipPostRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        tasksTaskIdSkipPost(requestParameters: TasksApiTasksTaskIdSkipPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalApiContractsV1TasksTaskDto> {
+            return localVarFp.tasksTaskIdSkipPost(requestParameters.taskId, requestParameters.debituraWebExternalApiContractsV1TasksTaskActionRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -159,6 +442,13 @@ export interface TasksApiTasksGetRequest {
 
     /**
      * 
+     * @type {string}
+     * @memberof TasksApiTasksGet
+     */
+    readonly category?: string
+
+    /**
+     * 
      * @type {number}
      * @memberof TasksApiTasksGet
      */
@@ -173,6 +463,83 @@ export interface TasksApiTasksGetRequest {
 }
 
 /**
+ * Request parameters for tasksTaskIdCompletePost operation in TasksApi.
+ * @export
+ * @interface TasksApiTasksTaskIdCompletePostRequest
+ */
+export interface TasksApiTasksTaskIdCompletePostRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof TasksApiTasksTaskIdCompletePost
+     */
+    readonly taskId: string
+
+    /**
+     * 
+     * @type {DebituraWebExternalApiContractsV1TasksTaskActionRequest}
+     * @memberof TasksApiTasksTaskIdCompletePost
+     */
+    readonly debituraWebExternalApiContractsV1TasksTaskActionRequest?: DebituraWebExternalApiContractsV1TasksTaskActionRequest
+}
+
+/**
+ * Request parameters for tasksTaskIdGet operation in TasksApi.
+ * @export
+ * @interface TasksApiTasksTaskIdGetRequest
+ */
+export interface TasksApiTasksTaskIdGetRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof TasksApiTasksTaskIdGet
+     */
+    readonly taskId: string
+}
+
+/**
+ * Request parameters for tasksTaskIdRatePost operation in TasksApi.
+ * @export
+ * @interface TasksApiTasksTaskIdRatePostRequest
+ */
+export interface TasksApiTasksTaskIdRatePostRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof TasksApiTasksTaskIdRatePost
+     */
+    readonly taskId: string
+
+    /**
+     * 
+     * @type {DebituraWebExternalApiContractsV1TasksRateTaskRequest}
+     * @memberof TasksApiTasksTaskIdRatePost
+     */
+    readonly debituraWebExternalApiContractsV1TasksRateTaskRequest?: DebituraWebExternalApiContractsV1TasksRateTaskRequest
+}
+
+/**
+ * Request parameters for tasksTaskIdSkipPost operation in TasksApi.
+ * @export
+ * @interface TasksApiTasksTaskIdSkipPostRequest
+ */
+export interface TasksApiTasksTaskIdSkipPostRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof TasksApiTasksTaskIdSkipPost
+     */
+    readonly taskId: string
+
+    /**
+     * 
+     * @type {DebituraWebExternalApiContractsV1TasksTaskActionRequest}
+     * @memberof TasksApiTasksTaskIdSkipPost
+     */
+    readonly debituraWebExternalApiContractsV1TasksTaskActionRequest?: DebituraWebExternalApiContractsV1TasksTaskActionRequest
+}
+
+/**
  * TasksApi - object-oriented interface
  * @export
  * @class TasksApi
@@ -180,7 +547,7 @@ export interface TasksApiTasksGetRequest {
  */
 export class TasksApi extends BaseAPI {
     /**
-     * Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case\'s chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log. Poll it, don\'t assume a task you\'ve seen before is still open.  **Every task has a solutionUrl** — an absolute link, identical to the one used inside the Creditor app itself, that a human can open to resolve the task in one click, no matter the task type.  **Some tasks also have an `action`** — a machine-readable hint pointing at the exact existing API call that resolves the task directly, with no human required. Today that\'s the chat-driven cluster (ReplyToChat, ClientInputRequired, MoreInfoNeeded) — post a message via POST /cases/{caseId}/chats and the task resolves itself once the case leaves its needs-info state. Tasks without an action are `action: null` — resolve those via solutionUrl.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case\'s lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
+     * Returns a paginated, account-wide list of every task (action-item) your account currently has — across ALL cases, not just one. Use GET /cases/{id}/tasks instead to scope this to a single case.  **What is a task?** A task is something the platform needs YOU to do before a case can proceed — e.g. reply to a chat message, sign a contract, or assign a bank account for payouts. Tasks auto-resolve when the underlying condition clears (for example, once you reply to the case\'s chat, the ReplyToChat task disappears on its own) — this is a live work queue, not an append-only log; don\'t assume a task you\'ve seen before is still open. Subscribe to the task.created and task.solved webhooks instead of polling.  **Every task has a solutionUrl** — an absolute link that opens the relevant page in the Creditor app.  **Some tasks also have an `action`** — a machine-readable hint for the API call that resolves the task. A ReplyToChat task for the current conversation can link to POST /cases/{caseId}/chats. Use solutionUrl to reply in an earlier conversation. Other types return `action: null`; use `actions` instead, which lists every call, including POST /tasks/{taskId}/complete for ClientInputRequired and MoreInfoNeeded.  **Some tasks also carry a `leadId`** — the lead the task is decided on. The quote-review tasks both mean a quote is waiting on YOUR decision: IncumbentLegalQuotePending — the partner already on the case has sent a legal-offer quote for you to approve or decline; ReviewQuotes — one or more quotes have arrived on the case\'s lead and you must choose how to proceed. The two never appear together on the same lead. Both are attached to a case, so they return `caseId` AND `leadId`, and their solutionUrl points at the lead rather than the case. The older SelectQuoteWinner task also carries a `leadId`, but is attached to the lead itself — so it has no `caseId` and never appears under GET /cases/{id}/tasks.  **Every task has a `category` and `actions`.** `category` is `setup` (a person finishes it once in the Creditor app, through solutionUrl: contracts, payout bank account, KYC, accepting a partner transfer) or `case` (day-to-day work on a case). `actions` lists every API call that acts on the open task, with the IDs filled in: `reply`, `uploadFile`, `complete`, `skip` or `rate`. An action with `needsPerson: true` can only be made by a signed-in person through a connected assistant.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat&type=SignContract) — restrict to specific task types - category — setup or case  **Pagination:** - Page (default: 1), PageSize (default: 10, max: 100)
      * @summary List your open tasks
      * @param {TasksApiTasksGetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -188,7 +555,55 @@ export class TasksApi extends BaseAPI {
      * @memberof TasksApi
      */
     public tasksGet(requestParameters: TasksApiTasksGetRequest = {}, options?: RawAxiosRequestConfig) {
-        return TasksApiFp(this.configuration).tasksGet(requestParameters.status, requestParameters.type, requestParameters.page, requestParameters.pageSize, options).then((request) => request(this.axios, this.basePath));
+        return TasksApiFp(this.configuration).tasksGet(requestParameters.status, requestParameters.type, requestParameters.category, requestParameters.page, requestParameters.pageSize, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Marks an open case task as done, as the Creditor app\'s \"Mark as done\" does. Only three task types can be completed:  - **ReplyToChat**: no reply is needed. Nothing is sent to the partner. - **ClientInputRequired**: you have done what the partner asked. As in the Creditor app, the partner is not told; the case resumes when the partner resumes it. - **MoreInfoNeeded**: you have sent the information. You must first write in the case chat (POST /cases/{caseId}/chats) or upload a file (POST /cases/{caseId}/files); otherwise 422 ClientResponseRequired. The collection partner is then told that you answered.  Any other task type returns 422 TaskNotCompletable: use its solutionUrl. Completing a task that is already solved returns it unchanged and sends nothing again, so a retry is safe.  **Who:** with an API key, `userEmail` names the team member doing it. Through a connected assistant it is always the person who connected it.
+     * @summary Complete a task
+     * @param {TasksApiTasksTaskIdCompletePostRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TasksApi
+     */
+    public tasksTaskIdCompletePost(requestParameters: TasksApiTasksTaskIdCompletePostRequest, options?: RawAxiosRequestConfig) {
+        return TasksApiFp(this.configuration).tasksTaskIdCompletePost(requestParameters.taskId, requestParameters.debituraWebExternalApiContractsV1TasksTaskActionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one task of your account, open or solved, with its `category`, `actions` and solutionUrl. Use it after a `task.created` or `task.solved` webhook to read what the task needs.
+     * @summary Get one task
+     * @param {TasksApiTasksTaskIdGetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TasksApi
+     */
+    public tasksTaskIdGet(requestParameters: TasksApiTasksTaskIdGetRequest, options?: RawAxiosRequestConfig) {
+        return TasksApiFp(this.configuration).tasksTaskIdGet(requestParameters.taskId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers an open ReviewPartner task with a rating of the collection partner on a closed case, the same review as in the Creditor app. **Only a signed-in person, through a connected assistant (MCP), may rate**: the answers must be that person\'s own. An API key gets 422 PersonRequired; it can skip the request instead (POST /tasks/{taskId}/skip).  `explanationClarity` (did the partner explain why collection was not possible: Yes, Somewhat or No) is required when the case closed without a successful collection, and not allowed otherwise. Rating a case twice returns the first rating\'s task unchanged.
+     * @summary Rate the collection partner
+     * @param {TasksApiTasksTaskIdRatePostRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TasksApi
+     */
+    public tasksTaskIdRatePost(requestParameters: TasksApiTasksTaskIdRatePostRequest, options?: RawAxiosRequestConfig) {
+        return TasksApiFp(this.configuration).tasksTaskIdRatePost(requestParameters.taskId, requestParameters.debituraWebExternalApiContractsV1TasksRateTaskRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Declines an open ReviewPartner task: no rating of the collection partner is given for this case. Any other task type returns 422 TaskNotCompletable. Skipping a request that is already closed returns the task unchanged.  **Who:** with an API key, `userEmail` names the team member doing it; they must be an admin or user of your account. Through a connected assistant it is always the person who connected it.
+     * @summary Skip a partner rating
+     * @param {TasksApiTasksTaskIdSkipPostRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TasksApi
+     */
+    public tasksTaskIdSkipPost(requestParameters: TasksApiTasksTaskIdSkipPostRequest, options?: RawAxiosRequestConfig) {
+        return TasksApiFp(this.configuration).tasksTaskIdSkipPost(requestParameters.taskId, requestParameters.debituraWebExternalApiContractsV1TasksTaskActionRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

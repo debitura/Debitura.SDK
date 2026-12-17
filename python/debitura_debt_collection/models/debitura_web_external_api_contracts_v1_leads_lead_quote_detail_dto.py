@@ -22,6 +22,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_leads_lead_quote_pricing_dto import DebituraWebExternalApiContractsV1LeadsLeadQuotePricingDto
+from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_leads_quote_decision_dto import DebituraWebExternalApiContractsV1LeadsQuoteDecisionDto
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -43,7 +44,11 @@ class DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto(BaseModel):
     full_quote_link: Optional[StrictStr] = Field(default=None, alias="fullQuoteLink")
     date_created: Optional[datetime] = Field(default=None, alias="dateCreated")
     date_updated: Optional[datetime] = Field(default=None, alias="dateUpdated")
-    __properties: ClassVar[List[str]] = ["quoteId", "quoteRequestId", "partnerId", "partnerName", "status", "agreementType", "pricing", "currency", "proposedSolution", "feeComments", "partnerWhyUsSection", "fullQuoteLink", "dateCreated", "dateUpdated"]
+    phase: Optional[StrictStr] = Field(default=None, description="The case phase this quote offers to work in (Pre-legal / Legal / Enforcement). Null = unspecified.")
+    offer_nature: Optional[StrictStr] = Field(default=None, description="Recommendation or Required: declining a Required legal quote pauses the case. Null = unspecified.", alias="offerNature")
+    terms_fingerprint: Optional[StrictStr] = Field(default=None, description="Changes whenever a term shown to the person changes; send it with an accept or decline.", alias="termsFingerprint")
+    decision: Optional[DebituraWebExternalApiContractsV1LeadsQuoteDecisionDto] = None
+    __properties: ClassVar[List[str]] = ["quoteId", "quoteRequestId", "partnerId", "partnerName", "status", "agreementType", "pricing", "currency", "proposedSolution", "feeComments", "partnerWhyUsSection", "fullQuoteLink", "dateCreated", "dateUpdated", "phase", "offerNature", "termsFingerprint", "decision"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,6 +92,9 @@ class DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of pricing
         if self.pricing:
             _dict['pricing'] = self.pricing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of decision
+        if self.decision:
+            _dict['decision'] = self.decision.to_dict()
         # set to None if partner_name (nullable) is None
         # and model_fields_set contains the field
         if self.partner_name is None and "partner_name" in self.model_fields_set:
@@ -132,6 +140,21 @@ class DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto(BaseModel):
         if self.date_updated is None and "date_updated" in self.model_fields_set:
             _dict['dateUpdated'] = None
 
+        # set to None if phase (nullable) is None
+        # and model_fields_set contains the field
+        if self.phase is None and "phase" in self.model_fields_set:
+            _dict['phase'] = None
+
+        # set to None if offer_nature (nullable) is None
+        # and model_fields_set contains the field
+        if self.offer_nature is None and "offer_nature" in self.model_fields_set:
+            _dict['offerNature'] = None
+
+        # set to None if terms_fingerprint (nullable) is None
+        # and model_fields_set contains the field
+        if self.terms_fingerprint is None and "terms_fingerprint" in self.model_fields_set:
+            _dict['termsFingerprint'] = None
+
         return _dict
 
     @classmethod
@@ -157,7 +180,11 @@ class DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto(BaseModel):
             "partnerWhyUsSection": obj.get("partnerWhyUsSection"),
             "fullQuoteLink": obj.get("fullQuoteLink"),
             "dateCreated": obj.get("dateCreated"),
-            "dateUpdated": obj.get("dateUpdated")
+            "dateUpdated": obj.get("dateUpdated"),
+            "phase": obj.get("phase"),
+            "offerNature": obj.get("offerNature"),
+            "termsFingerprint": obj.get("termsFingerprint"),
+            "decision": DebituraWebExternalApiContractsV1LeadsQuoteDecisionDto.from_dict(obj["decision"]) if obj.get("decision") is not None else None
         })
         return _obj
 

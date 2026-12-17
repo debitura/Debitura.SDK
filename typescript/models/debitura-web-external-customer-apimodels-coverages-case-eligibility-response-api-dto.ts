@@ -30,7 +30,7 @@ import type { DebituraWebExternalCustomerAPIModelsCoveragesPowerOfAttorneyStatus
  */
 export interface DebituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityResponseApiDTO {
     /**
-     * Whether a collection partner is available for this case
+     * Whether this case clears the admission checks and has a collection partner.
      * @type {boolean}
      * @memberof DebituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityResponseApiDTO
      */
@@ -60,7 +60,7 @@ export interface DebituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityRes
      */
     'errorMessage'?: string | null;
     /**
-     * Stable machine-readable reason, present whenever ErrorMessage is. One of: NoGeographicCoverage, AmountBelowMinimum, AmountAboveMaximum, DebtorTypeNotCovered, NotCoveredByPartnerRules, ExcludedForClient, EligibilityUndetermined.  Only NoGeographicCoverage means we have no partner in the jurisdiction. AmountBelowMinimum means the geography IS covered and only the claim amount fell short. EligibilityUndetermined is a transient failure on our side, not a statement about coverage.
+     * Stable machine-readable reason, present whenever ErrorMessage is. One of: NoGeographicCoverage, AmountBelowMinimum, AmountAboveMaximum, DebtorTypeNotCovered, NotCoveredByPartnerRules, ExcludedForClient, EligibilityUndetermined, UnsupportedCountry, CreditorBlocked.  Only NoGeographicCoverage means we have no partner in the jurisdiction. AmountBelowMinimum means the geography IS covered and only the claim amount fell short. EligibilityUndetermined is a transient failure on our side, not a statement about coverage.
      * @type {string}
      * @memberof DebituraWebExternalCustomerAPIModelsCoveragesCaseEligibilityResponseApiDTO
      */

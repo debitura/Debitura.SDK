@@ -5,6 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**note_id** | **str** | On a note in the collecting partner&#39;s own case timeline: the note&#39;s id, for use with PATCH /cases/{id}/notes/{noteId}. Absent on every other item and in every other timeline. | [optional] 
+**visibility** | **str** | On a note in the collecting partner&#39;s own case timeline: who sees the note, \&quot;shared\&quot; or \&quot;private\&quot;. Absent on every other item and in every other timeline. Private notes appear only in the collecting firm&#39;s own timeline. | [optional] 
 **var_date** | **datetime** |  | [optional] 
 **type** | **str** |  | 
 **title** | **str** |  | 

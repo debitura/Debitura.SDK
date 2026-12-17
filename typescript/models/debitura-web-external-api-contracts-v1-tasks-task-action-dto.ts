@@ -32,5 +32,23 @@ export interface DebituraWebExternalApiContractsV1TasksTaskActionDto {
      * @memberof DebituraWebExternalApiContractsV1TasksTaskActionDto
      */
     'path'?: string | null;
+    /**
+     * What the call does: `reply`, `uploadFile`, `complete`, `skip`, `rate` or `answerValidationRequest`.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1TasksTaskActionDto
+     */
+    'kind'?: string | null;
+    /**
+     * True when only a signed-in person, through a connected assistant (MCP), may make the call. A plain API key gets `422 PersonRequired`.
+     * @type {boolean}
+     * @memberof DebituraWebExternalApiContractsV1TasksTaskActionDto
+     */
+    'needsPerson'?: boolean;
+    /**
+     * True when the person must see and explicitly confirm terms before the call is made.
+     * @type {boolean}
+     * @memberof DebituraWebExternalApiContractsV1TasksTaskActionDto
+     */
+    'needsConfirmation'?: boolean;
 }
 

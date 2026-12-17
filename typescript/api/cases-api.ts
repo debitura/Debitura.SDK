@@ -22,8 +22,6 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import type { DebituraDomainServicesCaseValidationCaseValidationStatusDto } from '../models';
-// @ts-ignore
 import type { DebituraWebExternalApiContractsV1CasesBusinessErrorResponseApiDTO } from '../models';
 // @ts-ignore
 import type { DebituraWebExternalApiContractsV1CasesCaseContractStatusApiDTO } from '../models';
@@ -61,6 +59,20 @@ import type { DebituraWebExternalApiContractsV1LeadsLeadQuoteListDto } from '../
 import type { DebituraWebExternalApiContractsV1PaymentsPaymentDto } from '../models';
 // @ts-ignore
 import type { DebituraWebExternalApiContractsV1TasksTaskDto } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest } from '../models';
+// @ts-ignore
+import type { DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto } from '../models';
 /**
  * CasesApi - axios parameter creator
  * @export
@@ -68,7 +80,7 @@ import type { DebituraWebExternalApiContractsV1TasksTaskDto } from '../models';
 export const CasesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created.
+         * Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created. For a reference containing `/` or `\\`, use the query form and URL-encode the value.
          * @summary Fetch case by creditor reference
          * @param {string} creditorReference 
          * @param {*} [options] Override http request option.
@@ -96,6 +108,50 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             // authentication Bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns case details for your own reference as supplied when the case was created. URL-encode the `creditorReference` value. For example, use `?creditorReference=2026%2F001` for `2026/001`.
+         * @summary Fetch case by creditor reference using a query parameter
+         * @param {string} creditorReference 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        casesByCreditorReferenceGet: async (creditorReference: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'creditorReference' is not null or undefined
+            assertParamExists('casesByCreditorReferenceGet', 'creditorReference', creditorReference)
+            const localVarPath = `/cases/by-creditor-reference`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKey required
+            await setApiKeyToObject(localVarHeaderParameter, "XApiKey", configuration)
+
+            // authentication Bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (creditorReference !== undefined) {
+                localVarQueryParameter['creditorReference'] = creditorReference;
+            }
 
 
     
@@ -308,6 +364,51 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
+         * Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+         * @summary Preview closing a case
+         * @param {string} id 
+         * @param {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest} [debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        casesIdClosurePreviewPost: async (id: string, debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('casesIdClosurePreviewPost', 'id', id)
+            const localVarPath = `/cases/{id}/closure/preview`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKey required
+            await setApiKeyToObject(localVarHeaderParameter, "XApiKey", configuration)
+
+            // authentication Bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the signing status of the SDCA (Standard Debt Collection Agreement), PoA (Power of Attorney), and Jurisdiction Pricing Appendix for a case.  **Use case:** When a case is stuck in PendingContractSigning, use this endpoint to determine which contract is missing and get the signing URL.  **Response:** - sdca: Always present — shows whether the debt collection agreement is signed - poa: Present only if a collection partner is assigned — shows whether the power of attorney is signed for that partner - NeedsPoaSigning: true when the case is blocked because a required PoA or Jurisdiction Pricing Appendix has not been signed - Each contract item includes a solutionUrl if signing or re-signing is needed - The solutionUrl is context-aware: referral partner bearer tokens get referral onboarding URLs, API keys get creditor app URLs
          * @summary Get contract signing status for a case
          * @param {string} id 
@@ -431,7 +532,7 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
+         * Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case. When the case is waiting for more information and has a collecting partner, Debitura creates a task for that partner to review the response or reuses the open task. Then complete the MoreInfoNeeded task with POST /tasks/{taskId}/complete.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - CaseSummary - Case summary - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
          * @summary Upload a file to a case
          * @param {string} id 
          * @param {File} file 
@@ -706,7 +807,7 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Returns complete details for a specific quote including full pricing breakdown.
+         * Returns complete details for a specific quote including full pricing breakdown, its termsFingerprint, and `decision`: whether and how it can be accepted or declined through this API (POST …/accept, …/decline), the exact wording a person confirms, and the Creditor app links that open the decision.
          * @summary Get quote details
          * @param {string} id 
          * @param {string} quoteRequestId 
@@ -755,7 +856,7 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you\'re already working a specific case and want just its outstanding tasks.  **Note:** account-level tasks that aren\'t tied to a single case (e.g. SignContract, AssignBankAccount — these block your whole account, not one case) never appear here; call GET /tasks to see those. The same goes for lead-scoped tasks (e.g. SelectQuoteWinner), which are attached to a lead rather than a case.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case\'s page.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
+         * Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you\'re already working a specific case and want just its outstanding tasks.  **Task scope:** use GET /tasks for account-level tasks such as SignContract, account-level AssignBankAccount, and lead-scoped tasks such as SelectQuoteWinner. An AssignBankAccount request for this case appears here.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case\'s page.  Each task carries `category` (setup or case) and `actions`, the API calls that act on it — see GET /tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
          * @summary List tasks for a case
          * @param {string} id 
          * @param {string} [status] 
@@ -847,7 +948,7 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Returns the full creditor-facing validation status for a case, including the resolution area and description for each outstanding item.  **When to call:** Check `validation.needsInfo` on `GET /cases/{id}`. If `true`, call this endpoint to retrieve the item-level breakdown of what the creditor must supply.  **Safety:** Only creditor-facing resolution areas are returned. Internal areas (InternalReview, AdminReview) and sensitive fields (Rationale, Confidence) are never exposed.
+         * Returns creditor-facing status and, when there is an actionable request, the run ID, portal URL and current unanswered question.
          * @summary Get full validation detail for a case
          * @param {string} id 
          * @param {*} [options] Override http request option.
@@ -881,6 +982,103 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Submit a complete answer to the current validation run. Repeat the same answer and Idempotency-Key to recover the receipt. Changes to price or partner and evidence files require the portal.
+         * @summary Answer a case validation request
+         * @param {string} id 
+         * @param {string} idempotencyKey 
+         * @param {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest} [debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        casesIdValidationResponsesPost: async (id: string, idempotencyKey: string, debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('casesIdValidationResponsesPost', 'id', id)
+            // verify required parameter 'idempotencyKey' is not null or undefined
+            assertParamExists('casesIdValidationResponsesPost', 'idempotencyKey', idempotencyKey)
+            const localVarPath = `/cases/{id}/validation/responses`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKey required
+            await setApiKeyToObject(localVarHeaderParameter, "XApiKey", configuration)
+
+            // authentication Bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Closes the case at once, free of charge, when the preview returned path \"withdraw\". The partner is told to stop all collection. This cannot be undone. Calling it again returns the earlier withdrawal.
+         * @summary Withdraw a case after its collection period
+         * @param {string} id 
+         * @param {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest} [debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        casesIdWithdrawPost: async (id: string, debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('casesIdWithdrawPost', 'id', id)
+            const localVarPath = `/cases/{id}/withdraw`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKey required
+            await setApiKeyToObject(localVarHeaderParameter, "XApiKey", configuration)
+
+            // authentication Bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -934,7 +1132,7 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., \'DKK\', \'EUR\', \'USD\') - Debtor.Type - \'Company\' or \'Private\' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., \'CA\', \'NY\')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, improves pricing tier accuracy at the 180-day threshold; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
+         * Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., \'DKK\', \'EUR\', \'USD\') - Debtor.Type - \'Company\' or \'Private\' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., \'CA\', \'NY\')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, stored with the case; pricing uses the 12- and 24-month portions; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
          * @summary Preview case eligibility and requirements
          * @param {DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel} [debituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel] 
          * @param {*} [options] Override http request option.
@@ -985,7 +1183,7 @@ export const CasesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CasesApiAxiosParamCreator(configuration)
     return {
         /**
-         * Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created.
+         * Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created. For a reference containing `/` or `\\`, use the query form and URL-encode the value.
          * @summary Fetch case by creditor reference
          * @param {string} creditorReference 
          * @param {*} [options] Override http request option.
@@ -995,6 +1193,19 @@ export const CasesApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.casesByCreditorReferenceCreditorReferenceGet(creditorReference, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CasesApi.casesByCreditorReferenceCreditorReferenceGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns case details for your own reference as supplied when the case was created. URL-encode the `creditorReference` value. For example, use `?creditorReference=2026%2F001` for `2026/001`.
+         * @summary Fetch case by creditor reference using a query parameter
+         * @param {string} creditorReference 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async casesByCreditorReferenceGet(creditorReference: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalApiContractsV1CasesInvoiceDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.casesByCreditorReferenceGet(creditorReference, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CasesApi.casesByCreditorReferenceGet']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1057,6 +1268,20 @@ export const CasesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+         * @summary Preview closing a case
+         * @param {string} id 
+         * @param {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest} [debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async casesIdClosurePreviewPost(id: string, debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.casesIdClosurePreviewPost(id, debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CasesApi.casesIdClosurePreviewPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the signing status of the SDCA (Standard Debt Collection Agreement), PoA (Power of Attorney), and Jurisdiction Pricing Appendix for a case.  **Use case:** When a case is stuck in PendingContractSigning, use this endpoint to determine which contract is missing and get the signing URL.  **Response:** - sdca: Always present — shows whether the debt collection agreement is signed - poa: Present only if a collection partner is assigned — shows whether the power of attorney is signed for that partner - NeedsPoaSigning: true when the case is blocked because a required PoA or Jurisdiction Pricing Appendix has not been signed - Each contract item includes a solutionUrl if signing or re-signing is needed - The solutionUrl is context-aware: referral partner bearer tokens get referral onboarding URLs, API keys get creditor app URLs
          * @summary Get contract signing status for a case
          * @param {string} id 
@@ -1096,7 +1321,7 @@ export const CasesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
+         * Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case. When the case is waiting for more information and has a collecting partner, Debitura creates a task for that partner to review the response or reuses the open task. Then complete the MoreInfoNeeded task with POST /tasks/{taskId}/complete.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - CaseSummary - Case summary - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
          * @summary Upload a file to a case
          * @param {string} id 
          * @param {File} file 
@@ -1179,7 +1404,7 @@ export const CasesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns complete details for a specific quote including full pricing breakdown.
+         * Returns complete details for a specific quote including full pricing breakdown, its termsFingerprint, and `decision`: whether and how it can be accepted or declined through this API (POST …/accept, …/decline), the exact wording a person confirms, and the Creditor app links that open the decision.
          * @summary Get quote details
          * @param {string} id 
          * @param {string} quoteRequestId 
@@ -1194,7 +1419,7 @@ export const CasesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you\'re already working a specific case and want just its outstanding tasks.  **Note:** account-level tasks that aren\'t tied to a single case (e.g. SignContract, AssignBankAccount — these block your whole account, not one case) never appear here; call GET /tasks to see those. The same goes for lead-scoped tasks (e.g. SelectQuoteWinner), which are attached to a lead rather than a case.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case\'s page.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
+         * Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you\'re already working a specific case and want just its outstanding tasks.  **Task scope:** use GET /tasks for account-level tasks such as SignContract, account-level AssignBankAccount, and lead-scoped tasks such as SelectQuoteWinner. An AssignBankAccount request for this case appears here.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case\'s page.  Each task carries `category` (setup or case) and `actions`, the API calls that act on it — see GET /tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
          * @summary List tasks for a case
          * @param {string} id 
          * @param {string} [status] 
@@ -1222,16 +1447,45 @@ export const CasesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the full creditor-facing validation status for a case, including the resolution area and description for each outstanding item.  **When to call:** Check `validation.needsInfo` on `GET /cases/{id}`. If `true`, call this endpoint to retrieve the item-level breakdown of what the creditor must supply.  **Safety:** Only creditor-facing resolution areas are returned. Internal areas (InternalReview, AdminReview) and sensitive fields (Rationale, Confidence) are never exposed.
+         * Returns creditor-facing status and, when there is an actionable request, the run ID, portal URL and current unanswered question.
          * @summary Get full validation detail for a case
          * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async casesIdValidationGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraDomainServicesCaseValidationCaseValidationStatusDto>> {
+        async casesIdValidationGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.casesIdValidationGet(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CasesApi.casesIdValidationGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Submit a complete answer to the current validation run. Repeat the same answer and Idempotency-Key to recover the receipt. Changes to price or partner and evidence files require the portal.
+         * @summary Answer a case validation request
+         * @param {string} id 
+         * @param {string} idempotencyKey 
+         * @param {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest} [debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async casesIdValidationResponsesPost(id: string, idempotencyKey: string, debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.casesIdValidationResponsesPost(id, idempotencyKey, debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CasesApi.casesIdValidationResponsesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Closes the case at once, free of charge, when the preview returned path \"withdraw\". The partner is told to stop all collection. This cannot be undone. Calling it again returns the earlier withdrawal.
+         * @summary Withdraw a case after its collection period
+         * @param {string} id 
+         * @param {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest} [debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async casesIdWithdrawPost(id: string, debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.casesIdWithdrawPost(id, debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CasesApi.casesIdWithdrawPost']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1249,7 +1503,7 @@ export const CasesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., \'DKK\', \'EUR\', \'USD\') - Debtor.Type - \'Company\' or \'Private\' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., \'CA\', \'NY\')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, improves pricing tier accuracy at the 180-day threshold; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
+         * Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., \'DKK\', \'EUR\', \'USD\') - Debtor.Type - \'Company\' or \'Private\' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., \'CA\', \'NY\')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, stored with the case; pricing uses the 12- and 24-month portions; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
          * @summary Preview case eligibility and requirements
          * @param {DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel} [debituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel] 
          * @param {*} [options] Override http request option.
@@ -1272,7 +1526,7 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
     const localVarFp = CasesApiFp(configuration)
     return {
         /**
-         * Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created.
+         * Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created. For a reference containing `/` or `\\`, use the query form and URL-encode the value.
          * @summary Fetch case by creditor reference
          * @param {CasesApiCasesByCreditorReferenceCreditorReferenceGetRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1280,6 +1534,16 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
          */
         casesByCreditorReferenceCreditorReferenceGet(requestParameters: CasesApiCasesByCreditorReferenceCreditorReferenceGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalApiContractsV1CasesInvoiceDto> {
             return localVarFp.casesByCreditorReferenceCreditorReferenceGet(requestParameters.creditorReference, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns case details for your own reference as supplied when the case was created. URL-encode the `creditorReference` value. For example, use `?creditorReference=2026%2F001` for `2026/001`.
+         * @summary Fetch case by creditor reference using a query parameter
+         * @param {CasesApiCasesByCreditorReferenceGetRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        casesByCreditorReferenceGet(requestParameters: CasesApiCasesByCreditorReferenceGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalApiContractsV1CasesInvoiceDto> {
+            return localVarFp.casesByCreditorReferenceGet(requestParameters.creditorReference, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns case details for the provided Debitura case reference (example: Q8OAXF3W).
@@ -1322,6 +1586,16 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.casesIdChatsPost(requestParameters.id, requestParameters.debituraWebExternalApiContractsV1ChatsSendChatRequest, options).then((request) => request(axios, basePath));
         },
         /**
+         * Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+         * @summary Preview closing a case
+         * @param {CasesApiCasesIdClosurePreviewPostRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        casesIdClosurePreviewPost(requestParameters: CasesApiCasesIdClosurePreviewPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto> {
+            return localVarFp.casesIdClosurePreviewPost(requestParameters.id, requestParameters.debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the signing status of the SDCA (Standard Debt Collection Agreement), PoA (Power of Attorney), and Jurisdiction Pricing Appendix for a case.  **Use case:** When a case is stuck in PendingContractSigning, use this endpoint to determine which contract is missing and get the signing URL.  **Response:** - sdca: Always present — shows whether the debt collection agreement is signed - poa: Present only if a collection partner is assigned — shows whether the power of attorney is signed for that partner - NeedsPoaSigning: true when the case is blocked because a required PoA or Jurisdiction Pricing Appendix has not been signed - Each contract item includes a solutionUrl if signing or re-signing is needed - The solutionUrl is context-aware: referral partner bearer tokens get referral onboarding URLs, API keys get creditor app URLs
          * @summary Get contract signing status for a case
          * @param {CasesApiCasesIdContractStatusGetRequest} requestParameters Request parameters.
@@ -1352,7 +1626,7 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.casesIdFilesGet(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
+         * Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case. When the case is waiting for more information and has a collecting partner, Debitura creates a task for that partner to review the response or reuses the open task. Then complete the MoreInfoNeeded task with POST /tasks/{taskId}/complete.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - CaseSummary - Case summary - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
          * @summary Upload a file to a case
          * @param {CasesApiCasesIdFilesPostRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1412,7 +1686,7 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.casesIdQuoteRequestsQuoteRequestIdQuotesGet(requestParameters.id, requestParameters.quoteRequestId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns complete details for a specific quote including full pricing breakdown.
+         * Returns complete details for a specific quote including full pricing breakdown, its termsFingerprint, and `decision`: whether and how it can be accepted or declined through this API (POST …/accept, …/decline), the exact wording a person confirms, and the Creditor app links that open the decision.
          * @summary Get quote details
          * @param {CasesApiCasesIdQuoteRequestsQuoteRequestIdQuotesQuoteIdGetRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1422,7 +1696,7 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.casesIdQuoteRequestsQuoteRequestIdQuotesQuoteIdGet(requestParameters.id, requestParameters.quoteRequestId, requestParameters.quoteId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you\'re already working a specific case and want just its outstanding tasks.  **Note:** account-level tasks that aren\'t tied to a single case (e.g. SignContract, AssignBankAccount — these block your whole account, not one case) never appear here; call GET /tasks to see those. The same goes for lead-scoped tasks (e.g. SelectQuoteWinner), which are attached to a lead rather than a case.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case\'s page.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
+         * Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you\'re already working a specific case and want just its outstanding tasks.  **Task scope:** use GET /tasks for account-level tasks such as SignContract, account-level AssignBankAccount, and lead-scoped tasks such as SelectQuoteWinner. An AssignBankAccount request for this case appears here.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case\'s page.  Each task carries `category` (setup or case) and `actions`, the API calls that act on it — see GET /tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
          * @summary List tasks for a case
          * @param {CasesApiCasesIdTasksGetRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1442,14 +1716,34 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.casesIdTimelineGet(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the full creditor-facing validation status for a case, including the resolution area and description for each outstanding item.  **When to call:** Check `validation.needsInfo` on `GET /cases/{id}`. If `true`, call this endpoint to retrieve the item-level breakdown of what the creditor must supply.  **Safety:** Only creditor-facing resolution areas are returned. Internal areas (InternalReview, AdminReview) and sensitive fields (Rationale, Confidence) are never exposed.
+         * Returns creditor-facing status and, when there is an actionable request, the run ID, portal URL and current unanswered question.
          * @summary Get full validation detail for a case
          * @param {CasesApiCasesIdValidationGetRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        casesIdValidationGet(requestParameters: CasesApiCasesIdValidationGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraDomainServicesCaseValidationCaseValidationStatusDto> {
+        casesIdValidationGet(requestParameters: CasesApiCasesIdValidationGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto> {
             return localVarFp.casesIdValidationGet(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Submit a complete answer to the current validation run. Repeat the same answer and Idempotency-Key to recover the receipt. Changes to price or partner and evidence files require the portal.
+         * @summary Answer a case validation request
+         * @param {CasesApiCasesIdValidationResponsesPostRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        casesIdValidationResponsesPost(requestParameters: CasesApiCasesIdValidationResponsesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt> {
+            return localVarFp.casesIdValidationResponsesPost(requestParameters.id, requestParameters.idempotencyKey, requestParameters.debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Closes the case at once, free of charge, when the preview returned path \"withdraw\". The partner is told to stop all collection. This cannot be undone. Calling it again returns the earlier withdrawal.
+         * @summary Withdraw a case after its collection period
+         * @param {CasesApiCasesIdWithdrawPostRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        casesIdWithdrawPost(requestParameters: CasesApiCasesIdWithdrawPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt> {
+            return localVarFp.casesIdWithdrawPost(requestParameters.id, requestParameters.debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Creates a new collection case for debt collection.  **Test Mode:** - Set isTest=true to create a test case (case IS created in the database but marked as test data) - Test cases are excluded from production metrics and can be easily filtered or deleted - Use test mode for integration testing and development  **Debtor Rules:** - debtor.type must be \"Company\" or \"Private\"   - Company → debtor.name is mandatory (company name)   - Private → debtor.name is mandatory (person\'s full name)  **Geographic Rules:** - debtor.countryAlpha2 (ISO 3166-1 alpha-2) is always required - debtor.state is a free-text region description - For US debtors: debtor.stateAlpha2 (two-letter state code) is also required – debtor.state is ignored in that scenario - Customer API submissions are limited to cases that match an exclusive pre-legal partner.   If no eligible partner matches, the API returns 422 and does not create a case. The   interactive portal\'s custom-quote/network-lead fallback is not available through this API.  **Claim Amount and Aging — three ways to send it:** 1. `amountToRecover` plus a single `dueDate` 2. `amountToRecover` plus the cumulative `amountToRecoverOver6/12/24Months` buckets 3. `claimLines[]` — send the unpaid invoices and let us do the arithmetic (recommended for multi-invoice claims)  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice — what the debtor still owes on it, already   net of payments received and credit notes issued. It is not the invoice\'s original face value.   Leave fully settled invoices out; every amount must be greater than zero, with at most 2 decimals. - We derive `amountToRecover` and all three age buckets from the lines, so send `claimLines`   **instead of** `amountToRecover` and the `amountToRecoverOver6/12/24Months` fields. Sending both is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim, because the buckets are then computed on the same outstanding   balances the total is computed on. - `claimLines` is a pricing input only. It is not stored and is not shown to the collecting partner —   include a per-invoice breakdown in `comments` if the partner needs to see one. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - If you omit the case-level `dueDate`, it is set to the oldest due date across your lines — so in that   case `date` must not be later than the earliest `claimLines` due date, or the request is rejected with   a 400 on `date`. Send an explicit `dueDate` if you need a different case due date.  **Optional Parameters:** - creditorDivisionId - Assign case to a specific division (for multi-division creditors) - allowPendingContracts - Accept cases with unsigned contracts in \'PendingContractSigning\' status instead of returning 422  **Error Responses:** - 400: Field validation errors (returns JSON object with field names as keys and error arrays as values) - 422: Business rule violations (returns BusinessErrorResponseApiDTO with type, message, and solutionUrl) - 500: Server errors
@@ -1462,7 +1756,7 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.casesPost(requestParameters.idempotencyKey, requestParameters.debituraWebExternalApiContractsV1CasesRequestsCreateCollectionCaseRequestApiViewModel, options).then((request) => request(axios, basePath));
         },
         /**
-         * Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., \'DKK\', \'EUR\', \'USD\') - Debtor.Type - \'Company\' or \'Private\' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., \'CA\', \'NY\')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, improves pricing tier accuracy at the 180-day threshold; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
+         * Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., \'DKK\', \'EUR\', \'USD\') - Debtor.Type - \'Company\' or \'Private\' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., \'CA\', \'NY\')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, stored with the case; pricing uses the 12- and 24-month portions; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
          * @summary Preview case eligibility and requirements
          * @param {CasesApiCasesPreviewPostRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1484,6 +1778,20 @@ export interface CasesApiCasesByCreditorReferenceCreditorReferenceGetRequest {
      * 
      * @type {string}
      * @memberof CasesApiCasesByCreditorReferenceCreditorReferenceGet
+     */
+    readonly creditorReference: string
+}
+
+/**
+ * Request parameters for casesByCreditorReferenceGet operation in CasesApi.
+ * @export
+ * @interface CasesApiCasesByCreditorReferenceGetRequest
+ */
+export interface CasesApiCasesByCreditorReferenceGetRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CasesApiCasesByCreditorReferenceGet
      */
     readonly creditorReference: string
 }
@@ -1591,6 +1899,27 @@ export interface CasesApiCasesIdChatsPostRequest {
      * @memberof CasesApiCasesIdChatsPost
      */
     readonly debituraWebExternalApiContractsV1ChatsSendChatRequest?: DebituraWebExternalApiContractsV1ChatsSendChatRequest
+}
+
+/**
+ * Request parameters for casesIdClosurePreviewPost operation in CasesApi.
+ * @export
+ * @interface CasesApiCasesIdClosurePreviewPostRequest
+ */
+export interface CasesApiCasesIdClosurePreviewPostRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CasesApiCasesIdClosurePreviewPost
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest}
+     * @memberof CasesApiCasesIdClosurePreviewPost
+     */
+    readonly debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest
 }
 
 /**
@@ -1839,6 +2168,55 @@ export interface CasesApiCasesIdValidationGetRequest {
 }
 
 /**
+ * Request parameters for casesIdValidationResponsesPost operation in CasesApi.
+ * @export
+ * @interface CasesApiCasesIdValidationResponsesPostRequest
+ */
+export interface CasesApiCasesIdValidationResponsesPostRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CasesApiCasesIdValidationResponsesPost
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof CasesApiCasesIdValidationResponsesPost
+     */
+    readonly idempotencyKey: string
+
+    /**
+     * 
+     * @type {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest}
+     * @memberof CasesApiCasesIdValidationResponsesPost
+     */
+    readonly debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest
+}
+
+/**
+ * Request parameters for casesIdWithdrawPost operation in CasesApi.
+ * @export
+ * @interface CasesApiCasesIdWithdrawPostRequest
+ */
+export interface CasesApiCasesIdWithdrawPostRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof CasesApiCasesIdWithdrawPost
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest}
+     * @memberof CasesApiCasesIdWithdrawPost
+     */
+    readonly debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest
+}
+
+/**
  * Request parameters for casesPost operation in CasesApi.
  * @export
  * @interface CasesApiCasesPostRequest
@@ -1881,7 +2259,7 @@ export interface CasesApiCasesPreviewPostRequest {
  */
 export class CasesApi extends BaseAPI {
     /**
-     * Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created.
+     * Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created. For a reference containing `/` or `\\`, use the query form and URL-encode the value.
      * @summary Fetch case by creditor reference
      * @param {CasesApiCasesByCreditorReferenceCreditorReferenceGetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1890,6 +2268,18 @@ export class CasesApi extends BaseAPI {
      */
     public casesByCreditorReferenceCreditorReferenceGet(requestParameters: CasesApiCasesByCreditorReferenceCreditorReferenceGetRequest, options?: RawAxiosRequestConfig) {
         return CasesApiFp(this.configuration).casesByCreditorReferenceCreditorReferenceGet(requestParameters.creditorReference, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns case details for your own reference as supplied when the case was created. URL-encode the `creditorReference` value. For example, use `?creditorReference=2026%2F001` for `2026/001`.
+     * @summary Fetch case by creditor reference using a query parameter
+     * @param {CasesApiCasesByCreditorReferenceGetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CasesApi
+     */
+    public casesByCreditorReferenceGet(requestParameters: CasesApiCasesByCreditorReferenceGetRequest, options?: RawAxiosRequestConfig) {
+        return CasesApiFp(this.configuration).casesByCreditorReferenceGet(requestParameters.creditorReference, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1941,6 +2331,18 @@ export class CasesApi extends BaseAPI {
     }
 
     /**
+     * Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+     * @summary Preview closing a case
+     * @param {CasesApiCasesIdClosurePreviewPostRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CasesApi
+     */
+    public casesIdClosurePreviewPost(requestParameters: CasesApiCasesIdClosurePreviewPostRequest, options?: RawAxiosRequestConfig) {
+        return CasesApiFp(this.configuration).casesIdClosurePreviewPost(requestParameters.id, requestParameters.debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the signing status of the SDCA (Standard Debt Collection Agreement), PoA (Power of Attorney), and Jurisdiction Pricing Appendix for a case.  **Use case:** When a case is stuck in PendingContractSigning, use this endpoint to determine which contract is missing and get the signing URL.  **Response:** - sdca: Always present — shows whether the debt collection agreement is signed - poa: Present only if a collection partner is assigned — shows whether the power of attorney is signed for that partner - NeedsPoaSigning: true when the case is blocked because a required PoA or Jurisdiction Pricing Appendix has not been signed - Each contract item includes a solutionUrl if signing or re-signing is needed - The solutionUrl is context-aware: referral partner bearer tokens get referral onboarding URLs, API keys get creditor app URLs
      * @summary Get contract signing status for a case
      * @param {CasesApiCasesIdContractStatusGetRequest} requestParameters Request parameters.
@@ -1977,7 +2379,7 @@ export class CasesApi extends BaseAPI {
     }
 
     /**
-     * Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
+     * Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case. When the case is waiting for more information and has a collecting partner, Debitura creates a task for that partner to review the response or reuses the open task. Then complete the MoreInfoNeeded task with POST /tasks/{taskId}/complete.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - CaseSummary - Case summary - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
      * @summary Upload a file to a case
      * @param {CasesApiCasesIdFilesPostRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2049,7 +2451,7 @@ export class CasesApi extends BaseAPI {
     }
 
     /**
-     * Returns complete details for a specific quote including full pricing breakdown.
+     * Returns complete details for a specific quote including full pricing breakdown, its termsFingerprint, and `decision`: whether and how it can be accepted or declined through this API (POST …/accept, …/decline), the exact wording a person confirms, and the Creditor app links that open the decision.
      * @summary Get quote details
      * @param {CasesApiCasesIdQuoteRequestsQuoteRequestIdQuotesQuoteIdGetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2061,7 +2463,7 @@ export class CasesApi extends BaseAPI {
     }
 
     /**
-     * Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you\'re already working a specific case and want just its outstanding tasks.  **Note:** account-level tasks that aren\'t tied to a single case (e.g. SignContract, AssignBankAccount — these block your whole account, not one case) never appear here; call GET /tasks to see those. The same goes for lead-scoped tasks (e.g. SelectQuoteWinner), which are attached to a lead rather than a case.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case\'s page.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
+     * Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you\'re already working a specific case and want just its outstanding tasks.  **Task scope:** use GET /tasks for account-level tasks such as SignContract, account-level AssignBankAccount, and lead-scoped tasks such as SelectQuoteWinner. An AssignBankAccount request for this case appears here.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case\'s page.  Each task carries `category` (setup or case) and `actions`, the API calls that act on it — see GET /tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
      * @summary List tasks for a case
      * @param {CasesApiCasesIdTasksGetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2085,7 +2487,7 @@ export class CasesApi extends BaseAPI {
     }
 
     /**
-     * Returns the full creditor-facing validation status for a case, including the resolution area and description for each outstanding item.  **When to call:** Check `validation.needsInfo` on `GET /cases/{id}`. If `true`, call this endpoint to retrieve the item-level breakdown of what the creditor must supply.  **Safety:** Only creditor-facing resolution areas are returned. Internal areas (InternalReview, AdminReview) and sensitive fields (Rationale, Confidence) are never exposed.
+     * Returns creditor-facing status and, when there is an actionable request, the run ID, portal URL and current unanswered question.
      * @summary Get full validation detail for a case
      * @param {CasesApiCasesIdValidationGetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2094,6 +2496,30 @@ export class CasesApi extends BaseAPI {
      */
     public casesIdValidationGet(requestParameters: CasesApiCasesIdValidationGetRequest, options?: RawAxiosRequestConfig) {
         return CasesApiFp(this.configuration).casesIdValidationGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Submit a complete answer to the current validation run. Repeat the same answer and Idempotency-Key to recover the receipt. Changes to price or partner and evidence files require the portal.
+     * @summary Answer a case validation request
+     * @param {CasesApiCasesIdValidationResponsesPostRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CasesApi
+     */
+    public casesIdValidationResponsesPost(requestParameters: CasesApiCasesIdValidationResponsesPostRequest, options?: RawAxiosRequestConfig) {
+        return CasesApiFp(this.configuration).casesIdValidationResponsesPost(requestParameters.id, requestParameters.idempotencyKey, requestParameters.debituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Closes the case at once, free of charge, when the preview returned path \"withdraw\". The partner is told to stop all collection. This cannot be undone. Calling it again returns the earlier withdrawal.
+     * @summary Withdraw a case after its collection period
+     * @param {CasesApiCasesIdWithdrawPostRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CasesApi
+     */
+    public casesIdWithdrawPost(requestParameters: CasesApiCasesIdWithdrawPostRequest, options?: RawAxiosRequestConfig) {
+        return CasesApiFp(this.configuration).casesIdWithdrawPost(requestParameters.id, requestParameters.debituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2109,7 +2535,7 @@ export class CasesApi extends BaseAPI {
     }
 
     /**
-     * Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., \'DKK\', \'EUR\', \'USD\') - Debtor.Type - \'Company\' or \'Private\' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., \'CA\', \'NY\')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, improves pricing tier accuracy at the 180-day threshold; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
+     * Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., \'DKK\', \'EUR\', \'USD\') - Debtor.Type - \'Company\' or \'Private\' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., \'CA\', \'NY\')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, stored with the case; pricing uses the 12- and 24-month portions; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
      * @summary Preview case eligibility and requirements
      * @param {CasesApiCasesPreviewPostRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

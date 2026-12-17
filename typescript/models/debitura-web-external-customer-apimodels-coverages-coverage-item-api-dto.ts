@@ -60,6 +60,12 @@ export interface DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO
      */
     'usStateAlpha2'?: string | null;
     /**
+     * Admission refusal for this creditor and row. UnsupportedCountry or CreditorBlocked.
+     * @type {string}
+     * @memberof DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO
+     */
+    'ineligibilityReasonCode'?: string | null;
+    /**
      * Collection partners available for this jurisdiction. May be empty if no partners are assigned. May contain multiple partners if different conditions apply (e.g., B2B vs B2C).
      * @type {Array<DebituraWebExternalCustomerAPIModelsCoveragesPartnerCoverageApiDTO>}
      * @memberof DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO

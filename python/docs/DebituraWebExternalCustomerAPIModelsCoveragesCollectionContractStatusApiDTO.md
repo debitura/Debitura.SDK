@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **invalidation_reason** | **str** |  | [optional] 
 **terms_url** | **str** |  | [optional] 
 **solution_url** | **str** |  | [optional] 
+**combined_signing_url** | **str** | One administrator link for all pending debt collection agreements. Null when no signatures are due. | [optional] 
 
 ## Example
 

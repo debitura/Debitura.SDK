@@ -20,7 +20,6 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBytes, StrictInt, StrictStr
 from typing import List, Optional, Union
 from typing_extensions import Annotated
-from debitura_debt_collection.models.debitura_domain_services_case_validation_case_validation_status_dto import DebituraDomainServicesCaseValidationCaseValidationStatusDto
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_case_contract_status_api_dto import DebituraWebExternalApiContractsV1CasesCaseContractStatusApiDTO
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_case_timeline_response import DebituraWebExternalApiContractsV1CasesCaseTimelineResponse
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_exclusive_period_dto import DebituraWebExternalApiContractsV1CasesExclusivePeriodDto
@@ -38,6 +37,13 @@ from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_lead
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_leads_lead_quote_list_dto import DebituraWebExternalApiContractsV1LeadsLeadQuoteListDto
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_payments_payment_dto import DebituraWebExternalApiContractsV1PaymentsPaymentDto
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_tasks_task_dto import DebituraWebExternalApiContractsV1TasksTaskDto
+from debitura_debt_collection.models.debitura_web_external_customer_api_models_cases_requests_case_closure_preview_dto import DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
+from debitura_debt_collection.models.debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request import DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest
+from debitura_debt_collection.models.debitura_web_external_customer_api_models_cases_requests_case_validation_response_receipt import DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt
+from debitura_debt_collection.models.debitura_web_external_customer_api_models_cases_requests_case_validation_response_request import DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest
+from debitura_debt_collection.models.debitura_web_external_customer_api_models_cases_requests_case_withdraw_receipt import DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt
+from debitura_debt_collection.models.debitura_web_external_customer_api_models_cases_requests_case_withdraw_request import DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest
+from debitura_debt_collection.models.debitura_web_external_customer_api_models_cases_requests_customer_case_validation_status_dto import DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto
 
 from debitura_debt_collection.api_client import ApiClient, RequestSerialized
 from debitura_debt_collection.api_response import ApiResponse
@@ -76,7 +82,7 @@ class CasesApi:
     ) -> DebituraWebExternalApiContractsV1CasesInvoiceDto:
         """Fetch case by creditor reference
 
-        Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created.
+        Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created. For a reference containing `/` or `\\`, use the query form and URL-encode the value.
 
         :param creditor_reference: (required)
         :type creditor_reference: str
@@ -145,7 +151,7 @@ class CasesApi:
     ) -> ApiResponse[DebituraWebExternalApiContractsV1CasesInvoiceDto]:
         """Fetch case by creditor reference
 
-        Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created.
+        Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created. For a reference containing `/` or `\\`, use the query form and URL-encode the value.
 
         :param creditor_reference: (required)
         :type creditor_reference: str
@@ -214,7 +220,7 @@ class CasesApi:
     ) -> RESTResponseType:
         """Fetch case by creditor reference
 
-        Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created.
+        Returns case details for the provided creditor reference. The creditor reference is your own unique identifier for the case, as provided when the case was created. For a reference containing `/` or `\\`, use the query form and URL-encode the value.
 
         :param creditor_reference: (required)
         :type creditor_reference: str
@@ -309,6 +315,275 @@ class CasesApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/cases/by-creditor-reference/{creditorReference}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def cases_by_creditor_reference_get(
+        self,
+        creditor_reference: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DebituraWebExternalApiContractsV1CasesInvoiceDto:
+        """Fetch case by creditor reference using a query parameter
+
+        Returns case details for your own reference as supplied when the case was created. URL-encode the `creditorReference` value. For example, use `?creditorReference=2026%2F001` for `2026/001`.
+
+        :param creditor_reference: (required)
+        :type creditor_reference: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_by_creditor_reference_get_serialize(
+            creditor_reference=creditor_reference,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1CasesInvoiceDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def cases_by_creditor_reference_get_with_http_info(
+        self,
+        creditor_reference: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DebituraWebExternalApiContractsV1CasesInvoiceDto]:
+        """Fetch case by creditor reference using a query parameter
+
+        Returns case details for your own reference as supplied when the case was created. URL-encode the `creditorReference` value. For example, use `?creditorReference=2026%2F001` for `2026/001`.
+
+        :param creditor_reference: (required)
+        :type creditor_reference: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_by_creditor_reference_get_serialize(
+            creditor_reference=creditor_reference,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1CasesInvoiceDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def cases_by_creditor_reference_get_without_preload_content(
+        self,
+        creditor_reference: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Fetch case by creditor reference using a query parameter
+
+        Returns case details for your own reference as supplied when the case was created. URL-encode the `creditorReference` value. For example, use `?creditorReference=2026%2F001` for `2026/001`.
+
+        :param creditor_reference: (required)
+        :type creditor_reference: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_by_creditor_reference_get_serialize(
+            creditor_reference=creditor_reference,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalApiContractsV1CasesInvoiceDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _cases_by_creditor_reference_get_serialize(
+        self,
+        creditor_reference,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if creditor_reference is not None:
+            
+            _query_params.append(('creditorReference', creditor_reference))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'text/plain', 
+                'application/json', 
+                'text/json'
+            ]
+        )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey', 
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/cases/by-creditor-reference',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1532,6 +1807,307 @@ class CasesApi:
 
 
     @validate_call
+    def cases_id_closure_preview_post(
+        self,
+        id: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto:
+        """Preview closing a case
+
+        Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+
+        :param id: (required)
+        :type id: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_closure_preview_post_serialize(
+            id=id,
+            debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request=debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def cases_id_closure_preview_post_with_http_info(
+        self,
+        id: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto]:
+        """Preview closing a case
+
+        Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+
+        :param id: (required)
+        :type id: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_closure_preview_post_serialize(
+            id=id,
+            debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request=debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def cases_id_closure_preview_post_without_preload_content(
+        self,
+        id: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Preview closing a case
+
+        Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+
+        :param id: (required)
+        :type id: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_closure_preview_post_serialize(
+            id=id,
+            debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request=debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _cases_id_closure_preview_post_serialize(
+        self,
+        id,
+        debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request is not None:
+            _body_params = debitura_web_external_customer_api_models_cases_requests_case_closure_preview_request
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'text/plain', 
+                'application/json', 
+                'text/json'
+            ]
+        )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json-patch+json', 
+                        'application/json', 
+                        'text/json', 
+                        'application/*+json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey', 
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/cases/{id}/closure/preview',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def cases_id_contract_status_get(
         self,
         id: StrictStr,
@@ -2357,7 +2933,7 @@ class CasesApi:
     ) -> DebituraWebExternalApiContractsV1FilesCaseFileDto:
         """Upload a file to a case
 
-        Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
+        Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case. When the case is waiting for more information and has a collecting partner, Debitura creates a task for that partner to review the response or reuses the open task. Then complete the MoreInfoNeeded task with POST /tasks/{taskId}/complete.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - CaseSummary - Case summary - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
 
         :param id: (required)
         :type id: str
@@ -2441,7 +3017,7 @@ class CasesApi:
     ) -> ApiResponse[DebituraWebExternalApiContractsV1FilesCaseFileDto]:
         """Upload a file to a case
 
-        Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
+        Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case. When the case is waiting for more information and has a collecting partner, Debitura creates a task for that partner to review the response or reuses the open task. Then complete the MoreInfoNeeded task with POST /tasks/{taskId}/complete.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - CaseSummary - Case summary - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
 
         :param id: (required)
         :type id: str
@@ -2525,7 +3101,7 @@ class CasesApi:
     ) -> RESTResponseType:
         """Upload a file to a case
 
-        Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
+        Uploads a file and associates it with a case.  File requirements: - Maximum file size: 25MB - Allowed file types: PDF (.pdf), Excel (.xls, .xlsx), CSV (.csv), Text (.TXT), Images (.jpg, .jpeg, .png, .gif)  The file will be stored securely and associated with the specified case. When the case is waiting for more information and has a collecting partner, Debitura creates a task for that partner to review the response or reuses the open task. Then complete the MoreInfoNeeded task with POST /tasks/{taskId}/complete.  Document type (optional, case-insensitive). Omit it when you do not know it; the file is then stored as not specified. - OriginalInvoice - Invoice or credit note - AccountStatement - Statement of account - Contract - Contract or agreement - TermsAndConditions - Terms and conditions - ProofOfDelivery - Order or proof of delivery - DemandLetter - Reminder or demand letter - Correspondence - Correspondence with the debtor - PaymentProof - Proof of payment - CourtDocument - Court or legal document - IdentityDocument - Identity document - CaseSummary - Case summary - Miscellaneous - Other  Still accepted for existing integrations: DebtorDocuments, CreditorDocuments, PartnerDocuments. Any other value is rejected with 400 and error InvalidDocumentType.
 
         :param id: (required)
         :type id: str
@@ -4055,7 +4631,7 @@ class CasesApi:
     ) -> DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto:
         """Get quote details
 
-        Returns complete details for a specific quote including full pricing breakdown.
+        Returns complete details for a specific quote including full pricing breakdown, its termsFingerprint, and `decision`: whether and how it can be accepted or declined through this API (POST …/accept, …/decline), the exact wording a person confirms, and the Creditor app links that open the decision.
 
         :param id: (required)
         :type id: str
@@ -4133,7 +4709,7 @@ class CasesApi:
     ) -> ApiResponse[DebituraWebExternalApiContractsV1LeadsLeadQuoteDetailDto]:
         """Get quote details
 
-        Returns complete details for a specific quote including full pricing breakdown.
+        Returns complete details for a specific quote including full pricing breakdown, its termsFingerprint, and `decision`: whether and how it can be accepted or declined through this API (POST …/accept, …/decline), the exact wording a person confirms, and the Creditor app links that open the decision.
 
         :param id: (required)
         :type id: str
@@ -4211,7 +4787,7 @@ class CasesApi:
     ) -> RESTResponseType:
         """Get quote details
 
-        Returns complete details for a specific quote including full pricing breakdown.
+        Returns complete details for a specific quote including full pricing breakdown, its termsFingerprint, and `decision`: whether and how it can be accepted or declined through this API (POST …/accept, …/decline), the exact wording a person confirms, and the Creditor app links that open the decision.
 
         :param id: (required)
         :type id: str
@@ -4355,7 +4931,7 @@ class CasesApi:
     ) -> List[DebituraWebExternalApiContractsV1TasksTaskDto]:
         """List tasks for a case
 
-        Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you're already working a specific case and want just its outstanding tasks.  **Note:** account-level tasks that aren't tied to a single case (e.g. SignContract, AssignBankAccount — these block your whole account, not one case) never appear here; call GET /tasks to see those. The same goes for lead-scoped tasks (e.g. SelectQuoteWinner), which are attached to a lead rather than a case.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case's page.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
+        Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you're already working a specific case and want just its outstanding tasks.  **Task scope:** use GET /tasks for account-level tasks such as SignContract, account-level AssignBankAccount, and lead-scoped tasks such as SelectQuoteWinner. An AssignBankAccount request for this case appears here.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case's page.  Each task carries `category` (setup or case) and `actions`, the API calls that act on it — see GET /tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
 
         :param id: (required)
         :type id: str
@@ -4432,7 +5008,7 @@ class CasesApi:
     ) -> ApiResponse[List[DebituraWebExternalApiContractsV1TasksTaskDto]]:
         """List tasks for a case
 
-        Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you're already working a specific case and want just its outstanding tasks.  **Note:** account-level tasks that aren't tied to a single case (e.g. SignContract, AssignBankAccount — these block your whole account, not one case) never appear here; call GET /tasks to see those. The same goes for lead-scoped tasks (e.g. SelectQuoteWinner), which are attached to a lead rather than a case.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case's page.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
+        Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you're already working a specific case and want just its outstanding tasks.  **Task scope:** use GET /tasks for account-level tasks such as SignContract, account-level AssignBankAccount, and lead-scoped tasks such as SelectQuoteWinner. An AssignBankAccount request for this case appears here.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case's page.  Each task carries `category` (setup or case) and `actions`, the API calls that act on it — see GET /tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
 
         :param id: (required)
         :type id: str
@@ -4509,7 +5085,7 @@ class CasesApi:
     ) -> RESTResponseType:
         """List tasks for a case
 
-        Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you're already working a specific case and want just its outstanding tasks.  **Note:** account-level tasks that aren't tied to a single case (e.g. SignContract, AssignBankAccount — these block your whole account, not one case) never appear here; call GET /tasks to see those. The same goes for lead-scoped tasks (e.g. SelectQuoteWinner), which are attached to a lead rather than a case.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case's page.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
+        Returns every open task (action-item) attached to this specific case. Same data as GET /tasks, scoped to one case — use this when you're already working a specific case and want just its outstanding tasks.  **Task scope:** use GET /tasks for account-level tasks such as SignContract, account-level AssignBankAccount, and lead-scoped tasks such as SelectQuoteWinner. An AssignBankAccount request for this case appears here.  **Note:** the quote-review tasks (IncumbentLegalQuotePending, ReviewQuotes) DO appear here — they are attached to the case — but they are decided on the lead behind it, so they normally carry a `leadId` and their solutionUrl points at that lead rather than this case. On the rare row with no lead recorded, `leadId` is null and solutionUrl falls back to this case's page.  Each task carries `category` (setup or case) and `actions`, the API calls that act on it — see GET /tasks.  **Filtering:** - status (default: Open) — Open or Solved - type (repeatable, e.g. ?type=ReplyToChat) — restrict to specific task types  No pagination — a single case has few tasks.
 
         :param id: (required)
         :type id: str
@@ -4919,10 +5495,10 @@ class CasesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> DebituraDomainServicesCaseValidationCaseValidationStatusDto:
+    ) -> DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto:
         """Get full validation detail for a case
 
-        Returns the full creditor-facing validation status for a case, including the resolution area and description for each outstanding item.  **When to call:** Check `validation.needsInfo` on `GET /cases/{id}`. If `true`, call this endpoint to retrieve the item-level breakdown of what the creditor must supply.  **Safety:** Only creditor-facing resolution areas are returned. Internal areas (InternalReview, AdminReview) and sensitive fields (Rationale, Confidence) are never exposed.
+        Returns creditor-facing status and, when there is an actionable request, the run ID, portal URL and current unanswered question.
 
         :param id: (required)
         :type id: str
@@ -4957,8 +5533,9 @@ class CasesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DebituraDomainServicesCaseValidationCaseValidationStatusDto",
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto",
             '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
             '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -4988,10 +5565,10 @@ class CasesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[DebituraDomainServicesCaseValidationCaseValidationStatusDto]:
+    ) -> ApiResponse[DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto]:
         """Get full validation detail for a case
 
-        Returns the full creditor-facing validation status for a case, including the resolution area and description for each outstanding item.  **When to call:** Check `validation.needsInfo` on `GET /cases/{id}`. If `true`, call this endpoint to retrieve the item-level breakdown of what the creditor must supply.  **Safety:** Only creditor-facing resolution areas are returned. Internal areas (InternalReview, AdminReview) and sensitive fields (Rationale, Confidence) are never exposed.
+        Returns creditor-facing status and, when there is an actionable request, the run ID, portal URL and current unanswered question.
 
         :param id: (required)
         :type id: str
@@ -5026,8 +5603,9 @@ class CasesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DebituraDomainServicesCaseValidationCaseValidationStatusDto",
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto",
             '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
             '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -5060,7 +5638,7 @@ class CasesApi:
     ) -> RESTResponseType:
         """Get full validation detail for a case
 
-        Returns the full creditor-facing validation status for a case, including the resolution area and description for each outstanding item.  **When to call:** Check `validation.needsInfo` on `GET /cases/{id}`. If `true`, call this endpoint to retrieve the item-level breakdown of what the creditor must supply.  **Safety:** Only creditor-facing resolution areas are returned. Internal areas (InternalReview, AdminReview) and sensitive fields (Rationale, Confidence) are never exposed.
+        Returns creditor-facing status and, when there is an actionable request, the run ID, portal URL and current unanswered question.
 
         :param id: (required)
         :type id: str
@@ -5095,8 +5673,9 @@ class CasesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DebituraDomainServicesCaseValidationCaseValidationStatusDto",
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCustomerCaseValidationStatusDto",
             '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
             '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -5155,6 +5734,635 @@ class CasesApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/cases/{id}/validation',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def cases_id_validation_responses_post(
+        self,
+        id: StrictStr,
+        idempotency_key: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_validation_response_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt:
+        """Answer a case validation request
+
+        Submit a complete answer to the current validation run. Repeat the same answer and Idempotency-Key to recover the receipt. Changes to price or partner and evidence files require the portal.
+
+        :param id: (required)
+        :type id: str
+        :param idempotency_key: (required)
+        :type idempotency_key: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_validation_response_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_validation_response_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_validation_responses_post_serialize(
+            id=id,
+            idempotency_key=idempotency_key,
+            debitura_web_external_customer_api_models_cases_requests_case_validation_response_request=debitura_web_external_customer_api_models_cases_requests_case_validation_response_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '409': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def cases_id_validation_responses_post_with_http_info(
+        self,
+        id: StrictStr,
+        idempotency_key: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_validation_response_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt]:
+        """Answer a case validation request
+
+        Submit a complete answer to the current validation run. Repeat the same answer and Idempotency-Key to recover the receipt. Changes to price or partner and evidence files require the portal.
+
+        :param id: (required)
+        :type id: str
+        :param idempotency_key: (required)
+        :type idempotency_key: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_validation_response_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_validation_response_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_validation_responses_post_serialize(
+            id=id,
+            idempotency_key=idempotency_key,
+            debitura_web_external_customer_api_models_cases_requests_case_validation_response_request=debitura_web_external_customer_api_models_cases_requests_case_validation_response_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '409': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def cases_id_validation_responses_post_without_preload_content(
+        self,
+        id: StrictStr,
+        idempotency_key: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_validation_response_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Answer a case validation request
+
+        Submit a complete answer to the current validation run. Repeat the same answer and Idempotency-Key to recover the receipt. Changes to price or partner and evidence files require the portal.
+
+        :param id: (required)
+        :type id: str
+        :param idempotency_key: (required)
+        :type idempotency_key: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_validation_response_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_validation_response_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_validation_responses_post_serialize(
+            id=id,
+            idempotency_key=idempotency_key,
+            debitura_web_external_customer_api_models_cases_requests_case_validation_response_request=debitura_web_external_customer_api_models_cases_requests_case_validation_response_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseValidationResponseReceipt",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '409': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _cases_id_validation_responses_post_serialize(
+        self,
+        id,
+        idempotency_key,
+        debitura_web_external_customer_api_models_cases_requests_case_validation_response_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
+        # process the form parameters
+        # process the body parameter
+        if debitura_web_external_customer_api_models_cases_requests_case_validation_response_request is not None:
+            _body_params = debitura_web_external_customer_api_models_cases_requests_case_validation_response_request
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'text/plain', 
+                'application/json', 
+                'text/json'
+            ]
+        )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json-patch+json', 
+                        'application/json', 
+                        'text/json', 
+                        'application/*+json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey', 
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/cases/{id}/validation/responses',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def cases_id_withdraw_post(
+        self,
+        id: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_withdraw_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt:
+        """Withdraw a case after its collection period
+
+        Closes the case at once, free of charge, when the preview returned path \"withdraw\". The partner is told to stop all collection. This cannot be undone. Calling it again returns the earlier withdrawal.
+
+        :param id: (required)
+        :type id: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_withdraw_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_withdraw_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_withdraw_post_serialize(
+            id=id,
+            debitura_web_external_customer_api_models_cases_requests_case_withdraw_request=debitura_web_external_customer_api_models_cases_requests_case_withdraw_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '409': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def cases_id_withdraw_post_with_http_info(
+        self,
+        id: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_withdraw_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt]:
+        """Withdraw a case after its collection period
+
+        Closes the case at once, free of charge, when the preview returned path \"withdraw\". The partner is told to stop all collection. This cannot be undone. Calling it again returns the earlier withdrawal.
+
+        :param id: (required)
+        :type id: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_withdraw_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_withdraw_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_withdraw_post_serialize(
+            id=id,
+            debitura_web_external_customer_api_models_cases_requests_case_withdraw_request=debitura_web_external_customer_api_models_cases_requests_case_withdraw_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '409': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def cases_id_withdraw_post_without_preload_content(
+        self,
+        id: StrictStr,
+        debitura_web_external_customer_api_models_cases_requests_case_withdraw_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Withdraw a case after its collection period
+
+        Closes the case at once, free of charge, when the preview returned path \"withdraw\". The partner is told to stop all collection. This cannot be undone. Calling it again returns the earlier withdrawal.
+
+        :param id: (required)
+        :type id: str
+        :param debitura_web_external_customer_api_models_cases_requests_case_withdraw_request:
+        :type debitura_web_external_customer_api_models_cases_requests_case_withdraw_request: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cases_id_withdraw_post_serialize(
+            id=id,
+            debitura_web_external_customer_api_models_cases_requests_case_withdraw_request=debitura_web_external_customer_api_models_cases_requests_case_withdraw_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "DebituraWebExternalCustomerAPIModelsCasesRequestsCaseWithdrawReceipt",
+            '400': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '403': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '404': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '409': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+            '422': "DebituraWebExternalApiContractsV1ErrorsApiErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _cases_id_withdraw_post_serialize(
+        self,
+        id,
+        debitura_web_external_customer_api_models_cases_requests_case_withdraw_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if debitura_web_external_customer_api_models_cases_requests_case_withdraw_request is not None:
+            _body_params = debitura_web_external_customer_api_models_cases_requests_case_withdraw_request
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'text/plain', 
+                'application/json', 
+                'text/json'
+            ]
+        )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json-patch+json', 
+                        'application/json', 
+                        'text/json', 
+                        'application/*+json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey', 
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/cases/{id}/withdraw',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -5490,7 +6698,7 @@ class CasesApi:
     ) -> DebituraWebExternalApiContractsV1CasesPreviewCaseResponseApiViewModel:
         """Preview case eligibility and requirements
 
-        Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., 'DKK', 'EUR', 'USD') - Debtor.Type - 'Company' or 'Private' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., 'CA', 'NY')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, improves pricing tier accuracy at the 180-day threshold; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
+        Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., 'DKK', 'EUR', 'USD') - Debtor.Type - 'Company' or 'Private' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., 'CA', 'NY')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, stored with the case; pricing uses the 12- and 24-month portions; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
 
         :param debitura_web_external_api_contracts_v1_cases_requests_preview_case_request_api_view_model:
         :type debitura_web_external_api_contracts_v1_cases_requests_preview_case_request_api_view_model: DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel
@@ -5559,7 +6767,7 @@ class CasesApi:
     ) -> ApiResponse[DebituraWebExternalApiContractsV1CasesPreviewCaseResponseApiViewModel]:
         """Preview case eligibility and requirements
 
-        Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., 'DKK', 'EUR', 'USD') - Debtor.Type - 'Company' or 'Private' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., 'CA', 'NY')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, improves pricing tier accuracy at the 180-day threshold; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
+        Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., 'DKK', 'EUR', 'USD') - Debtor.Type - 'Company' or 'Private' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., 'CA', 'NY')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, stored with the case; pricing uses the 12- and 24-month portions; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
 
         :param debitura_web_external_api_contracts_v1_cases_requests_preview_case_request_api_view_model:
         :type debitura_web_external_api_contracts_v1_cases_requests_preview_case_request_api_view_model: DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel
@@ -5628,7 +6836,7 @@ class CasesApi:
     ) -> RESTResponseType:
         """Preview case eligibility and requirements
 
-        Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., 'DKK', 'EUR', 'USD') - Debtor.Type - 'Company' or 'Private' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., 'CA', 'NY')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, improves pricing tier accuracy at the 180-day threshold; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
+        Preview what would happen if you submitted a case, without actually creating it.  **What This Endpoint Returns:** - IsEligible - Whether the case can be submitted (partner available) - PartnerAssignment - Which collection partner would handle the case - RequiredActions - What contracts/documents need to be signed before submission   - Standard Debt Collection Agreement (SDCA)   - Power of Attorney (PoA) for the assigned partner - PricingPreview - Estimated success fee with age-based surcharges - Jurisdiction - Geographic details  **Use This To:** 1. Check if a jurisdiction is supported before submitting 2. Determine which documents need signing before case creation 3. Get signing URLs to guide users through required actions 4. Estimate pricing including age surcharges  **Required Fields:** - AmountToRecover - Total principal amount - CurrencyCode - ISO 4217 currency code (e.g., 'DKK', 'EUR', 'USD') - Debtor.Type - 'Company' or 'Private' - Debtor.CountryAlpha2 - ISO 3166-1 alpha-2 country code - Debtor.StateAlpha2 - Required for US cases only (e.g., 'CA', 'NY')  **Optional Fields (Multi-Invoice Age Pricing):** - AmountToRecoverOver12Months - Portion over 12 months overdue - AmountToRecoverOver24Months - Portion over 24 months overdue (Both must be provided together if used) - AmountToRecoverOver6Months - Portion over 6 months overdue (optional, stored with the case; pricing uses the 12- and 24-month portions; requires Over12/Over24)  **Optional Fields (Claim Lines — recommended for multi-invoice claims):** Instead of totalling the claim and computing the buckets yourself, send the unpaid invoices:  ``` \"claimLines\": [   { \"dueDate\": \"2024-01-15\", \"amount\": 423.42, \"reference\": \"INV-1001\" },   { \"dueDate\": \"2025-05-02\", \"amount\": 700.87, \"reference\": \"INV-1042\" } ] ```  - `amount` is the **outstanding balance** on that invoice, already net of payments and credit notes. - We derive `amountToRecover` and all three age buckets from the lines and price on them, so send   `claimLines` **instead of** `amountToRecover`, the `amountToRecoverOver6/12/24Months` fields, and   `dueDate`. Combining any of those with `claimLines` is a 400. - Use `claimLines` whenever the debtor has already part-paid: it is the only way to express an honest   age profile on a part-paid claim. - Maximum 1000 lines. Per-line errors are returned keyed by index, e.g. `ClaimLines[2].DueDate`. - The same ledger produces the same quote here and on POST /cases.  **Solution URLs Are Context-Aware:** - Bearer token (referral partner) → referral onboarding URLs - XApiKey (creditor) → standard creditor app URLs  **Important Notes:** - This endpoint does NOT create a case - it only previews what would happen - A matched preview applies the same monetary admission rules as POST /cases; create revalidates all rules - Monetary refusals return AmountBelowMinimum and admissionMinimum (rule, USD amount, request-currency amount and currency code) - amountCheckUnavailable means monetary eligibility is provisional because a required conversion was unavailable - Unmatched cases remain ineligible at every amount; this API does not offer network/custom-quote submission - If multiple partners match (system limitation), the first match is returned - All required actions must be completed before calling POST /cases  **Example Workflow:** ``` 1. POST /cases/preview → Check eligibility and get signing URLs 2. User completes required actions (signs SDCA, signs PoA) 3. POST /cases → Create the actual case ```
 
         :param debitura_web_external_api_contracts_v1_cases_requests_preview_case_request_api_view_model:
         :type debitura_web_external_api_contracts_v1_cases_requests_preview_case_request_api_view_model: DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel

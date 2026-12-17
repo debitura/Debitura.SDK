@@ -27,6 +27,18 @@ import type { DebituraWebExternalApiContractsV1CasesTimelineRelatedCaseDto } fro
  */
 export interface DebituraWebExternalApiContractsV1CasesTimelineItemDto {
     /**
+     * On a note in the collecting partner\'s own case timeline: the note\'s id, for use with PATCH /cases/{id}/notes/{noteId}. Absent on every other item and in every other timeline.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1CasesTimelineItemDto
+     */
+    'noteId'?: string | null;
+    /**
+     * On a note in the collecting partner\'s own case timeline: who sees the note, \"shared\" or \"private\". Absent on every other item and in every other timeline. Private notes appear only in the collecting firm\'s own timeline.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1CasesTimelineItemDto
+     */
+    'visibility'?: string | null;
+    /**
      * 
      * @type {string}
      * @memberof DebituraWebExternalApiContractsV1CasesTimelineItemDto

@@ -30,13 +30,15 @@ class DebituraWebExternalApiContractsV1CasesTimelineItemDto(BaseModel):
     """
     DebituraWebExternalApiContractsV1CasesTimelineItemDto
     """ # noqa: E501
+    note_id: Optional[StrictStr] = Field(default=None, description="On a note in the collecting partner's own case timeline: the note's id, for use with PATCH /cases/{id}/notes/{noteId}. Absent on every other item and in every other timeline.", alias="noteId")
+    visibility: Optional[StrictStr] = Field(default=None, description="On a note in the collecting partner's own case timeline: who sees the note, \"shared\" or \"private\". Absent on every other item and in every other timeline. Private notes appear only in the collecting firm's own timeline.")
     var_date: Optional[datetime] = Field(default=None, alias="date")
     type: Optional[StrictStr]
     title: Optional[StrictStr]
     description: Optional[StrictStr]
     related_cases: Optional[List[DebituraWebExternalApiContractsV1CasesTimelineRelatedCaseDto]] = Field(default=None, description="Related cases that the authenticated timeline viewer may open. Merge timeline entries use these safe references instead of exposing persisted case identifiers in text.", alias="relatedCases")
     actor: Optional[DebituraWebExternalApiContractsV1CasesTimelineActorDto] = None
-    __properties: ClassVar[List[str]] = ["date", "type", "title", "description", "relatedCases", "actor"]
+    __properties: ClassVar[List[str]] = ["noteId", "visibility", "date", "type", "title", "description", "relatedCases", "actor"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,6 +89,16 @@ class DebituraWebExternalApiContractsV1CasesTimelineItemDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of actor
         if self.actor:
             _dict['actor'] = self.actor.to_dict()
+        # set to None if note_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.note_id is None and "note_id" in self.model_fields_set:
+            _dict['noteId'] = None
+
+        # set to None if visibility (nullable) is None
+        # and model_fields_set contains the field
+        if self.visibility is None and "visibility" in self.model_fields_set:
+            _dict['visibility'] = None
+
         # set to None if type (nullable) is None
         # and model_fields_set contains the field
         if self.type is None and "type" in self.model_fields_set:
@@ -119,6 +131,8 @@ class DebituraWebExternalApiContractsV1CasesTimelineItemDto(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "noteId": obj.get("noteId"),
+            "visibility": obj.get("visibility"),
             "date": obj.get("date"),
             "type": obj.get("type"),
             "title": obj.get("title"),

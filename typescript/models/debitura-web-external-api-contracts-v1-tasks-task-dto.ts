@@ -18,7 +18,7 @@
 import type { DebituraWebExternalApiContractsV1TasksTaskActionDto } from './debitura-web-external-api-contracts-v1-tasks-task-action-dto';
 
 /**
- * A creditor-facing action item (\"task\") — something the platform needs the client to do before a case can proceed (e.g. reply to a chat, sign a contract, assign a bank account).              Every task carries a SolutionUrl — an absolute link identical to the one used inside the Creditor app — so a human can resolve any task in one click, even task types that are not yet directly API-actionable. Tasks that ARE directly API-actionable additionally carry a non-null Action pointing at the exact API call that resolves them.
+ * A creditor-facing action item (\"task\") — something the platform needs the client to do before a case can proceed (e.g. reply to a chat, sign a contract, assign a bank account).              Every task carries a SolutionUrl — an absolute link identical to the one used inside the Creditor app — where a human can take the required action. API-actionable tasks also carry a non-null Action pointing at the exact API call that resolves them.
  * @export
  * @interface DebituraWebExternalApiContractsV1TasksTaskDto
  */
@@ -60,7 +60,7 @@ export interface DebituraWebExternalApiContractsV1TasksTaskDto {
      */
     'status'?: string | null;
     /**
-     * The case (collection case / invoice) this task belongs to, when applicable. Null for account-level tasks not tied to a single case (e.g. SignContract, AssignBankAccount).
+     * The case (collection case / invoice) this task belongs to, when applicable. A case-level AssignBankAccount request has a case ID. Account-level tasks have a null case ID.
      * @type {string}
      * @memberof DebituraWebExternalApiContractsV1TasksTaskDto
      */
@@ -107,5 +107,17 @@ export interface DebituraWebExternalApiContractsV1TasksTaskDto {
      * @memberof DebituraWebExternalApiContractsV1TasksTaskDto
      */
     'action'?: DebituraWebExternalApiContractsV1TasksTaskActionDto;
+    /**
+     * `\"setup\"` for work a person does once in the Creditor app (contracts, payout bank account, KYC, accepting a             partner transfer, account-level tasks that close themselves); `\"case\"` for day-to-day work on a case.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1TasksTaskDto
+     */
+    'category'?: string | null;
+    /**
+     * Every API call that can act on this open task, with the real IDs filled in. Empty when no API call applies (use SolutionUrl) and on solved tasks.
+     * @type {Array<DebituraWebExternalApiContractsV1TasksTaskActionDto>}
+     * @memberof DebituraWebExternalApiContractsV1TasksTaskDto
+     */
+    'actions'?: Array<DebituraWebExternalApiContractsV1TasksTaskActionDto> | null;
 }
 

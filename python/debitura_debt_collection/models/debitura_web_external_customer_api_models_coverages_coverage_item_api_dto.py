@@ -34,8 +34,9 @@ class DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO(BaseModel)
     country_id: Optional[StrictInt] = Field(default=None, alias="countryId")
     country_alpha2: Optional[StrictStr] = Field(default=None, alias="countryAlpha2")
     us_state_alpha2: Optional[StrictStr] = Field(default=None, alias="usStateAlpha2")
+    ineligibility_reason_code: Optional[StrictStr] = Field(default=None, description="Admission refusal for this creditor and row. UnsupportedCountry or CreditorBlocked.", alias="ineligibilityReasonCode")
     partners: Optional[List[DebituraWebExternalCustomerAPIModelsCoveragesPartnerCoverageApiDTO]] = Field(default=None, description="Collection partners available for this jurisdiction. May be empty if no partners are assigned. May contain multiple partners if different conditions apply (e.g., B2B vs B2C).")
-    __properties: ClassVar[List[str]] = ["jurisdiction", "jurisdictionId", "country", "countryId", "countryAlpha2", "usStateAlpha2", "partners"]
+    __properties: ClassVar[List[str]] = ["jurisdiction", "jurisdictionId", "country", "countryId", "countryAlpha2", "usStateAlpha2", "ineligibilityReasonCode", "partners"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,6 +104,11 @@ class DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO(BaseModel)
         if self.us_state_alpha2 is None and "us_state_alpha2" in self.model_fields_set:
             _dict['usStateAlpha2'] = None
 
+        # set to None if ineligibility_reason_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.ineligibility_reason_code is None and "ineligibility_reason_code" in self.model_fields_set:
+            _dict['ineligibilityReasonCode'] = None
+
         # set to None if partners (nullable) is None
         # and model_fields_set contains the field
         if self.partners is None and "partners" in self.model_fields_set:
@@ -126,6 +132,7 @@ class DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO(BaseModel)
             "countryId": obj.get("countryId"),
             "countryAlpha2": obj.get("countryAlpha2"),
             "usStateAlpha2": obj.get("usStateAlpha2"),
+            "ineligibilityReasonCode": obj.get("ineligibilityReasonCode"),
             "partners": [DebituraWebExternalCustomerAPIModelsCoveragesPartnerCoverageApiDTO.from_dict(_item) for _item in obj["partners"]] if obj.get("partners") is not None else None
         })
         return _obj

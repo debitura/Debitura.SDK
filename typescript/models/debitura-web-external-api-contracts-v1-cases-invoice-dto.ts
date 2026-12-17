@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine } from './debitura-domain-model-receiveables-invoice-economics-fee-line';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DebituraWebExternalApiContractsV1CasesAssignedUserDto } from './debitura-web-external-api-contracts-v1-cases-assigned-user-dto';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -44,6 +47,12 @@ import type { DebituraWebExternalApiContractsV1CasesSigningHandoffDto } from './
  * @interface DebituraWebExternalApiContractsV1CasesInvoiceDto
  */
 export interface DebituraWebExternalApiContractsV1CasesInvoiceDto {
+    /**
+     * 
+     * @type {Array<DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine>}
+     * @memberof DebituraWebExternalApiContractsV1CasesInvoiceDto
+     */
+    'feeLines'?: Array<DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine> | null;
     /**
      * 
      * @type {string}
@@ -267,5 +276,11 @@ export interface DebituraWebExternalApiContractsV1CasesInvoiceDto {
      * @memberof DebituraWebExternalApiContractsV1CasesInvoiceDto
      */
     'allocationOutstanding'?: DebituraWebExternalApiContractsV1CasesInvoiceAllocationOutstandingDto;
+    /**
+     * Additive field (never remove/rename existing fields, only add). For a case whose Lifecycle is `Merged`, the ID of the case it was merged into — payments and collection continue there. Filled on the Customer API\'s single-case reads (GET /cases/{id}, /cases/by-creditor-reference/{ref}, /cases/case-reference/{ref}); null for every other case, on list responses and on every other API that shares this contract. Announced by the `case.merged` webhook.
+     * @type {string}
+     * @memberof DebituraWebExternalApiContractsV1CasesInvoiceDto
+     */
+    'mergedIntoCaseId'?: string | null;
 }
 

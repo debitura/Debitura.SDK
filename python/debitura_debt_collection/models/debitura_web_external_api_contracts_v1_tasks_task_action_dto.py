@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,10 @@ class DebituraWebExternalApiContractsV1TasksTaskActionDto(BaseModel):
     """ # noqa: E501
     method: Optional[StrictStr] = Field(default=None, description="HTTP method to use, e.g. `\"POST\"`.")
     path: Optional[StrictStr] = Field(default=None, description="Path template for the resolving call, e.g. `\"/cases/{caseId}/chats\"`. Relative to the API's base URL.")
-    __properties: ClassVar[List[str]] = ["method", "path"]
+    kind: Optional[StrictStr] = Field(default=None, description="What the call does: `reply`, `uploadFile`, `complete`, `skip`, `rate` or `answerValidationRequest`.")
+    needs_person: Optional[StrictBool] = Field(default=None, description="True when only a signed-in person, through a connected assistant (MCP), may make the call. A plain API key gets `422 PersonRequired`.", alias="needsPerson")
+    needs_confirmation: Optional[StrictBool] = Field(default=None, description="True when the person must see and explicitly confirm terms before the call is made.", alias="needsConfirmation")
+    __properties: ClassVar[List[str]] = ["method", "path", "kind", "needsPerson", "needsConfirmation"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,6 +83,11 @@ class DebituraWebExternalApiContractsV1TasksTaskActionDto(BaseModel):
         if self.path is None and "path" in self.model_fields_set:
             _dict['path'] = None
 
+        # set to None if kind (nullable) is None
+        # and model_fields_set contains the field
+        if self.kind is None and "kind" in self.model_fields_set:
+            _dict['kind'] = None
+
         return _dict
 
     @classmethod
@@ -93,7 +101,10 @@ class DebituraWebExternalApiContractsV1TasksTaskActionDto(BaseModel):
 
         _obj = cls.model_validate({
             "method": obj.get("method"),
-            "path": obj.get("path")
+            "path": obj.get("path"),
+            "kind": obj.get("kind"),
+            "needsPerson": obj.get("needsPerson"),
+            "needsConfirmation": obj.get("needsConfirmation")
         })
         return _obj
 
