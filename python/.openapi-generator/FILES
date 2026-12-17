@@ -262,6 +262,4 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_debitura_domain_services_company_lookups_debtor_found_details_dto.py
-test/test_debitura_domain_services_company_lookups_found_detail_dto.py
 tox.ini
