@@ -34,3 +34,6 @@ LICENSE
 .travis.yml
 git_push.sh
 .github/workflows/python.yml
+
+# Skip empty model test templates. Existing tracked tests remain in place.
+test/test_*.py
