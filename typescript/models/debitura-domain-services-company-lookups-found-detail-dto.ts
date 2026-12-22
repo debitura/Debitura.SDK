@@ -56,5 +56,11 @@ export interface DebituraDomainServicesCompanyLookupsFoundDetailDto {
      * @memberof DebituraDomainServicesCompanyLookupsFoundDetailDto
      */
     'hoverText'?: string | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof DebituraDomainServicesCompanyLookupsFoundDetailDto
+     */
+    'canAskToStop'?: boolean | null;
 }
 

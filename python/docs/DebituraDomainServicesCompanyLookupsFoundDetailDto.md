@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **found_at** | **str** |  | [optional] 
 **role** | **str** |  | [optional] 
 **hover_text** | **str** |  | [optional] 
+**can_ask_to_stop** | **bool** |  | [optional] 
 
 ## Example
 

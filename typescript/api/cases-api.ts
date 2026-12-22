@@ -364,7 +364,7 @@ export const CasesApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+         * Shows what happens if the case is closed now: withdraw at once, free of charge (the collection period has ended), or close it in the Creditor portal. Returns the sentence the person must agree to before a withdrawal. Changes nothing.
          * @summary Preview closing a case
          * @param {string} id 
          * @param {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest} [debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest] 
@@ -1268,7 +1268,7 @@ export const CasesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+         * Shows what happens if the case is closed now: withdraw at once, free of charge (the collection period has ended), or close it in the Creditor portal. Returns the sentence the person must agree to before a withdrawal. Changes nothing.
          * @summary Preview closing a case
          * @param {string} id 
          * @param {DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest} [debituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewRequest] 
@@ -1586,7 +1586,7 @@ export const CasesApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.casesIdChatsPost(requestParameters.id, requestParameters.debituraWebExternalApiContractsV1ChatsSendChatRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+         * Shows what happens if the case is closed now: withdraw at once, free of charge (the collection period has ended), or close it in the Creditor portal. Returns the sentence the person must agree to before a withdrawal. Changes nothing.
          * @summary Preview closing a case
          * @param {CasesApiCasesIdClosurePreviewPostRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -2331,7 +2331,7 @@ export class CasesApi extends BaseAPI {
     }
 
     /**
-     * Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+     * Shows what happens if the case is closed now: withdraw at once, free of charge (the collection period has ended), or close it in the Creditor portal. Returns the sentence the person must agree to before a withdrawal. Changes nothing.
      * @summary Preview closing a case
      * @param {CasesApiCasesIdClosurePreviewPostRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

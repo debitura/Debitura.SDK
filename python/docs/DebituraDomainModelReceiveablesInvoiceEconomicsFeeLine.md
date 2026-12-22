@@ -19,7 +19,11 @@ Name | Type | Description | Notes
 **to** | **datetime** |  | [optional] 
 **remaining** | **float** |  | [optional] 
 **editable** | **bool** |  | [optional] 
+**collection_start_date** | **datetime** |  | [optional] 
 **details** | [**DebituraDomainModelReceiveablesInvoiceEconomicsLineDetails**](DebituraDomainModelReceiveablesInvoiceEconomicsLineDetails.md) |  | [optional] 
+**firm_name** | **str** |  | [optional] 
+**minimum_amount** | **float** |  | [optional] 
+**cancels_line_id** | **str** |  | [optional] 
 
 ## Example
 

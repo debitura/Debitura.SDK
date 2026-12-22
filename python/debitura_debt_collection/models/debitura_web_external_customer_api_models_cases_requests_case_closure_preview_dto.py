@@ -31,18 +31,13 @@ class DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto(Bas
     """
     DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
     """ # noqa: E501
-    path: Annotated[str, Field(min_length=1, strict=True)] = Field(description="`withdraw`, `request`, `portal` or `closed`.")
-    portal_reason: Optional[StrictStr] = Field(default=None, description="Why the case must be closed in the portal: `noPartner`, `notActive` or `requestsUnavailable`.", alias="portalReason")
+    path: Annotated[str, Field(min_length=1, strict=True)] = Field(description="withdraw (the collection period has ended: close now, free of charge), portal (close it in the Creditor portal, see portalUrl) or closed")
+    portal_reason: Optional[StrictStr] = Field(default=None, description="Why the case must be closed in the portal: noPartner, notActive or requestsUnavailable.", alias="portalReason")
     portal_url: Optional[StrictStr] = Field(default=None, alias="portalUrl")
-    reasons: List[StrictStr] = Field(description="The reasons you may give with `path: \"request\"`.")
     consent: Optional[StrictStr] = Field(default=None, description="The sentence the person must agree to before sending. Show it word for word.")
-    message: Optional[StrictStr] = Field(default=None, description="The text the partner receives.")
-    fee_line: Optional[StrictStr] = Field(default=None, description="What the client may owe, in words, as the portal shows it.", alias="feeLine")
-    fee_ceiling: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The most the client may owe (excl. VAT), when it can be calculated.", alias="feeCeiling")
     success_fee_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="successFeeRate")
     claim_basis: Union[StrictFloat, StrictInt] = Field(alias="claimBasis")
     known_additional_fees: Union[StrictFloat, StrictInt] = Field(alias="knownAdditionalFees")
-    already_earned: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="alreadyEarned")
     outstanding_amount: Union[StrictFloat, StrictInt] = Field(alias="outstandingAmount")
     currency_code: Annotated[str, Field(min_length=1, strict=True)] = Field(alias="currencyCode")
     period_end_date: Optional[datetime] = Field(default=None, alias="periodEndDate")
@@ -50,9 +45,9 @@ class DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto(Bas
     recipient: Annotated[str, Field(min_length=1, strict=True)]
     preview_version: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Send this back unchanged; it binds what the person reviewed.", alias="previewVersion")
     pending_request: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequestDto] = Field(default=None, alias="pendingRequest")
-    terms_basis: Optional[StrictStr] = Field(default=None, description="Which terms decide what the client may owe: `standard` (the SDCA, fee calculable), `acceptedQuote`, `customTerms`, `legal`, `noPeriod`, `periodEnded` or `unavailable`.", alias="termsBasis")
+    terms_basis: Optional[StrictStr] = Field(default=None, description="Which terms apply to the case: `standard` (the SDCA), `acceptedQuote`, `customTerms`, `legal`, `noPeriod`, `periodEnded` or `unavailable`.", alias="termsBasis")
     closure_outcome: Optional[DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosureOutcomeDto] = Field(default=None, alias="closureOutcome")
-    __properties: ClassVar[List[str]] = ["path", "portalReason", "portalUrl", "reasons", "consent", "message", "feeLine", "feeCeiling", "successFeeRate", "claimBasis", "knownAdditionalFees", "alreadyEarned", "outstandingAmount", "currencyCode", "periodEndDate", "daysRemaining", "recipient", "previewVersion", "pendingRequest", "termsBasis", "closureOutcome"]
+    __properties: ClassVar[List[str]] = ["path", "portalReason", "portalUrl", "consent", "successFeeRate", "claimBasis", "knownAdditionalFees", "outstandingAmount", "currencyCode", "periodEndDate", "daysRemaining", "recipient", "previewVersion", "pendingRequest", "termsBasis", "closureOutcome"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -114,30 +109,10 @@ class DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto(Bas
         if self.consent is None and "consent" in self.model_fields_set:
             _dict['consent'] = None
 
-        # set to None if message (nullable) is None
-        # and model_fields_set contains the field
-        if self.message is None and "message" in self.model_fields_set:
-            _dict['message'] = None
-
-        # set to None if fee_line (nullable) is None
-        # and model_fields_set contains the field
-        if self.fee_line is None and "fee_line" in self.model_fields_set:
-            _dict['feeLine'] = None
-
-        # set to None if fee_ceiling (nullable) is None
-        # and model_fields_set contains the field
-        if self.fee_ceiling is None and "fee_ceiling" in self.model_fields_set:
-            _dict['feeCeiling'] = None
-
         # set to None if success_fee_rate (nullable) is None
         # and model_fields_set contains the field
         if self.success_fee_rate is None and "success_fee_rate" in self.model_fields_set:
             _dict['successFeeRate'] = None
-
-        # set to None if already_earned (nullable) is None
-        # and model_fields_set contains the field
-        if self.already_earned is None and "already_earned" in self.model_fields_set:
-            _dict['alreadyEarned'] = None
 
         # set to None if period_end_date (nullable) is None
         # and model_fields_set contains the field
@@ -169,15 +144,10 @@ class DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto(Bas
             "path": obj.get("path"),
             "portalReason": obj.get("portalReason"),
             "portalUrl": obj.get("portalUrl"),
-            "reasons": obj.get("reasons"),
             "consent": obj.get("consent"),
-            "message": obj.get("message"),
-            "feeLine": obj.get("feeLine"),
-            "feeCeiling": obj.get("feeCeiling"),
             "successFeeRate": obj.get("successFeeRate"),
             "claimBasis": obj.get("claimBasis"),
             "knownAdditionalFees": obj.get("knownAdditionalFees"),
-            "alreadyEarned": obj.get("alreadyEarned"),
             "outstandingAmount": obj.get("outstandingAmount"),
             "currencyCode": obj.get("currencyCode"),
             "periodEndDate": obj.get("periodEndDate"),

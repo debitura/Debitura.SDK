@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DebituraDomainModelReceiveablesInvoicesDeclaredCharges } from './debitura-domain-model-receiveables-invoices-declared-charges';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DebituraWebExternalApiContractsV1CasesRequestsClaimLineDto } from './debitura-web-external-api-contracts-v1-cases-requests-claim-line-dto';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -26,6 +29,12 @@ import type { DebituraWebExternalApiContractsV1CasesRequestsPreviewDebtorDto } f
  * @interface DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel
  */
 export interface DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel {
+    /**
+     * 
+     * @type {DebituraDomainModelReceiveablesInvoicesDeclaredCharges}
+     * @memberof DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewModel
+     */
+    'declaredCharges'?: DebituraDomainModelReceiveablesInvoicesDeclaredCharges;
     /**
      * The TOTAL amount to recover for this case. This represents the full principal amount across all invoices (if multiple invoices are bundled).              For multi-invoice cases with different ages, you can optionally provide age breakdown fields (AmountToRecoverOver12Months and AmountToRecoverOver24Months) to enable blended age-based pricing.              If age breakdown fields are omitted, the preview will show base pricing without age surcharge calculation.              Required unless you send ClaimLines, in which case this must be omitted or 0 — the server derives the total by summing the outstanding balance of every claim line. Sending both a non-zero AmountToRecover and ClaimLines is rejected, because the two would disagree.
      * @type {number}

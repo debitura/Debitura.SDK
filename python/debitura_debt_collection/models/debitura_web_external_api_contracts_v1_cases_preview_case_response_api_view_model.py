@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from debitura_debt_collection.models.debitura_domain_model_receiveables_invoices_submitted_balance import DebituraDomainModelReceiveablesInvoicesSubmittedBalance
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_preview_result_dto import DebituraWebExternalApiContractsV1CasesPreviewResultDto
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +29,9 @@ class DebituraWebExternalApiContractsV1CasesPreviewCaseResponseApiViewModel(Base
     """
     Response from previewing a case, showing eligibility, partner assignment, required actions, and pricing estimates.
     """ # noqa: E501
+    submitted_balance: Optional[DebituraDomainModelReceiveablesInvoicesSubmittedBalance] = Field(default=None, alias="submittedBalance")
     result: Optional[DebituraWebExternalApiContractsV1CasesPreviewResultDto] = None
-    __properties: ClassVar[List[str]] = ["result"]
+    __properties: ClassVar[List[str]] = ["submittedBalance", "result"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -70,6 +72,9 @@ class DebituraWebExternalApiContractsV1CasesPreviewCaseResponseApiViewModel(Base
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of submitted_balance
+        if self.submitted_balance:
+            _dict['submittedBalance'] = self.submitted_balance.to_dict()
         # override the default output from pydantic by calling `to_dict()` of result
         if self.result:
             _dict['result'] = self.result.to_dict()
@@ -85,6 +90,7 @@ class DebituraWebExternalApiContractsV1CasesPreviewCaseResponseApiViewModel(Base
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "submittedBalance": DebituraDomainModelReceiveablesInvoicesSubmittedBalance.from_dict(obj["submittedBalance"]) if obj.get("submittedBalance") is not None else None,
             "result": DebituraWebExternalApiContractsV1CasesPreviewResultDto.from_dict(obj["result"]) if obj.get("result") is not None else None
         })
         return _obj

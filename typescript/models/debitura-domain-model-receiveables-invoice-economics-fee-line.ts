@@ -109,9 +109,33 @@ export interface DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine {
     'editable'?: boolean;
     /**
      * 
+     * @type {string}
+     * @memberof DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine
+     */
+    'collectionStartDate'?: string | null;
+    /**
+     * 
      * @type {DebituraDomainModelReceiveablesInvoiceEconomicsLineDetails}
      * @memberof DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine
      */
     'details'?: DebituraDomainModelReceiveablesInvoiceEconomicsLineDetails;
+    /**
+     * 
+     * @type {string}
+     * @memberof DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine
+     */
+    'firmName'?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine
+     */
+    'minimumAmount'?: number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine
+     */
+    'cancelsLineId'?: string | null;
 }
 

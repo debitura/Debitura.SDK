@@ -19,8 +19,8 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,10 +33,8 @@ class DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequest
     started_by: Annotated[str, Field(min_length=1, strict=True)] = Field(description="client, managingPartner or partner", alias="startedBy")
     requested_at: datetime = Field(alias="requestedAt")
     reason_type: Optional[StrictStr] = Field(default=None, description="paidDirectly or noLongerWanted; empty on older requests", alias="reasonType")
-    offered_fee_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The exact Withdrawal Fee the partner asks you to approve (partner-started requests only)", alias="offeredFeeAmount")
     answered: StrictBool
-    can_answer: StrictBool = Field(description="True when you can answer it with POST /cases/{id}/closure-requests/{requestId}/response", alias="canAnswer")
-    __properties: ClassVar[List[str]] = ["id", "startedBy", "requestedAt", "reasonType", "offeredFeeAmount", "answered", "canAnswer"]
+    __properties: ClassVar[List[str]] = ["id", "startedBy", "requestedAt", "reasonType", "answered"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,11 +80,6 @@ class DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequest
         if self.reason_type is None and "reason_type" in self.model_fields_set:
             _dict['reasonType'] = None
 
-        # set to None if offered_fee_amount (nullable) is None
-        # and model_fields_set contains the field
-        if self.offered_fee_amount is None and "offered_fee_amount" in self.model_fields_set:
-            _dict['offeredFeeAmount'] = None
-
         return _dict
 
     @classmethod
@@ -103,9 +96,7 @@ class DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequest
             "startedBy": obj.get("startedBy"),
             "requestedAt": obj.get("requestedAt"),
             "reasonType": obj.get("reasonType"),
-            "offeredFeeAmount": obj.get("offeredFeeAmount"),
-            "answered": obj.get("answered"),
-            "canAnswer": obj.get("canAnswer")
+            "answered": obj.get("answered")
         })
         return _obj
 

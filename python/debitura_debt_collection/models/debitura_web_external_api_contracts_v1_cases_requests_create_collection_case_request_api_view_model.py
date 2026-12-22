@@ -22,6 +22,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from debitura_debt_collection.models.debitura_domain_model_receiveables_invoices_declared_charges import DebituraDomainModelReceiveablesInvoicesDeclaredCharges
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_debtor_dto import DebituraWebExternalApiContractsV1CasesDebtorDto
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_requests_claim_line_dto import DebituraWebExternalApiContractsV1CasesRequestsClaimLineDto
 from typing import Optional, Set
@@ -49,7 +50,8 @@ class DebituraWebExternalApiContractsV1CasesRequestsCreateCollectionCaseRequestA
     tag: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(default=None, description="Optional tag for scoped test data grouping (e.g. \"suite-run-{uuid}\"). Use this to group test cases created by a single CI pipeline run so they can be bulk-deleted via DELETE /test/cases?tag={tag} without affecting parallel runs. Only meaningful when IsTest is true. Max 100 characters.")
     assigned_user_email: Optional[Annotated[str, Field(strict=True, max_length=320)]] = Field(default=None, description="Optional: Email address of the creditor team member to assign as the case owner. When provided, email notifications for this case will be sent only to this user instead of all team members. Must correspond to an active member of your team.", alias="assignedUserEmail")
     return_url: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="Optional: URL the creditor user should land on after completing any pending signing chain (SDCA upgrade / PoA / JPA / KYC) on the Debitura Creditors app. Embedded, URL-encoded, into `BusinessErrorResponseApiDTO.SigningHandoff.CombinedSigningUrl` (on 422 with pending signings) and `InvoiceDto.SigningHandoff.CombinedSigningUrl` (on 200 when `AllowPendingContracts=true` with signings remaining).              Must be an absolute http(s) URL. Values that fail validation (relative URLs, non-http schemes, header-injection characters) are silently dropped — the combined URL is still emitted but without the returnUrl query parameter, and the Creditors app falls back to its own safe in-app default landing.              Additive. Existing integrations that omit this field see the same behaviour as before.", alias="returnUrl")
-    __properties: ClassVar[List[str]] = ["currencyCode", "date", "dueDate", "comments", "claimDescription", "creditorReference", "debtor", "creditorDivisionId", "amountToRecover", "amountToRecoverOver6Months", "amountToRecoverOver12Months", "amountToRecoverOver24Months", "claimLines", "allowPendingContracts", "isTest", "tag", "assignedUserEmail", "returnUrl"]
+    declared_charges: Optional[DebituraDomainModelReceiveablesInvoicesDeclaredCharges] = Field(default=None, alias="declaredCharges")
+    __properties: ClassVar[List[str]] = ["currencyCode", "date", "dueDate", "comments", "claimDescription", "creditorReference", "debtor", "creditorDivisionId", "amountToRecover", "amountToRecoverOver6Months", "amountToRecoverOver12Months", "amountToRecoverOver24Months", "claimLines", "allowPendingContracts", "isTest", "tag", "assignedUserEmail", "returnUrl", "declaredCharges"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,6 +102,9 @@ class DebituraWebExternalApiContractsV1CasesRequestsCreateCollectionCaseRequestA
                 if _item:
                     _items.append(_item.to_dict())
             _dict['claimLines'] = _items
+        # override the default output from pydantic by calling `to_dict()` of declared_charges
+        if self.declared_charges:
+            _dict['declaredCharges'] = self.declared_charges.to_dict()
         # set to None if currency_code (nullable) is None
         # and model_fields_set contains the field
         if self.currency_code is None and "currency_code" in self.model_fields_set:
@@ -194,7 +199,8 @@ class DebituraWebExternalApiContractsV1CasesRequestsCreateCollectionCaseRequestA
             "isTest": obj.get("isTest"),
             "tag": obj.get("tag"),
             "assignedUserEmail": obj.get("assignedUserEmail"),
-            "returnUrl": obj.get("returnUrl")
+            "returnUrl": obj.get("returnUrl"),
+            "declaredCharges": DebituraDomainModelReceiveablesInvoicesDeclaredCharges.from_dict(obj["declaredCharges"]) if obj.get("declaredCharges") is not None else None
         })
         return _obj
 
