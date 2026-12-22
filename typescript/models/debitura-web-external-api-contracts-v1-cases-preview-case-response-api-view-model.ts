@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DebituraDomainModelReceiveablesInvoicesSubmittedBalance } from './debitura-domain-model-receiveables-invoices-submitted-balance';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DebituraWebExternalApiContractsV1CasesPreviewResultDto } from './debitura-web-external-api-contracts-v1-cases-preview-result-dto';
 
 /**
@@ -23,6 +26,12 @@ import type { DebituraWebExternalApiContractsV1CasesPreviewResultDto } from './d
  * @interface DebituraWebExternalApiContractsV1CasesPreviewCaseResponseApiViewModel
  */
 export interface DebituraWebExternalApiContractsV1CasesPreviewCaseResponseApiViewModel {
+    /**
+     * 
+     * @type {DebituraDomainModelReceiveablesInvoicesSubmittedBalance}
+     * @memberof DebituraWebExternalApiContractsV1CasesPreviewCaseResponseApiViewModel
+     */
+    'submittedBalance'?: DebituraDomainModelReceiveablesInvoicesSubmittedBalance;
     /**
      * 
      * @type {DebituraWebExternalApiContractsV1CasesPreviewResultDto}

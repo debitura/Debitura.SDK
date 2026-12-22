@@ -6,6 +6,7 @@ V1 Invoice DTO for external partner APIs
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**submitted_balance** | [**DebituraDomainModelReceiveablesInvoicesSubmittedBalance**](DebituraDomainModelReceiveablesInvoicesSubmittedBalance.md) |  | [optional] 
 **fee_lines** | [**List[DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine]**](DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine.md) |  | [optional] 
 **id** | **str** |  | [optional] 
 **date_created** | **datetime** |  | [optional] 

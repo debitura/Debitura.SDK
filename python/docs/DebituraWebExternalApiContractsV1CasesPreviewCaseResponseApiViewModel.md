@@ -6,6 +6,7 @@ Response from previewing a case, showing eligibility, partner assignment, requir
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**submitted_balance** | [**DebituraDomainModelReceiveablesInvoicesSubmittedBalance**](DebituraDomainModelReceiveablesInvoicesSubmittedBalance.md) |  | [optional] 
 **result** | [**DebituraWebExternalApiContractsV1CasesPreviewResultDto**](DebituraWebExternalApiContractsV1CasesPreviewResultDto.md) |  | [optional] 
 
 ## Example

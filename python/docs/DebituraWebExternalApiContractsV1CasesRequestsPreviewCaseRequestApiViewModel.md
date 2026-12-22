@@ -6,6 +6,7 @@ Request model for previewing case eligibility, partner assignment, and required 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**declared_charges** | [**DebituraDomainModelReceiveablesInvoicesDeclaredCharges**](DebituraDomainModelReceiveablesInvoicesDeclaredCharges.md) |  | [optional] 
 **amount_to_recover** | **float** | The TOTAL amount to recover for this case. This represents the full principal amount across all invoices (if multiple invoices are bundled).              For multi-invoice cases with different ages, you can optionally provide age breakdown fields (AmountToRecoverOver12Months and AmountToRecoverOver24Months) to enable blended age-based pricing.              If age breakdown fields are omitted, the preview will show base pricing without age surcharge calculation.              Required unless you send ClaimLines, in which case this must be omitted or 0 — the server derives the total by summing the outstanding balance of every claim line. Sending both a non-zero AmountToRecover and ClaimLines is rejected, because the two would disagree. | [optional] 
 **currency_code** | **str** | ISO 4217 currency code for the amount (e.g., \&quot;DKK\&quot;, \&quot;EUR\&quot;, \&quot;USD\&quot;) | 
 **debtor** | [**DebituraWebExternalApiContractsV1CasesRequestsPreviewDebtorDto**](DebituraWebExternalApiContractsV1CasesRequestsPreviewDebtorDto.md) |  | 

@@ -22,6 +22,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from debitura_debt_collection.models.debitura_domain_model_receiveables_invoices_declared_charges import DebituraDomainModelReceiveablesInvoicesDeclaredCharges
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_requests_claim_line_dto import DebituraWebExternalApiContractsV1CasesRequestsClaimLineDto
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_requests_preview_debtor_dto import DebituraWebExternalApiContractsV1CasesRequestsPreviewDebtorDto
 from typing import Optional, Set
@@ -31,6 +32,7 @@ class DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewMod
     """
     Request model for previewing case eligibility, partner assignment, and required actions before actually creating a collection case.              This endpoint allows you to check: - Whether a case would be eligible for collection (partner coverage available) - Which partner would be assigned - What documents need to be signed (SDCA, Power of Attorney) - Estimated pricing with age-based surcharges              Use this to guide users through document signing before final case submission.
     """ # noqa: E501
+    declared_charges: Optional[DebituraDomainModelReceiveablesInvoicesDeclaredCharges] = Field(default=None, alias="declaredCharges")
     amount_to_recover: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The TOTAL amount to recover for this case. This represents the full principal amount across all invoices (if multiple invoices are bundled).              For multi-invoice cases with different ages, you can optionally provide age breakdown fields (AmountToRecoverOver12Months and AmountToRecoverOver24Months) to enable blended age-based pricing.              If age breakdown fields are omitted, the preview will show base pricing without age surcharge calculation.              Required unless you send ClaimLines, in which case this must be omitted or 0 — the server derives the total by summing the outstanding balance of every claim line. Sending both a non-zero AmountToRecover and ClaimLines is rejected, because the two would disagree.", alias="amountToRecover")
     currency_code: Annotated[str, Field(min_length=3, strict=True, max_length=3)] = Field(description="ISO 4217 currency code for the amount (e.g., \"DKK\", \"EUR\", \"USD\")", alias="currencyCode")
     debtor: DebituraWebExternalApiContractsV1CasesRequestsPreviewDebtorDto
@@ -40,7 +42,7 @@ class DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewMod
     claim_lines: Optional[List[DebituraWebExternalApiContractsV1CasesRequestsClaimLineDto]] = Field(default=None, description="OPTIONAL - the unpaid invoices making up this claim, one line per invoice, each carrying its own outstanding balance and payment deadline.              When supplied, the server derives AmountToRecover and all three cumulative age buckets from these lines and prices on them, so send them instead of — never alongside — AmountToRecover, the AmountToRecoverOver6/12/24Months fields, or DueDate. Supplying any of those together with ClaimLines is rejected with a 400.              Use this whenever the debtor has already part-paid the claim: the buckets are then computed on the same outstanding balances the total is computed on, so the age profile stays honest. Maximum 1000 lines. Claim lines are a pricing input only and are never stored.", alias="claimLines")
     due_date: Optional[datetime] = Field(default=None, description="Optional invoice due date. Mutually exclusive with age bucket fields and with ClaimLines. If provided, Debitura computes the age surcharge internally — no need to calculate age buckets. Cannot be a future date.", alias="dueDate")
     return_url: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="Optional: URL the creditor user should land on after completing any pending signing chain (SDCA upgrade / PoA / JPA / KYC) on the Debitura Creditors app. Embedded, URL-encoded, into `PreviewCaseResponseApiViewModel.Result.SigningHandoff.CombinedSigningUrl` (when at least one signing-related required action is present) and into `BusinessErrorResponseApiDTO.SigningHandoff.CombinedSigningUrl` / `InvoiceDto.SigningHandoff.CombinedSigningUrl` on POST `/cases`.              Must be an absolute http(s) URL. Values that fail validation (relative URLs, non-http schemes, header-injection characters) are silently dropped — the combined URL is still emitted but without the returnUrl query parameter, and the Creditors app falls back to its own safe in-app default landing.              Additive. Existing integrations that omit this field see the same behaviour as before.", alias="returnUrl")
-    __properties: ClassVar[List[str]] = ["amountToRecover", "currencyCode", "debtor", "amountToRecoverOver6Months", "amountToRecoverOver12Months", "amountToRecoverOver24Months", "claimLines", "dueDate", "returnUrl"]
+    __properties: ClassVar[List[str]] = ["declaredCharges", "amountToRecover", "currencyCode", "debtor", "amountToRecoverOver6Months", "amountToRecoverOver12Months", "amountToRecoverOver24Months", "claimLines", "dueDate", "returnUrl"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,6 +83,9 @@ class DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewMod
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of declared_charges
+        if self.declared_charges:
+            _dict['declaredCharges'] = self.declared_charges.to_dict()
         # override the default output from pydantic by calling `to_dict()` of debtor
         if self.debtor:
             _dict['debtor'] = self.debtor.to_dict()
@@ -133,6 +138,7 @@ class DebituraWebExternalApiContractsV1CasesRequestsPreviewCaseRequestApiViewMod
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "declaredCharges": DebituraDomainModelReceiveablesInvoicesDeclaredCharges.from_dict(obj["declaredCharges"]) if obj.get("declaredCharges") is not None else None,
             "amountToRecover": obj.get("amountToRecover"),
             "currencyCode": obj.get("currencyCode"),
             "debtor": DebituraWebExternalApiContractsV1CasesRequestsPreviewDebtorDto.from_dict(obj["debtor"]) if obj.get("debtor") is not None else None,

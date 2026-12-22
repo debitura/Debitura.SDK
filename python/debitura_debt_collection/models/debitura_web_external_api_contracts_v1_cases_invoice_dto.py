@@ -22,6 +22,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from debitura_debt_collection.models.debitura_domain_model_receiveables_invoice_economics_fee_line import DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine
+from debitura_debt_collection.models.debitura_domain_model_receiveables_invoices_submitted_balance import DebituraDomainModelReceiveablesInvoicesSubmittedBalance
 from debitura_debt_collection.models.debitura_domain_services_company_lookups_debtor_found_details_dto import DebituraDomainServicesCompanyLookupsDebtorFoundDetailsDto
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_assigned_user_dto import DebituraWebExternalApiContractsV1CasesAssignedUserDto
 from debitura_debt_collection.models.debitura_web_external_api_contracts_v1_cases_bank_account_dto import DebituraWebExternalApiContractsV1CasesBankAccountDto
@@ -38,6 +39,7 @@ class DebituraWebExternalApiContractsV1CasesInvoiceDto(BaseModel):
     """
     V1 Invoice DTO for external partner APIs
     """ # noqa: E501
+    submitted_balance: Optional[DebituraDomainModelReceiveablesInvoicesSubmittedBalance] = Field(default=None, alias="submittedBalance")
     fee_lines: Optional[List[DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine]] = Field(default=None, alias="feeLines")
     id: Optional[StrictStr] = None
     date_created: Optional[datetime] = Field(default=None, alias="dateCreated")
@@ -78,7 +80,7 @@ class DebituraWebExternalApiContractsV1CasesInvoiceDto(BaseModel):
     assigned_user: Optional[DebituraWebExternalApiContractsV1CasesAssignedUserDto] = Field(default=None, alias="assignedUser")
     allocation_outstanding: Optional[DebituraWebExternalApiContractsV1CasesInvoiceAllocationOutstandingDto] = Field(default=None, alias="allocationOutstanding")
     merged_into_case_id: Optional[StrictStr] = Field(default=None, description="Additive field (never remove/rename existing fields, only add). For a case whose Lifecycle is `Merged`, the ID of the case it was merged into — payments and collection continue there. Filled on the Customer API's single-case reads (GET /cases/{id}, /cases/by-creditor-reference/{ref}, /cases/case-reference/{ref}); null for every other case, on list responses and on every other API that shares this contract. Announced by the `case.merged` webhook.", alias="mergedIntoCaseId")
-    __properties: ClassVar[List[str]] = ["feeLines", "id", "dateCreated", "dateUpdated", "reference", "creditorReference", "creditorComments", "claimDescription", "grossAmount", "remainder", "interestFees", "reminderFees", "collectionFees", "totalAddedFees", "currency", "isTestCase", "lifecycle", "dueDate", "date", "dateFinished", "dateCollectionStarted", "closeCode", "currentEngagementPhase", "claimType", "creditorDivisionId", "debtor", "debtorFoundDetails", "collectionPartner", "creditor", "bankAccount", "blendedAgeUpliftPoints", "preLegalSuccessFee", "solutionUrl", "signingHandoff", "exclusivePeriodEndDate", "disputeStatus", "validation", "assignedUser", "allocationOutstanding", "mergedIntoCaseId"]
+    __properties: ClassVar[List[str]] = ["submittedBalance", "feeLines", "id", "dateCreated", "dateUpdated", "reference", "creditorReference", "creditorComments", "claimDescription", "grossAmount", "remainder", "interestFees", "reminderFees", "collectionFees", "totalAddedFees", "currency", "isTestCase", "lifecycle", "dueDate", "date", "dateFinished", "dateCollectionStarted", "closeCode", "currentEngagementPhase", "claimType", "creditorDivisionId", "debtor", "debtorFoundDetails", "collectionPartner", "creditor", "bankAccount", "blendedAgeUpliftPoints", "preLegalSuccessFee", "solutionUrl", "signingHandoff", "exclusivePeriodEndDate", "disputeStatus", "validation", "assignedUser", "allocationOutstanding", "mergedIntoCaseId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -119,6 +121,9 @@ class DebituraWebExternalApiContractsV1CasesInvoiceDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of submitted_balance
+        if self.submitted_balance:
+            _dict['submittedBalance'] = self.submitted_balance.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in fee_lines (list)
         _items = []
         if self.fee_lines:
@@ -265,6 +270,7 @@ class DebituraWebExternalApiContractsV1CasesInvoiceDto(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "submittedBalance": DebituraDomainModelReceiveablesInvoicesSubmittedBalance.from_dict(obj["submittedBalance"]) if obj.get("submittedBalance") is not None else None,
             "feeLines": [DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine.from_dict(_item) for _item in obj["feeLines"]] if obj.get("feeLines") is not None else None,
             "id": obj.get("id"),
             "dateCreated": obj.get("dateCreated"),

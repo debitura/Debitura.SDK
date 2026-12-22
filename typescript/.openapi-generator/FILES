@@ -21,6 +21,8 @@ index.ts
 models/debitura-domain-model-base-page-data.ts
 models/debitura-domain-model-receiveables-invoice-economics-fee-line.ts
 models/debitura-domain-model-receiveables-invoice-economics-line-details.ts
+models/debitura-domain-model-receiveables-invoices-declared-charges.ts
+models/debitura-domain-model-receiveables-invoices-submitted-balance.ts
 models/debitura-domain-model-webhooks-dtos-create-webhook-request.ts
 models/debitura-domain-model-webhooks-dtos-update-webhook-request.ts
 models/debitura-domain-model-webhooks-dtos-webhook-dto.ts

@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DebituraDomainModelReceiveablesInvoicesDeclaredCharges } from './debitura-domain-model-receiveables-invoices-declared-charges';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DebituraWebExternalApiContractsV1CasesDebtorDto } from './debitura-web-external-api-contracts-v1-cases-debtor-dto';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -134,5 +137,11 @@ export interface DebituraWebExternalApiContractsV1CasesRequestsCreateCollectionC
      * @memberof DebituraWebExternalApiContractsV1CasesRequestsCreateCollectionCaseRequestApiViewModel
      */
     'returnUrl'?: string | null;
+    /**
+     * 
+     * @type {DebituraDomainModelReceiveablesInvoicesDeclaredCharges}
+     * @memberof DebituraWebExternalApiContractsV1CasesRequestsCreateCollectionCaseRequestApiViewModel
+     */
+    'declaredCharges'?: DebituraDomainModelReceiveablesInvoicesDeclaredCharges;
 }
 
