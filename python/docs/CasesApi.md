@@ -572,7 +572,7 @@ Name | Type | Description  | Notes
 
 Preview closing a case
 
-Shows what happens if the case is closed now: withdraw at once (the period has ended), send a closure request with a reason, or close it in the portal. Returns what the client may owe, the sentence the person must agree to, and any open closure request. Changes nothing.
+Shows what happens if the case is closed now: withdraw at once, free of charge (the collection period has ended), or close it in the Creditor portal. Returns the sentence the person must agree to before a withdrawal. Changes nothing.
 
 ### Example
 

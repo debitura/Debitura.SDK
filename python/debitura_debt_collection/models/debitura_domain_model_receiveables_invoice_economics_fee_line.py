@@ -43,8 +43,12 @@ class DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine(BaseModel):
     to: Optional[datetime] = None
     remaining: Optional[Union[StrictFloat, StrictInt]] = None
     editable: Optional[StrictBool] = None
+    collection_start_date: Optional[datetime] = Field(default=None, alias="collectionStartDate")
     details: Optional[DebituraDomainModelReceiveablesInvoiceEconomicsLineDetails] = None
-    __properties: ClassVar[List[str]] = ["id", "category", "amount", "effectiveDate", "recordedAt", "source", "firmId", "changeId", "creditsLineId", "replacesLineId", "from", "to", "remaining", "editable", "details"]
+    firm_name: Optional[StrictStr] = Field(default=None, alias="firmName")
+    minimum_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="minimumAmount")
+    cancels_line_id: Optional[StrictStr] = Field(default=None, alias="cancelsLineId")
+    __properties: ClassVar[List[str]] = ["id", "category", "amount", "effectiveDate", "recordedAt", "source", "firmId", "changeId", "creditsLineId", "replacesLineId", "from", "to", "remaining", "editable", "collectionStartDate", "details", "firmName", "minimumAmount", "cancelsLineId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -138,6 +142,26 @@ class DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine(BaseModel):
         if self.remaining is None and "remaining" in self.model_fields_set:
             _dict['remaining'] = None
 
+        # set to None if collection_start_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.collection_start_date is None and "collection_start_date" in self.model_fields_set:
+            _dict['collectionStartDate'] = None
+
+        # set to None if firm_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.firm_name is None and "firm_name" in self.model_fields_set:
+            _dict['firmName'] = None
+
+        # set to None if minimum_amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.minimum_amount is None and "minimum_amount" in self.model_fields_set:
+            _dict['minimumAmount'] = None
+
+        # set to None if cancels_line_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.cancels_line_id is None and "cancels_line_id" in self.model_fields_set:
+            _dict['cancelsLineId'] = None
+
         return _dict
 
     @classmethod
@@ -164,7 +188,11 @@ class DebituraDomainModelReceiveablesInvoiceEconomicsFeeLine(BaseModel):
             "to": obj.get("to"),
             "remaining": obj.get("remaining"),
             "editable": obj.get("editable"),
-            "details": DebituraDomainModelReceiveablesInvoiceEconomicsLineDetails.from_dict(obj["details"]) if obj.get("details") is not None else None
+            "collectionStartDate": obj.get("collectionStartDate"),
+            "details": DebituraDomainModelReceiveablesInvoiceEconomicsLineDetails.from_dict(obj["details"]) if obj.get("details") is not None else None,
+            "firmName": obj.get("firmName"),
+            "minimumAmount": obj.get("minimumAmount"),
+            "cancelsLineId": obj.get("cancelsLineId")
         })
         return _obj
 

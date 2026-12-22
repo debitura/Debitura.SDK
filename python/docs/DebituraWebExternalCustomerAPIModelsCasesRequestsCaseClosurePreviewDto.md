@@ -5,18 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**path** | **str** | &#x60;withdraw&#x60;, &#x60;request&#x60;, &#x60;portal&#x60; or &#x60;closed&#x60;. | 
-**portal_reason** | **str** | Why the case must be closed in the portal: &#x60;noPartner&#x60;, &#x60;notActive&#x60; or &#x60;requestsUnavailable&#x60;. | [optional] 
+**path** | **str** | withdraw (the collection period has ended: close now, free of charge), portal (close it in the Creditor portal, see portalUrl) or closed | 
+**portal_reason** | **str** | Why the case must be closed in the portal: noPartner, notActive or requestsUnavailable. | [optional] 
 **portal_url** | **str** |  | [optional] 
-**reasons** | **List[str]** | The reasons you may give with &#x60;path: \&quot;request\&quot;&#x60;. | 
 **consent** | **str** | The sentence the person must agree to before sending. Show it word for word. | [optional] 
-**message** | **str** | The text the partner receives. | [optional] 
-**fee_line** | **str** | What the client may owe, in words, as the portal shows it. | [optional] 
-**fee_ceiling** | **float** | The most the client may owe (excl. VAT), when it can be calculated. | [optional] 
 **success_fee_rate** | **float** |  | [optional] 
 **claim_basis** | **float** |  | 
 **known_additional_fees** | **float** |  | 
-**already_earned** | **float** |  | [optional] 
 **outstanding_amount** | **float** |  | 
 **currency_code** | **str** |  | 
 **period_end_date** | **datetime** |  | [optional] 
@@ -24,7 +19,7 @@ Name | Type | Description | Notes
 **recipient** | **str** |  | 
 **preview_version** | **str** | Send this back unchanged; it binds what the person reviewed. | 
 **pending_request** | [**DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequestDto**](DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequestDto.md) |  | [optional] 
-**terms_basis** | **str** | Which terms decide what the client may owe: &#x60;standard&#x60; (the SDCA, fee calculable), &#x60;acceptedQuote&#x60;, &#x60;customTerms&#x60;, &#x60;legal&#x60;, &#x60;noPeriod&#x60;, &#x60;periodEnded&#x60; or &#x60;unavailable&#x60;. | [optional] 
+**terms_basis** | **str** | Which terms apply to the case: &#x60;standard&#x60; (the SDCA), &#x60;acceptedQuote&#x60;, &#x60;customTerms&#x60;, &#x60;legal&#x60;, &#x60;noPeriod&#x60;, &#x60;periodEnded&#x60; or &#x60;unavailable&#x60;. | [optional] 
 **closure_outcome** | [**DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosureOutcomeDto**](DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosureOutcomeDto.md) |  | [optional] 
 
 ## Example

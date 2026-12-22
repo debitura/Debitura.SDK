@@ -45,22 +45,10 @@ export interface DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePen
      */
     'reasonType'?: string | null;
     /**
-     * The exact Withdrawal Fee the partner asks you to approve (partner-started requests only)
-     * @type {number}
-     * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequestDto
-     */
-    'offeredFeeAmount'?: number | null;
-    /**
      * 
      * @type {boolean}
      * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequestDto
      */
     'answered': boolean;
-    /**
-     * True when you can answer it with POST /cases/{id}/closure-requests/{requestId}/response
-     * @type {boolean}
-     * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequestDto
-     */
-    'canAnswer': boolean;
 }
 

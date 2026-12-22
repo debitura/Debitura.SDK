@@ -27,13 +27,13 @@ import type { DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendin
  */
 export interface DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto {
     /**
-     * `withdraw`, `request`, `portal` or `closed`.
+     * withdraw (the collection period has ended: close now, free of charge), portal (close it in the Creditor portal, see portalUrl) or closed
      * @type {string}
      * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
      */
     'path': string;
     /**
-     * Why the case must be closed in the portal: `noPartner`, `notActive` or `requestsUnavailable`.
+     * Why the case must be closed in the portal: noPartner, notActive or requestsUnavailable.
      * @type {string}
      * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
      */
@@ -45,35 +45,11 @@ export interface DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePre
      */
     'portalUrl'?: string | null;
     /**
-     * The reasons you may give with `path: \"request\"`.
-     * @type {Array<string>}
-     * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
-     */
-    'reasons': Array<string>;
-    /**
      * The sentence the person must agree to before sending. Show it word for word.
      * @type {string}
      * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
      */
     'consent'?: string | null;
-    /**
-     * The text the partner receives.
-     * @type {string}
-     * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
-     */
-    'message'?: string | null;
-    /**
-     * What the client may owe, in words, as the portal shows it.
-     * @type {string}
-     * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
-     */
-    'feeLine'?: string | null;
-    /**
-     * The most the client may owe (excl. VAT), when it can be calculated.
-     * @type {number}
-     * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
-     */
-    'feeCeiling'?: number | null;
     /**
      * 
      * @type {number}
@@ -92,12 +68,6 @@ export interface DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePre
      * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
      */
     'knownAdditionalFees': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
-     */
-    'alreadyEarned'?: number | null;
     /**
      * 
      * @type {number}
@@ -141,7 +111,7 @@ export interface DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePre
      */
     'pendingRequest'?: DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePendingRequestDto;
     /**
-     * Which terms decide what the client may owe: `standard` (the SDCA, fee calculable), `acceptedQuote`, `customTerms`, `legal`, `noPeriod`, `periodEnded` or `unavailable`.
+     * Which terms apply to the case: `standard` (the SDCA), `acceptedQuote`, `customTerms`, `legal`, `noPeriod`, `periodEnded` or `unavailable`.
      * @type {string}
      * @memberof DebituraWebExternalCustomerAPIModelsCasesRequestsCaseClosurePreviewDto
      */

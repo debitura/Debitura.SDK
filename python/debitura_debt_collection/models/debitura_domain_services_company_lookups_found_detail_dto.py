@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,7 +33,8 @@ class DebituraDomainServicesCompanyLookupsFoundDetailDto(BaseModel):
     found_at: Optional[StrictStr] = Field(default=None, alias="foundAt")
     role: Optional[StrictStr] = None
     hover_text: Optional[StrictStr] = Field(default=None, alias="hoverText")
-    __properties: ClassVar[List[str]] = ["value", "certainty", "source", "foundAt", "role", "hoverText"]
+    can_ask_to_stop: Optional[StrictBool] = Field(default=None, alias="canAskToStop")
+    __properties: ClassVar[List[str]] = ["value", "certainty", "source", "foundAt", "role", "hoverText", "canAskToStop"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -104,6 +105,11 @@ class DebituraDomainServicesCompanyLookupsFoundDetailDto(BaseModel):
         if self.hover_text is None and "hover_text" in self.model_fields_set:
             _dict['hoverText'] = None
 
+        # set to None if can_ask_to_stop (nullable) is None
+        # and model_fields_set contains the field
+        if self.can_ask_to_stop is None and "can_ask_to_stop" in self.model_fields_set:
+            _dict['canAskToStop'] = None
+
         return _dict
 
     @classmethod
@@ -121,7 +127,8 @@ class DebituraDomainServicesCompanyLookupsFoundDetailDto(BaseModel):
             "source": obj.get("source"),
             "foundAt": obj.get("foundAt"),
             "role": obj.get("role"),
-            "hoverText": obj.get("hoverText")
+            "hoverText": obj.get("hoverText"),
+            "canAskToStop": obj.get("canAskToStop")
         })
         return _obj
 

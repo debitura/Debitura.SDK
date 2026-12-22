@@ -9,9 +9,7 @@ Name | Type | Description | Notes
 **started_by** | **str** | client, managingPartner or partner | 
 **requested_at** | **datetime** |  | 
 **reason_type** | **str** | paidDirectly or noLongerWanted; empty on older requests | [optional] 
-**offered_fee_amount** | **float** | The exact Withdrawal Fee the partner asks you to approve (partner-started requests only) | [optional] 
 **answered** | **bool** |  | 
-**can_answer** | **bool** | True when you can answer it with POST /cases/{id}/closure-requests/{requestId}/response | 
 
 ## Example
 
