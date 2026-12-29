@@ -29,10 +29,10 @@ jobs:
       contents: read
       id-token: write # OIDC — npm provenance / trusted publishing
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
           registry-url: "https://registry.npmjs.org"
       - name: Build
         working-directory: typescript
@@ -55,8 +55,8 @@ jobs:
       contents: read
       id-token: write # OIDC — PyPI trusted publishing
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Build sdist + wheel
