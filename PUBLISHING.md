@@ -34,9 +34,9 @@ See the Wiki runbook above for the exact registry settings, and the `gh` command
 
 1. Raise `version` in the root `package.json` (not in the generated `typescript/package.json` or `pyproject.toml`) and run `node scripts/generate.mjs` to regenerate both clients. Commit the regenerated output and merge to `main`.
 2. Create a **GitHub Release** with a tag matching the new version (e.g. `v1.1.0`), or run **Actions → publish → Run workflow** for a manual dispatch. Either triggers `publish.yml`.
-3. **Approve the gate.** The run pauses on the `npm` and `pypi` environment approval gates; the required reviewer approves both (via **Review deployments** on the run page, or `gh api repos/debitura/Debitura.SDK/actions/runs/<run-id>/pending_deployments`). Once approved, both jobs build and publish.
+3. **Approve the gate.** The run pauses on the `npm` and `pypi` environment approval gates; the required reviewer approves both (via **Review deployments** on the run page, or with the `gh` commands in the Wiki runbook). Once approved, both jobs build and publish.
 4. **Verify** the published version:
-   - npm: `npm view @debitura/debt-collection version`
+   - npm: `npm view @debitura/debt-collection version --@debitura:registry=https://registry.npmjs.org`. npm reviews a new version before it shows it, so this can take several minutes.
    - PyPI: `pip index versions debitura-debt-collection` (or check the project page)
 
 ## Rolling back / no-overwrite

@@ -50,7 +50,7 @@ CI (`.github/workflows/generate.yml`) automates exactly this and opens a PR if t
 
 ## Publishing
 
-Publishing is **gated and currently inert** — no packages are published until an owner explicitly enables it. See **[PUBLISHING.md](./PUBLISHING.md)** for the exact go-live checklist (register packages, configure trusted publishing / tokens, make the repo public, cut a release).
+Both packages are live on [npm](https://www.npmjs.com/package/@debitura/debt-collection) and [PyPI](https://pypi.org/project/debitura-debt-collection/). A GitHub Release starts the publish workflow, and each registry waits for a reviewer's approval. No publish token is stored. See **[PUBLISHING.md](./PUBLISHING.md)** for how to cut a release.
 
 ## Layout
 
@@ -67,7 +67,7 @@ Debitura.SDK/
 ├── .github/workflows/
 │   ├── generate.yml              # regenerate-on-spec-change → PR
 │   └── publish.yml               # GATED publish to npm + PyPI
-├── PUBLISHING.md                 # go-live checklist
+├── PUBLISHING.md                 # how to cut a release
 └── README.md
 ```
 
