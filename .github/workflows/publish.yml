@@ -2,7 +2,7 @@ name: publish
 
 # ============================================================================
 # LIVE — this workflow publishes the official Customer API SDK packages:
-#   • npm   @debitura/debt-collection   (granular automation token + provenance)
+#   • npm   @debitura/debt-collection   (trusted publishing / OIDC, tokenless)
 #   • PyPI  debitura-debt-collection    (trusted publishing / OIDC, tokenless)
 # Both went live at v1.0.0 on 2026-06-23.
 #
@@ -27,25 +27,23 @@ jobs:
     environment: npm
     permissions:
       contents: read
-      id-token: write # OIDC — npm provenance / trusted publishing
+      id-token: write # OIDC — npm trusted publishing
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          # Trusted publishing needs npm 11.5.1 or newer, which Node 22 does not include.
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
       - name: Build
         working-directory: typescript
         run: |
           npm install --no-audit --no-fund
           npm run build
-      - name: Publish (trusted publishing / provenance)
+      - name: Publish to npm (trusted publishing)
         working-directory: typescript
         run: npm publish --provenance --access public
-        env:
-          # Leave unset to use OIDC trusted publishing. If you use a token
-          # instead, add NPM_TOKEN as a repo secret and keep this line.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   publish-pypi:
     name: Publish debitura-debt-collection to PyPI
