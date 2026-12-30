@@ -1,6 +1,6 @@
 # Publishing the Debitura SDKs
 
-**Status: LIVE.** Both packages are published at **`v1.0.0`** (first published 2026-06-23) and the publish pipeline is live. It is **gated**: the publish workflow only runs on a GitHub **Release (published)** or a manual **workflow_dispatch**, and each job pauses on a **required-reviewer** approval gate on its GitHub Environment before anything reaches a registry.
+**Status: LIVE.** Both packages have been published since 2026-06-23 (first version `v1.0.0`) and the publish pipeline is live. It is **gated**: the publish workflow only runs on a GitHub **Release (published)** or a manual **workflow_dispatch**, and each job pauses on a **required-reviewer** approval gate on its GitHub Environment before anything reaches a registry.
 
 The two packages:
 
@@ -9,7 +9,7 @@ The two packages:
 | TypeScript | `@debitura/debt-collection` | [npm](https://www.npmjs.com/package/@debitura/debt-collection) |
 | Python | `debitura-debt-collection` | [PyPI](https://pypi.org/project/debitura-debt-collection/) |
 
-Version tracks the spec's `info.version` (see `scripts/generate.mjs` → `toSemver`). Bump the spec's `info.version` to publish a new version. Neither registry allows republishing a version, so every change ships under a new version number.
+Both packages take their version from `version` in the root `package.json`. Raise it to publish a new version. Neither registry allows republishing a version, so every change ships under a new version number.
 
 > **Canonical operational reference:** the live publish wiring (registry accounts, the GitHub approval gate, where the npm token lives in Azure App Configuration, verification, and gotchas) is documented in the Wiki runbook:
 > **<https://github.com/debitura/Debitura.Wiki/blob/main/engineering/ops/sdk-publish-runbook.md>**
@@ -32,7 +32,7 @@ See the Wiki runbook above for the exact registry settings, the App Configuratio
 
 ## Cutting a release
 
-1. Bump `info.version` in `spec/customer-api.json` (the version is derived from the spec, not edited in `package.json`/`pyproject.toml` directly) and run `node scripts/generate.mjs` to regenerate both clients. Commit the regenerated output and merge to `main`.
+1. Raise `version` in the root `package.json` (not in the generated `typescript/package.json` or `pyproject.toml`) and run `node scripts/generate.mjs` to regenerate both clients. Commit the regenerated output and merge to `main`.
 2. Create a **GitHub Release** with a tag matching the new version (e.g. `v1.1.0`), or run **Actions → publish → Run workflow** for a manual dispatch. Either triggers `publish.yml`.
 3. **Approve the gate.** The run pauses on the `npm` and `pypi` environment approval gates; the required reviewer approves both (via **Review deployments** on the run page, or `gh api repos/debitura/Debitura.SDK/actions/runs/<run-id>/pending_deployments`). Once approved, both jobs build and publish.
 4. **Verify** the published version:
@@ -41,7 +41,7 @@ See the Wiki runbook above for the exact registry settings, the App Configuratio
 
 ## Rolling back / no-overwrite
 
-You cannot overwrite a published version on either registry. To fix a bad release, **bump `info.version` in the spec, regenerate, and publish a new version.** `npm deprecate` / PyPI `yank` can hide a bad version but cannot replace it.
+You cannot overwrite a published version on either registry. To fix a bad release, **raise `version` in the root `package.json`, regenerate, and publish a new version.** `npm deprecate` / PyPI `yank` can hide a bad version but cannot replace it.
 
 ## Future hardening
 

@@ -3,9 +3,7 @@
  * Generates the Debitura Customer API client SDKs (TypeScript + Python)
  * from spec/customer-api.json using @openapitools/openapi-generator-cli.
  *
- * The package version TRACKS the spec's `info.version`. A `vN` style version
- * (e.g. "v1") is normalised to semver "N.0.0" so a no-op spec change does not
- * churn a publish. If `info.version` is already semver it is used verbatim.
+ * The version of both packages is the "version" in the root package.json.
  *
  * Requirements: Node 18+, Java 11+ (openapi-generator-cli downloads its own jar).
  * Usage:
@@ -22,25 +20,15 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const SPEC = resolve(ROOT, "spec/customer-api.json");
 
-/** Convert an OpenAPI info.version to a semver string. */
-export function toSemver(raw) {
-  if (!raw) return "0.0.0";
-  const v = String(raw).trim();
-  // already semver-ish (1.2.3 / 1.2.3-rc1)
-  if (/^\d+\.\d+\.\d+/.test(v)) return v;
-  // "v1" / "1" -> major only
-  const m = v.match(/^v?(\d+)$/i);
-  if (m) return `${m[1]}.0.0`;
-  // "v1.2" -> "1.2.0"
-  const m2 = v.match(/^v?(\d+)\.(\d+)$/i);
-  if (m2) return `${m2[1]}.${m2[2]}.0`;
-  return "0.0.0";
+// Rule: both packages take their version from the root package.json, never from the API spec.
+// Why: the generate workflow replaces the spec with the published one, whose `info.version` is always "v1". A
+//   version kept in the spec went back to 1.0.0 on the next run, and a published version cannot be used again.
+// Breaks if: the version is read from the spec, or is not raised before a release (the publish then fails).
+const PKG_VERSION = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8")).version;
+if (!/^\d+\.\d+\.\d+$/.test(PKG_VERSION ?? "")) {
+  throw new Error(`The root package.json needs a version like 1.2.3, found "${PKG_VERSION}".`);
 }
-
-const spec = JSON.parse(readFileSync(SPEC, "utf8"));
-const SPEC_VERSION = spec.info?.version ?? "v1";
-const PKG_VERSION = toSemver(SPEC_VERSION);
-console.log(`Spec info.version = ${SPEC_VERSION}  ->  package version = ${PKG_VERSION}`);
+console.log(`Package version = ${PKG_VERSION}`);
 
 function ogc(args) {
   // Uses the locally installed @openapitools/openapi-generator-cli wrapper.

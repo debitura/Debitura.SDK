@@ -18,19 +18,19 @@
 import type { DebituraDomainModelReceiveablesInvoicesDeclaredCharges } from './debitura-domain-model-receiveables-invoices-declared-charges';
 
 /**
- * 
+ * The balance as it was submitted. Later corrections, recorded fees, payments and currency conversions do not change it. Returned by the preview and when you read a single case. Create responses and lists leave it out, and so does every response when no interest or fees were reported.
  * @export
  * @interface DebituraDomainModelReceiveablesInvoicesSubmittedBalance
  */
 export interface DebituraDomainModelReceiveablesInvoicesSubmittedBalance {
     /**
-     * 
+     * The principal at submission, without the reported interest and fees.
      * @type {number}
      * @memberof DebituraDomainModelReceiveablesInvoicesSubmittedBalance
      */
     'principal'?: number;
     /**
-     * 
+     * The case currency at submission (ISO 4217).
      * @type {string}
      * @memberof DebituraDomainModelReceiveablesInvoicesSubmittedBalance
      */
@@ -42,13 +42,13 @@ export interface DebituraDomainModelReceiveablesInvoicesSubmittedBalance {
      */
     'declaredCharges'?: DebituraDomainModelReceiveablesInvoicesDeclaredCharges;
     /**
-     * 
+     * Principal plus the reported total. Not what the debtor owes on the case.
      * @type {number}
      * @memberof DebituraDomainModelReceiveablesInvoicesSubmittedBalance
      */
     'statementBalance'?: number;
     /**
-     * 
+     * The part of the reported total that no category covers.
      * @type {number}
      * @memberof DebituraDomainModelReceiveablesInvoicesSubmittedBalance
      */

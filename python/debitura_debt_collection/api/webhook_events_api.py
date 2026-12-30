@@ -44,7 +44,7 @@ class WebhookEventsApi:
     @validate_call
     def webhooks_events_get(
         self,
-        case_id: Optional[StrictStr] = None,
+        case_id: StrictStr,
         since: Optional[datetime] = None,
         _request_timeout: Union[
             None,
@@ -63,7 +63,7 @@ class WebhookEventsApi:
 
         Returns all webhook events dispatched for the given case, scoped to your webhook subscriptions. Results are ordered newest-first.  **Use cases:** - Verify that a specific event (e.g. `case.updated`) fired after a state transition. - Inspect the exact payload delivered on each attempt. - Find the event ID to replay via `POST /webhooks/events/{id}/replay`.  **Filtering:** - `caseId` (required): restricts to events for this case. - `since` (optional): only returns events created at or after this ISO 8601 timestamp.  **Note:** Only events for your subscriptions are returned — events from other creditors' subscriptions are never exposed.  **Retention:** event payloads are kept for 28 days. After that the event is still listed, with an empty `payload`, and can no longer be replayed.
 
-        :param case_id:
+        :param case_id: (required)
         :type case_id: str
         :param since:
         :type since: datetime
@@ -116,7 +116,7 @@ class WebhookEventsApi:
     @validate_call
     def webhooks_events_get_with_http_info(
         self,
-        case_id: Optional[StrictStr] = None,
+        case_id: StrictStr,
         since: Optional[datetime] = None,
         _request_timeout: Union[
             None,
@@ -135,7 +135,7 @@ class WebhookEventsApi:
 
         Returns all webhook events dispatched for the given case, scoped to your webhook subscriptions. Results are ordered newest-first.  **Use cases:** - Verify that a specific event (e.g. `case.updated`) fired after a state transition. - Inspect the exact payload delivered on each attempt. - Find the event ID to replay via `POST /webhooks/events/{id}/replay`.  **Filtering:** - `caseId` (required): restricts to events for this case. - `since` (optional): only returns events created at or after this ISO 8601 timestamp.  **Note:** Only events for your subscriptions are returned — events from other creditors' subscriptions are never exposed.  **Retention:** event payloads are kept for 28 days. After that the event is still listed, with an empty `payload`, and can no longer be replayed.
 
-        :param case_id:
+        :param case_id: (required)
         :type case_id: str
         :param since:
         :type since: datetime
@@ -188,7 +188,7 @@ class WebhookEventsApi:
     @validate_call
     def webhooks_events_get_without_preload_content(
         self,
-        case_id: Optional[StrictStr] = None,
+        case_id: StrictStr,
         since: Optional[datetime] = None,
         _request_timeout: Union[
             None,
@@ -207,7 +207,7 @@ class WebhookEventsApi:
 
         Returns all webhook events dispatched for the given case, scoped to your webhook subscriptions. Results are ordered newest-first.  **Use cases:** - Verify that a specific event (e.g. `case.updated`) fired after a state transition. - Inspect the exact payload delivered on each attempt. - Find the event ID to replay via `POST /webhooks/events/{id}/replay`.  **Filtering:** - `caseId` (required): restricts to events for this case. - `since` (optional): only returns events created at or after this ISO 8601 timestamp.  **Note:** Only events for your subscriptions are returned — events from other creditors' subscriptions are never exposed.  **Retention:** event payloads are kept for 28 days. After that the event is still listed, with an empty `payload`, and can no longer be replayed.
 
-        :param case_id:
+        :param case_id: (required)
         :type case_id: str
         :param since:
         :type since: datetime

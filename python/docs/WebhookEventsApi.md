@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **webhooks_events_get**
-> List[DebituraWebExternalCustomerAPIModelsWebhooksDtosWebhookEventDto] webhooks_events_get(case_id=case_id, since=since)
+> List[DebituraWebExternalCustomerAPIModelsWebhooksDtosWebhookEventDto] webhooks_events_get(case_id, since=since)
 
 List webhook events dispatched for a case.
 
@@ -52,12 +52,12 @@ configuration = debitura_debt_collection.Configuration(
 with debitura_debt_collection.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = debitura_debt_collection.WebhookEventsApi(api_client)
-    case_id = 'case_id_example' # str |  (optional)
+    case_id = 'case_id_example' # str | 
     since = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
 
     try:
         # List webhook events dispatched for a case.
-        api_response = api_instance.webhooks_events_get(case_id=case_id, since=since)
+        api_response = api_instance.webhooks_events_get(case_id, since=since)
         print("The response of WebhookEventsApi->webhooks_events_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -71,7 +71,7 @@ with debitura_debt_collection.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **case_id** | **str**|  | [optional] 
+ **case_id** | **str**|  | 
  **since** | **datetime**|  | [optional] 
 
 ### Return type

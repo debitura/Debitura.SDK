@@ -2727,6 +2727,7 @@
           {
             "name": "q",
             "in": "query",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -2808,6 +2809,7 @@
           {
             "name": "q",
             "in": "query",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -2965,6 +2967,7 @@
             "name": "country",
             "in": "query",
             "description": "Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -4763,6 +4766,7 @@
           {
             "name": "tag",
             "in": "query",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -4968,6 +4972,7 @@
           {
             "name": "caseId",
             "in": "query",
+            "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
@@ -5892,52 +5897,70 @@
         "properties": {
           "total": {
             "type": "number",
-            "format": "double"
+            "description": "All reported interest and fees in the case currency, including the categories below. Greater than 0, at most two decimal places.",
+            "format": "double",
+            "example": 80
           },
           "interest": {
             "type": "number",
+            "description": "The part of total that is interest. Leave it out when you do not know it.",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 50
           },
           "reminderFees": {
             "type": "number",
+            "description": "The part of total that is reminder or late payment fees. Leave it out when you do not know it.",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 10
           },
           "collectionCosts": {
             "type": "number",
+            "description": "The part of total that is earlier collection costs. Leave it out when you do not know it.",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 10
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "Interest and fees already on the debtor's balance when the case is submitted. The collecting partner sees\nthem as reported and decides what to record. Reporting them does not add them to the principal, the price or the claim.\nLeave the object out when you have nothing to report."
       },
       "Debitura.Domain.Model.Receiveables.Invoices.SubmittedBalance": {
         "type": "object",
         "properties": {
           "principal": {
             "type": "number",
-            "format": "double"
+            "description": "The principal at submission, without the reported interest and fees.",
+            "format": "double",
+            "example": 1000
           },
           "currencyCode": {
             "type": "string",
-            "nullable": true
+            "description": "The case currency at submission (ISO 4217).",
+            "nullable": true,
+            "example": "EUR"
           },
           "declaredCharges": {
             "$ref": "#/components/schemas/Debitura.Domain.Model.Receiveables.Invoices.DeclaredCharges"
           },
           "statementBalance": {
             "type": "number",
+            "description": "Principal plus the reported total. Not what the debtor owes on the case.",
             "format": "double",
-            "readOnly": true
+            "readOnly": true,
+            "example": 1080
           },
           "unclassified": {
             "type": "number",
+            "description": "The part of the reported total that no category covers.",
             "format": "double",
-            "readOnly": true
+            "readOnly": true,
+            "example": 10
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "The balance as it was submitted. Later corrections, recorded fees, payments and currency conversions do not\nchange it. Returned by the preview and when you read a single case. Create responses and lists leave it out,\nand so does every response when no interest or fees were reported."
       },
       "Debitura.Domain.Model.Webhooks.Dtos.CreateWebhookRequest": {
         "required": [

@@ -8,7 +8,7 @@ Debitura connects you with trusted, local debt collection firms in the debtor's 
 - **Full docs & guides:** https://docs.debitura.com
 - **Source:** https://github.com/debitura/Debitura.SDK (`/typescript`)
 
-This package is **generated from the OpenAPI spec** with [openapi-generator](https://openapi-generator.tech) (`typescript-axios`). The package version tracks the spec's `info.version`. Do not edit the generated files by hand — change the spec and regenerate.
+This package is **generated from the OpenAPI spec** with [openapi-generator](https://openapi-generator.tech) (`typescript-axios`). Do not edit the generated files by hand — change the spec and regenerate.
 
 ## Install
 
@@ -30,7 +30,7 @@ import { Configuration, CasesApi } from "@debitura/debt-collection";
 const config = new Configuration({
   // Debitura sends the API key in the `XApiKey` header.
   apiKey: process.env.DEBITURA_API_KEY!,
-  basePath: "https://api.debitura.com", // your assigned Customer API base URL
+  basePath: "https://customer-api.debitura.com", // the Customer API
 });
 
 const cases = new CasesApi(config);
@@ -45,7 +45,7 @@ import { Configuration, CasesApi } from "@debitura/debt-collection";
 
 const config = new Configuration({
   apiKey: process.env.DEBITURA_API_KEY!,
-  basePath: "https://api.debitura.com",
+  basePath: "https://customer-api.debitura.com",
 });
 const cases = new CasesApi(config);
 

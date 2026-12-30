@@ -326,7 +326,7 @@ class CoverageApi:
     @validate_call
     def coverage_estimate_get(
         self,
-        country: Annotated[Optional[StrictStr], Field(description="Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').")] = None,
+        country: Annotated[StrictStr, Field(description="Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').")],
         state_name: Annotated[Optional[StrictStr], Field(description="State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.")] = None,
         jurisdiction_id: Annotated[Optional[StrictStr], Field(description="Optional jurisdiction id; must agree with stateName when both are given.")] = None,
         debtor_type: Annotated[Optional[StrictStr], Field(description="'Company' or 'Private'.")] = None,
@@ -350,7 +350,7 @@ class CoverageApi:
 
         **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura's public pricing calculator. It does not apply your account's own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
 
-        :param country: Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').
+        :param country: Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany'). (required)
         :type country: str
         :param state_name: State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
         :type state_name: str
@@ -418,7 +418,7 @@ class CoverageApi:
     @validate_call
     def coverage_estimate_get_with_http_info(
         self,
-        country: Annotated[Optional[StrictStr], Field(description="Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').")] = None,
+        country: Annotated[StrictStr, Field(description="Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').")],
         state_name: Annotated[Optional[StrictStr], Field(description="State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.")] = None,
         jurisdiction_id: Annotated[Optional[StrictStr], Field(description="Optional jurisdiction id; must agree with stateName when both are given.")] = None,
         debtor_type: Annotated[Optional[StrictStr], Field(description="'Company' or 'Private'.")] = None,
@@ -442,7 +442,7 @@ class CoverageApi:
 
         **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura's public pricing calculator. It does not apply your account's own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
 
-        :param country: Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').
+        :param country: Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany'). (required)
         :type country: str
         :param state_name: State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
         :type state_name: str
@@ -510,7 +510,7 @@ class CoverageApi:
     @validate_call
     def coverage_estimate_get_without_preload_content(
         self,
-        country: Annotated[Optional[StrictStr], Field(description="Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').")] = None,
+        country: Annotated[StrictStr, Field(description="Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').")],
         state_name: Annotated[Optional[StrictStr], Field(description="State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.")] = None,
         jurisdiction_id: Annotated[Optional[StrictStr], Field(description="Optional jurisdiction id; must agree with stateName when both are given.")] = None,
         debtor_type: Annotated[Optional[StrictStr], Field(description="'Company' or 'Private'.")] = None,
@@ -534,7 +534,7 @@ class CoverageApi:
 
         **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura's public pricing calculator. It does not apply your account's own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
 
-        :param country: Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').
+        :param country: Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany'). (required)
         :type country: str
         :param state_name: State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
         :type state_name: str
@@ -1202,7 +1202,7 @@ class CoverageApi:
     @validate_call
     def coverage_search_get(
         self,
-        q: Optional[StrictStr] = None,
+        q: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1220,7 +1220,7 @@ class CoverageApi:
 
         ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
 
-        :param q:
+        :param q: (required)
         :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1272,7 +1272,7 @@ class CoverageApi:
     @validate_call
     def coverage_search_get_with_http_info(
         self,
-        q: Optional[StrictStr] = None,
+        q: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1290,7 +1290,7 @@ class CoverageApi:
 
         ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
 
-        :param q:
+        :param q: (required)
         :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1342,7 +1342,7 @@ class CoverageApi:
     @validate_call
     def coverage_search_get_without_preload_content(
         self,
-        q: Optional[StrictStr] = None,
+        q: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1360,7 +1360,7 @@ class CoverageApi:
 
         ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
 
-        :param q:
+        :param q: (required)
         :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1474,7 +1474,7 @@ class CoverageApi:
     @validate_call
     def coverage_search_get_0(
         self,
-        q: Optional[StrictStr] = None,
+        q: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1492,7 +1492,7 @@ class CoverageApi:
 
         ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
 
-        :param q:
+        :param q: (required)
         :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1544,7 +1544,7 @@ class CoverageApi:
     @validate_call
     def coverage_search_get_0_with_http_info(
         self,
-        q: Optional[StrictStr] = None,
+        q: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1562,7 +1562,7 @@ class CoverageApi:
 
         ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
 
-        :param q:
+        :param q: (required)
         :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1614,7 +1614,7 @@ class CoverageApi:
     @validate_call
     def coverage_search_get_0_without_preload_content(
         self,
-        q: Optional[StrictStr] = None,
+        q: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1632,7 +1632,7 @@ class CoverageApi:
 
         ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
 
-        :param q:
+        :param q: (required)
         :type q: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

@@ -79,7 +79,7 @@ jobs:
             Automated regeneration of the TypeScript + Python clients from
             `spec/customer-api.json`.
 
-            Package version tracks the spec's `info.version`. Review the diff,
+            The package version is set in the root `package.json`. Review the diff,
             then merge to ship the updated clients. Publishing remains gated
             (see PUBLISHING.md).
           delete-branch: true

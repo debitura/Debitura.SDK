@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coverage_estimate_get**
-> DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO coverage_estimate_get(country=country, state_name=state_name, jurisdiction_id=jurisdiction_id, debtor_type=debtor_type, amount=amount, currency_code=currency_code, days_overdue=days_overdue)
+> DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO coverage_estimate_get(country, state_name=state_name, jurisdiction_id=jurisdiction_id, debtor_type=debtor_type, amount=amount, currency_code=currency_code, days_overdue=days_overdue)
 
 Estimate coverage for a claim (no API key)
 
@@ -126,7 +126,7 @@ configuration = debitura_debt_collection.Configuration(
 with debitura_debt_collection.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = debitura_debt_collection.CoverageApi(api_client)
-    country = 'country_example' # str | Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany'). (optional)
+    country = 'country_example' # str | Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. 'DE', 'DEU', 'Germany').
     state_name = 'state_name_example' # str | State or region name, or a US two-letter state code. Needed when the country has several jurisdictions. (optional)
     jurisdiction_id = 'jurisdiction_id_example' # str | Optional jurisdiction id; must agree with stateName when both are given. (optional)
     debtor_type = 'debtor_type_example' # str | 'Company' or 'Private'. (optional)
@@ -136,7 +136,7 @@ with debitura_debt_collection.ApiClient(configuration) as api_client:
 
     try:
         # Estimate coverage for a claim (no API key)
-        api_response = api_instance.coverage_estimate_get(country=country, state_name=state_name, jurisdiction_id=jurisdiction_id, debtor_type=debtor_type, amount=amount, currency_code=currency_code, days_overdue=days_overdue)
+        api_response = api_instance.coverage_estimate_get(country, state_name=state_name, jurisdiction_id=jurisdiction_id, debtor_type=debtor_type, amount=amount, currency_code=currency_code, days_overdue=days_overdue)
         print("The response of CoverageApi->coverage_estimate_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -150,7 +150,7 @@ with debitura_debt_collection.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **country** | **str**| Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. &#39;DE&#39;, &#39;DEU&#39;, &#39;Germany&#39;). | [optional] 
+ **country** | **str**| Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. &#39;DE&#39;, &#39;DEU&#39;, &#39;Germany&#39;). | 
  **state_name** | **str**| State or region name, or a US two-letter state code. Needed when the country has several jurisdictions. | [optional] 
  **jurisdiction_id** | **str**| Optional jurisdiction id; must agree with stateName when both are given. | [optional] 
  **debtor_type** | **str**| &#39;Company&#39; or &#39;Private&#39;. | [optional] 
@@ -348,7 +348,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coverage_search_get**
-> DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO coverage_search_get(q=q)
+> DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO coverage_search_get(q)
 
 [DEPRECATED] Search for jurisdiction coverage
 
@@ -391,11 +391,11 @@ configuration = debitura_debt_collection.Configuration(
 with debitura_debt_collection.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = debitura_debt_collection.CoverageApi(api_client)
-    q = 'q_example' # str |  (optional)
+    q = 'q_example' # str | 
 
     try:
         # [DEPRECATED] Search for jurisdiction coverage
-        api_response = api_instance.coverage_search_get(q=q)
+        api_response = api_instance.coverage_search_get(q)
         print("The response of CoverageApi->coverage_search_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -409,7 +409,7 @@ with debitura_debt_collection.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **q** | **str**|  | [optional] 
+ **q** | **str**|  | 
 
 ### Return type
 
@@ -435,7 +435,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coverage_search_get_0**
-> DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO coverage_search_get_0(q=q)
+> DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO coverage_search_get_0(q)
 
 [DEPRECATED] Search for jurisdiction coverage
 
@@ -478,11 +478,11 @@ configuration = debitura_debt_collection.Configuration(
 with debitura_debt_collection.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = debitura_debt_collection.CoverageApi(api_client)
-    q = 'q_example' # str |  (optional)
+    q = 'q_example' # str | 
 
     try:
         # [DEPRECATED] Search for jurisdiction coverage
-        api_response = api_instance.coverage_search_get_0(q=q)
+        api_response = api_instance.coverage_search_get_0(q)
         print("The response of CoverageApi->coverage_search_get_0:\n")
         pprint(api_response)
     except Exception as e:
@@ -496,7 +496,7 @@ with debitura_debt_collection.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **q** | **str**|  | [optional] 
+ **q** | **str**|  | 
 
 ### Return type
 

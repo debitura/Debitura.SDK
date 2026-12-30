@@ -34,12 +34,14 @@ export const WebhookEventsApiAxiosParamCreator = function (configuration?: Confi
         /**
          * Returns all webhook events dispatched for the given case, scoped to your webhook subscriptions. Results are ordered newest-first.  **Use cases:** - Verify that a specific event (e.g. `case.updated`) fired after a state transition. - Inspect the exact payload delivered on each attempt. - Find the event ID to replay via `POST /webhooks/events/{id}/replay`.  **Filtering:** - `caseId` (required): restricts to events for this case. - `since` (optional): only returns events created at or after this ISO 8601 timestamp.  **Note:** Only events for your subscriptions are returned — events from other creditors\' subscriptions are never exposed.  **Retention:** event payloads are kept for 28 days. After that the event is still listed, with an empty `payload`, and can no longer be replayed.
          * @summary List webhook events dispatched for a case.
-         * @param {string} [caseId] 
+         * @param {string} caseId 
          * @param {string} [since] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        webhooksEventsGet: async (caseId?: string, since?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        webhooksEventsGet: async (caseId: string, since?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'caseId' is not null or undefined
+            assertParamExists('webhooksEventsGet', 'caseId', caseId)
             const localVarPath = `/webhooks/events`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -134,12 +136,12 @@ export const WebhookEventsApiFp = function(configuration?: Configuration) {
         /**
          * Returns all webhook events dispatched for the given case, scoped to your webhook subscriptions. Results are ordered newest-first.  **Use cases:** - Verify that a specific event (e.g. `case.updated`) fired after a state transition. - Inspect the exact payload delivered on each attempt. - Find the event ID to replay via `POST /webhooks/events/{id}/replay`.  **Filtering:** - `caseId` (required): restricts to events for this case. - `since` (optional): only returns events created at or after this ISO 8601 timestamp.  **Note:** Only events for your subscriptions are returned — events from other creditors\' subscriptions are never exposed.  **Retention:** event payloads are kept for 28 days. After that the event is still listed, with an empty `payload`, and can no longer be replayed.
          * @summary List webhook events dispatched for a case.
-         * @param {string} [caseId] 
+         * @param {string} caseId 
          * @param {string} [since] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async webhooksEventsGet(caseId?: string, since?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<DebituraWebExternalCustomerAPIModelsWebhooksDtosWebhookEventDto>>> {
+        async webhooksEventsGet(caseId: string, since?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<DebituraWebExternalCustomerAPIModelsWebhooksDtosWebhookEventDto>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.webhooksEventsGet(caseId, since, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WebhookEventsApi.webhooksEventsGet']?.[localVarOperationServerIndex]?.url;
@@ -175,7 +177,7 @@ export const WebhookEventsApiFactory = function (configuration?: Configuration, 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        webhooksEventsGet(requestParameters: WebhookEventsApiWebhooksEventsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<Array<DebituraWebExternalCustomerAPIModelsWebhooksDtosWebhookEventDto>> {
+        webhooksEventsGet(requestParameters: WebhookEventsApiWebhooksEventsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<DebituraWebExternalCustomerAPIModelsWebhooksDtosWebhookEventDto>> {
             return localVarFp.webhooksEventsGet(requestParameters.caseId, requestParameters.since, options).then((request) => request(axios, basePath));
         },
         /**
@@ -202,7 +204,7 @@ export interface WebhookEventsApiWebhooksEventsGetRequest {
      * @type {string}
      * @memberof WebhookEventsApiWebhooksEventsGet
      */
-    readonly caseId?: string
+    readonly caseId: string
 
     /**
      * 
@@ -241,7 +243,7 @@ export class WebhookEventsApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof WebhookEventsApi
      */
-    public webhooksEventsGet(requestParameters: WebhookEventsApiWebhooksEventsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public webhooksEventsGet(requestParameters: WebhookEventsApiWebhooksEventsGetRequest, options?: RawAxiosRequestConfig) {
         return WebhookEventsApiFp(this.configuration).webhooksEventsGet(requestParameters.caseId, requestParameters.since, options).then((request) => request(this.axios, this.basePath));
     }
 

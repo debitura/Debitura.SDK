@@ -1,6 +1,6 @@
 {
   "name": "@debitura/debt-collection",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Official Debitura client for the Debt Collection (Customer) API.",
   "author": "Debitura",
   "repository": {

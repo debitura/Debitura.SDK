@@ -1,14 +1,15 @@
 # DebituraDomainModelReceiveablesInvoicesDeclaredCharges
 
+Interest and fees already on the debtor's balance when the case is submitted. The collecting partner sees them as reported and decides what to record. Reporting them does not add them to the principal, the price or the claim. Leave the object out when you have nothing to report.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**total** | **float** |  | [optional] 
-**interest** | **float** |  | [optional] 
-**reminder_fees** | **float** |  | [optional] 
-**collection_costs** | **float** |  | [optional] 
+**total** | **float** | All reported interest and fees in the case currency, including the categories below. Greater than 0, at most two decimal places. | [optional] 
+**interest** | **float** | The part of total that is interest. Leave it out when you do not know it. | [optional] 
+**reminder_fees** | **float** | The part of total that is reminder or late payment fees. Leave it out when you do not know it. | [optional] 
+**collection_costs** | **float** | The part of total that is earlier collection costs. Leave it out when you do not know it. | [optional] 
 
 ## Example
 

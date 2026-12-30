@@ -25,7 +25,7 @@ spec/customer-api.json  ──▶  scripts/generate.mjs  ──▶  /typescript 
 
 - **`spec/customer-api.json`** is the working copy and the build input. It is a committed snapshot of the canonical spec published at `https://docs.debitura.com/openapi/customer-api.json` (served by the Debitura.Docusaurus site — see DEB-4851).
 - **`scripts/generate.mjs`** runs `@openapitools/openapi-generator-cli` for both languages and stamps each package's version + metadata.
-- **Versioning:** the package version **tracks the spec's `info.version`** (normalised to semver — e.g. `v1` → `1.0.0`). A no-op spec edit therefore does not churn a publish.
+- **Versioning:** both packages take their version from `version` in the root `package.json`. Raise it before a release.
 
 ### Regenerate locally
 
