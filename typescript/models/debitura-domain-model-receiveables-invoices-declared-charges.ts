@@ -15,31 +15,31 @@
 
 
 /**
- * 
+ * Interest and fees already on the debtor\'s balance when the case is submitted. The collecting partner sees them as reported and decides what to record. Reporting them does not add them to the principal, the price or the claim. Leave the object out when you have nothing to report.
  * @export
  * @interface DebituraDomainModelReceiveablesInvoicesDeclaredCharges
  */
 export interface DebituraDomainModelReceiveablesInvoicesDeclaredCharges {
     /**
-     * 
+     * All reported interest and fees in the case currency, including the categories below. Greater than 0, at most two decimal places.
      * @type {number}
      * @memberof DebituraDomainModelReceiveablesInvoicesDeclaredCharges
      */
     'total'?: number;
     /**
-     * 
+     * The part of total that is interest. Leave it out when you do not know it.
      * @type {number}
      * @memberof DebituraDomainModelReceiveablesInvoicesDeclaredCharges
      */
     'interest'?: number | null;
     /**
-     * 
+     * The part of total that is reminder or late payment fees. Leave it out when you do not know it.
      * @type {number}
      * @memberof DebituraDomainModelReceiveablesInvoicesDeclaredCharges
      */
     'reminderFees'?: number | null;
     /**
-     * 
+     * The part of total that is earlier collection costs. Leave it out when you do not know it.
      * @type {number}
      * @memberof DebituraDomainModelReceiveablesInvoicesDeclaredCharges
      */

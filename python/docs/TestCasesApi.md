@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 
 # **test_cases_delete**
-> test_cases_delete(tag=tag)
+> test_cases_delete(tag)
 
 Hard-delete all test cases with the given tag.
 
@@ -52,11 +52,11 @@ configuration = debitura_debt_collection.Configuration(
 with debitura_debt_collection.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = debitura_debt_collection.TestCasesApi(api_client)
-    tag = 'tag_example' # str |  (optional)
+    tag = 'tag_example' # str | 
 
     try:
         # Hard-delete all test cases with the given tag.
-        api_instance.test_cases_delete(tag=tag)
+        api_instance.test_cases_delete(tag)
     except Exception as e:
         print("Exception when calling TestCasesApi->test_cases_delete: %s\n" % e)
 ```
@@ -68,7 +68,7 @@ with debitura_debt_collection.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tag** | **str**|  | [optional] 
+ **tag** | **str**|  | 
 
 ### Return type
 

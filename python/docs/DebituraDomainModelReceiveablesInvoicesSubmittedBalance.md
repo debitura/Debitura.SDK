@@ -1,15 +1,16 @@
 # DebituraDomainModelReceiveablesInvoicesSubmittedBalance
 
+The balance as it was submitted. Later corrections, recorded fees, payments and currency conversions do not change it. Returned by the preview and when you read a single case. Create responses and lists leave it out, and so does every response when no interest or fees were reported.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**principal** | **float** |  | [optional] 
-**currency_code** | **str** |  | [optional] 
+**principal** | **float** | The principal at submission, without the reported interest and fees. | [optional] 
+**currency_code** | **str** | The case currency at submission (ISO 4217). | [optional] 
 **declared_charges** | [**DebituraDomainModelReceiveablesInvoicesDeclaredCharges**](DebituraDomainModelReceiveablesInvoicesDeclaredCharges.md) |  | [optional] 
-**statement_balance** | **float** |  | [optional] [readonly] 
-**unclassified** | **float** |  | [optional] [readonly] 
+**statement_balance** | **float** | Principal plus the reported total. Not what the debtor owes on the case. | [optional] [readonly] 
+**unclassified** | **float** | The part of the reported total that no category covers. | [optional] [readonly] 
 
 ## Example
 

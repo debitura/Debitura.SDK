@@ -25,12 +25,12 @@ from typing_extensions import Self
 
 class DebituraDomainModelReceiveablesInvoicesDeclaredCharges(BaseModel):
     """
-    DebituraDomainModelReceiveablesInvoicesDeclaredCharges
+    Interest and fees already on the debtor's balance when the case is submitted. The collecting partner sees them as reported and decides what to record. Reporting them does not add them to the principal, the price or the claim. Leave the object out when you have nothing to report.
     """ # noqa: E501
-    total: Optional[Union[StrictFloat, StrictInt]] = None
-    interest: Optional[Union[StrictFloat, StrictInt]] = None
-    reminder_fees: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="reminderFees")
-    collection_costs: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="collectionCosts")
+    total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="All reported interest and fees in the case currency, including the categories below. Greater than 0, at most two decimal places.")
+    interest: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of total that is interest. Leave it out when you do not know it.")
+    reminder_fees: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of total that is reminder or late payment fees. Leave it out when you do not know it.", alias="reminderFees")
+    collection_costs: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of total that is earlier collection costs. Leave it out when you do not know it.", alias="collectionCosts")
     __properties: ClassVar[List[str]] = ["total", "interest", "reminderFees", "collectionCosts"]
 
     model_config = ConfigDict(

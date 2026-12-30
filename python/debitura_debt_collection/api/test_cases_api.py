@@ -43,7 +43,7 @@ class TestCasesApi:
     @validate_call
     def test_cases_delete(
         self,
-        tag: Optional[StrictStr] = None,
+        tag: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -61,7 +61,7 @@ class TestCasesApi:
 
         Permanently removes all test cases created with the specified tag (and all their child entities) from the database.  **Scoped cleanup:** Each CI pipeline run should create cases with a unique tag (e.g. `suite-run-{uuid}`) and use this endpoint at the end of the run to clean up, without affecting cases from parallel pipeline runs.  **This is a hard-delete.** Rows are removed entirely with no recovery path. This is intentional for CI environments.  **Guards:** - Returns 400 if any matched case is classified as Production. The entire operation is rejected and nothing is deleted. - Returns 400 if the tag query parameter is missing or blank.  **Idempotent:** Returns 204 even if no cases match the tag — no error is raised.
 
-        :param tag:
+        :param tag: (required)
         :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -112,7 +112,7 @@ class TestCasesApi:
     @validate_call
     def test_cases_delete_with_http_info(
         self,
-        tag: Optional[StrictStr] = None,
+        tag: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -130,7 +130,7 @@ class TestCasesApi:
 
         Permanently removes all test cases created with the specified tag (and all their child entities) from the database.  **Scoped cleanup:** Each CI pipeline run should create cases with a unique tag (e.g. `suite-run-{uuid}`) and use this endpoint at the end of the run to clean up, without affecting cases from parallel pipeline runs.  **This is a hard-delete.** Rows are removed entirely with no recovery path. This is intentional for CI environments.  **Guards:** - Returns 400 if any matched case is classified as Production. The entire operation is rejected and nothing is deleted. - Returns 400 if the tag query parameter is missing or blank.  **Idempotent:** Returns 204 even if no cases match the tag — no error is raised.
 
-        :param tag:
+        :param tag: (required)
         :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -181,7 +181,7 @@ class TestCasesApi:
     @validate_call
     def test_cases_delete_without_preload_content(
         self,
-        tag: Optional[StrictStr] = None,
+        tag: StrictStr,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -199,7 +199,7 @@ class TestCasesApi:
 
         Permanently removes all test cases created with the specified tag (and all their child entities) from the database.  **Scoped cleanup:** Each CI pipeline run should create cases with a unique tag (e.g. `suite-run-{uuid}`) and use this endpoint at the end of the run to clean up, without affecting cases from parallel pipeline runs.  **This is a hard-delete.** Rows are removed entirely with no recovery path. This is intentional for CI environments.  **Guards:** - Returns 400 if any matched case is classified as Production. The entire operation is rejected and nothing is deleted. - Returns 400 if the tag query parameter is missing or blank.  **Idempotent:** Returns 204 even if no cases match the tag — no error is raised.
 
-        :param tag:
+        :param tag: (required)
         :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

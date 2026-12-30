@@ -34,11 +34,13 @@ export const TestCasesApiAxiosParamCreator = function (configuration?: Configura
         /**
          * Permanently removes all test cases created with the specified tag (and all their child entities) from the database.  **Scoped cleanup:** Each CI pipeline run should create cases with a unique tag (e.g. `suite-run-{uuid}`) and use this endpoint at the end of the run to clean up, without affecting cases from parallel pipeline runs.  **This is a hard-delete.** Rows are removed entirely with no recovery path. This is intentional for CI environments.  **Guards:** - Returns 400 if any matched case is classified as Production. The entire operation is rejected and nothing is deleted. - Returns 400 if the tag query parameter is missing or blank.  **Idempotent:** Returns 204 even if no cases match the tag — no error is raised.
          * @summary Hard-delete all test cases with the given tag.
-         * @param {string} [tag] 
+         * @param {string} tag 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        testCasesDelete: async (tag?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        testCasesDelete: async (tag: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'tag' is not null or undefined
+            assertParamExists('testCasesDelete', 'tag', tag)
             const localVarPath = `/test/cases`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -172,11 +174,11 @@ export const TestCasesApiFp = function(configuration?: Configuration) {
         /**
          * Permanently removes all test cases created with the specified tag (and all their child entities) from the database.  **Scoped cleanup:** Each CI pipeline run should create cases with a unique tag (e.g. `suite-run-{uuid}`) and use this endpoint at the end of the run to clean up, without affecting cases from parallel pipeline runs.  **This is a hard-delete.** Rows are removed entirely with no recovery path. This is intentional for CI environments.  **Guards:** - Returns 400 if any matched case is classified as Production. The entire operation is rejected and nothing is deleted. - Returns 400 if the tag query parameter is missing or blank.  **Idempotent:** Returns 204 even if no cases match the tag — no error is raised.
          * @summary Hard-delete all test cases with the given tag.
-         * @param {string} [tag] 
+         * @param {string} tag 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async testCasesDelete(tag?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async testCasesDelete(tag: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.testCasesDelete(tag, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TestCasesApi.testCasesDelete']?.[localVarOperationServerIndex]?.url;
@@ -226,7 +228,7 @@ export const TestCasesApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        testCasesDelete(requestParameters: TestCasesApiTestCasesDeleteRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+        testCasesDelete(requestParameters: TestCasesApiTestCasesDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.testCasesDelete(requestParameters.tag, options).then((request) => request(axios, basePath));
         },
         /**
@@ -263,7 +265,7 @@ export interface TestCasesApiTestCasesDeleteRequest {
      * @type {string}
      * @memberof TestCasesApiTestCasesDelete
      */
-    readonly tag?: string
+    readonly tag: string
 }
 
 /**
@@ -316,7 +318,7 @@ export class TestCasesApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TestCasesApi
      */
-    public testCasesDelete(requestParameters: TestCasesApiTestCasesDeleteRequest = {}, options?: RawAxiosRequestConfig) {
+    public testCasesDelete(requestParameters: TestCasesApiTestCasesDeleteRequest, options?: RawAxiosRequestConfig) {
         return TestCasesApiFp(this.configuration).testCasesDelete(requestParameters.tag, options).then((request) => request(this.axios, this.basePath));
     }
 

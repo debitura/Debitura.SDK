@@ -26,13 +26,13 @@ from typing_extensions import Self
 
 class DebituraDomainModelReceiveablesInvoicesSubmittedBalance(BaseModel):
     """
-    DebituraDomainModelReceiveablesInvoicesSubmittedBalance
+    The balance as it was submitted. Later corrections, recorded fees, payments and currency conversions do not change it. Returned by the preview and when you read a single case. Create responses and lists leave it out, and so does every response when no interest or fees were reported.
     """ # noqa: E501
-    principal: Optional[Union[StrictFloat, StrictInt]] = None
-    currency_code: Optional[StrictStr] = Field(default=None, alias="currencyCode")
+    principal: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The principal at submission, without the reported interest and fees.")
+    currency_code: Optional[StrictStr] = Field(default=None, description="The case currency at submission (ISO 4217).", alias="currencyCode")
     declared_charges: Optional[DebituraDomainModelReceiveablesInvoicesDeclaredCharges] = Field(default=None, alias="declaredCharges")
-    statement_balance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="statementBalance")
-    unclassified: Optional[Union[StrictFloat, StrictInt]] = None
+    statement_balance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Principal plus the reported total. Not what the debtor owes on the case.", alias="statementBalance")
+    unclassified: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of the reported total that no category covers.")
     __properties: ClassVar[List[str]] = ["principal", "currencyCode", "declaredCharges", "statementBalance", "unclassified"]
 
     model_config = ConfigDict(

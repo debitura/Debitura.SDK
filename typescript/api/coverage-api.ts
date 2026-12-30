@@ -81,7 +81,7 @@ export const CoverageApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura\'s public pricing calculator. It does not apply your account\'s own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
          * @summary Estimate coverage for a claim (no API key)
-         * @param {string} [country] Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. \&#39;DE\&#39;, \&#39;DEU\&#39;, \&#39;Germany\&#39;).
+         * @param {string} country Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. \&#39;DE\&#39;, \&#39;DEU\&#39;, \&#39;Germany\&#39;).
          * @param {string} [stateName] State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
          * @param {string} [jurisdictionId] Optional jurisdiction id; must agree with stateName when both are given.
          * @param {string} [debtorType] \&#39;Company\&#39; or \&#39;Private\&#39;.
@@ -91,7 +91,9 @@ export const CoverageApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        coverageEstimateGet: async (country?: string, stateName?: string, jurisdictionId?: string, debtorType?: string, amount?: string, currencyCode?: string, daysOverdue?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        coverageEstimateGet: async (country: string, stateName?: string, jurisdictionId?: string, debtorType?: string, amount?: string, currencyCode?: string, daysOverdue?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'country' is not null or undefined
+            assertParamExists('coverageEstimateGet', 'country', country)
             const localVarPath = `/coverage/estimate`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -224,12 +226,14 @@ export const CoverageApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
          * @summary [DEPRECATED] Search for jurisdiction coverage
-         * @param {string} [q] 
+         * @param {string} q 
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        coverageSearchGet: async (q?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        coverageSearchGet: async (q: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'q' is not null or undefined
+            assertParamExists('coverageSearchGet', 'q', q)
             const localVarPath = `/coverage/search`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -267,12 +271,14 @@ export const CoverageApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
          * @summary [DEPRECATED] Search for jurisdiction coverage
-         * @param {string} [q] 
+         * @param {string} q 
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        coverageSearchGet_1: async (q?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        coverageSearchGet_1: async (q: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'q' is not null or undefined
+            assertParamExists('coverageSearchGet_1', 'q', q)
             const localVarPath = `/coverage/:search`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -333,7 +339,7 @@ export const CoverageApiFp = function(configuration?: Configuration) {
         /**
          * **General estimate of whether Debitura can collect a claim, and from what amount. No API key required.**  The same estimate as Debitura\'s public pricing calculator. It does not apply your account\'s own arrangements and is not a quote: use POST /coverage/check-eligibility with your API key for the partner and power-of-attorney status of a real case.  Debtors in Iran, North Korea, Cuba, Russia and Belarus are answered `Unavailable`.
          * @summary Estimate coverage for a claim (no API key)
-         * @param {string} [country] Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. \&#39;DE\&#39;, \&#39;DEU\&#39;, \&#39;Germany\&#39;).
+         * @param {string} country Required. Debtor country: exact English name or ISO alpha-2/alpha-3 code (e.g. \&#39;DE\&#39;, \&#39;DEU\&#39;, \&#39;Germany\&#39;).
          * @param {string} [stateName] State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
          * @param {string} [jurisdictionId] Optional jurisdiction id; must agree with stateName when both are given.
          * @param {string} [debtorType] \&#39;Company\&#39; or \&#39;Private\&#39;.
@@ -343,7 +349,7 @@ export const CoverageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async coverageEstimateGet(country?: string, stateName?: string, jurisdictionId?: string, debtorType?: string, amount?: string, currencyCode?: string, daysOverdue?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO>> {
+        async coverageEstimateGet(country: string, stateName?: string, jurisdictionId?: string, debtorType?: string, amount?: string, currencyCode?: string, daysOverdue?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.coverageEstimateGet(country, stateName, jurisdictionId, debtorType, amount, currencyCode, daysOverdue, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CoverageApi.coverageEstimateGet']?.[localVarOperationServerIndex]?.url;
@@ -377,12 +383,12 @@ export const CoverageApiFp = function(configuration?: Configuration) {
         /**
          * ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
          * @summary [DEPRECATED] Search for jurisdiction coverage
-         * @param {string} [q] 
+         * @param {string} q 
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        async coverageSearchGet(q?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO>> {
+        async coverageSearchGet(q: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.coverageSearchGet(q, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CoverageApi.coverageSearchGet']?.[localVarOperationServerIndex]?.url;
@@ -391,12 +397,12 @@ export const CoverageApiFp = function(configuration?: Configuration) {
         /**
          * ⚠️ **DEPRECATED:** Use POST /coverage/check-eligibility instead.
          * @summary [DEPRECATED] Search for jurisdiction coverage
-         * @param {string} [q] 
+         * @param {string} q 
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        async coverageSearchGet_1(q?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO>> {
+        async coverageSearchGet_1(q: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.coverageSearchGet_1(q, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CoverageApi.coverageSearchGet_1']?.[localVarOperationServerIndex]?.url;
@@ -429,7 +435,7 @@ export const CoverageApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        coverageEstimateGet(requestParameters: CoverageApiCoverageEstimateGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO> {
+        coverageEstimateGet(requestParameters: CoverageApiCoverageEstimateGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageEstimateApiDTO> {
             return localVarFp.coverageEstimateGet(requestParameters.country, requestParameters.stateName, requestParameters.jurisdictionId, requestParameters.debtorType, requestParameters.amount, requestParameters.currencyCode, requestParameters.daysOverdue, options).then((request) => request(axios, basePath));
         },
         /**
@@ -459,7 +465,7 @@ export const CoverageApiFactory = function (configuration?: Configuration, baseP
          * @deprecated
          * @throws {RequiredError}
          */
-        coverageSearchGet(requestParameters: CoverageApiCoverageSearchGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO> {
+        coverageSearchGet(requestParameters: CoverageApiCoverageSearchGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO> {
             return localVarFp.coverageSearchGet(requestParameters.q, options).then((request) => request(axios, basePath));
         },
         /**
@@ -470,7 +476,7 @@ export const CoverageApiFactory = function (configuration?: Configuration, baseP
          * @deprecated
          * @throws {RequiredError}
          */
-        coverageSearchGet_1(requestParameters: CoverageApiCoverageSearchGet0Request = {}, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO> {
+        coverageSearchGet_1(requestParameters: CoverageApiCoverageSearchGet0Request, options?: RawAxiosRequestConfig): AxiosPromise<DebituraWebExternalCustomerAPIModelsCoveragesCoverageItemApiDTO> {
             return localVarFp.coverageSearchGet_1(requestParameters.q, options).then((request) => request(axios, basePath));
         },
     };
@@ -501,7 +507,7 @@ export interface CoverageApiCoverageEstimateGetRequest {
      * @type {string}
      * @memberof CoverageApiCoverageEstimateGet
      */
-    readonly country?: string
+    readonly country: string
 
     /**
      * State or region name, or a US two-letter state code. Needed when the country has several jurisdictions.
@@ -571,7 +577,7 @@ export interface CoverageApiCoverageSearchGetRequest {
      * @type {string}
      * @memberof CoverageApiCoverageSearchGet
      */
-    readonly q?: string
+    readonly q: string
 }
 
 /**
@@ -585,7 +591,7 @@ export interface CoverageApiCoverageSearchGet0Request {
      * @type {string}
      * @memberof CoverageApiCoverageSearchGet0
      */
-    readonly q?: string
+    readonly q: string
 }
 
 /**
@@ -615,7 +621,7 @@ export class CoverageApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof CoverageApi
      */
-    public coverageEstimateGet(requestParameters: CoverageApiCoverageEstimateGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public coverageEstimateGet(requestParameters: CoverageApiCoverageEstimateGetRequest, options?: RawAxiosRequestConfig) {
         return CoverageApiFp(this.configuration).coverageEstimateGet(requestParameters.country, requestParameters.stateName, requestParameters.jurisdictionId, requestParameters.debtorType, requestParameters.amount, requestParameters.currencyCode, requestParameters.daysOverdue, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -651,7 +657,7 @@ export class CoverageApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof CoverageApi
      */
-    public coverageSearchGet(requestParameters: CoverageApiCoverageSearchGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public coverageSearchGet(requestParameters: CoverageApiCoverageSearchGetRequest, options?: RawAxiosRequestConfig) {
         return CoverageApiFp(this.configuration).coverageSearchGet(requestParameters.q, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -664,7 +670,7 @@ export class CoverageApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof CoverageApi
      */
-    public coverageSearchGet_1(requestParameters: CoverageApiCoverageSearchGet0Request = {}, options?: RawAxiosRequestConfig) {
+    public coverageSearchGet_1(requestParameters: CoverageApiCoverageSearchGet0Request, options?: RawAxiosRequestConfig) {
         return CoverageApiFp(this.configuration).coverageSearchGet_1(requestParameters.q, options).then((request) => request(this.axios, this.basePath));
     }
 }
