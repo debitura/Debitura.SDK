@@ -8,7 +8,7 @@ Debitura connects you with trusted, local debt collection firms in the debtor's 
 - **Full docs & guides:** https://docs.debitura.com
 - **Source:** https://github.com/debitura/Debitura.SDK (`/python`)
 
-This package is **generated from the OpenAPI spec** with [openapi-generator](https://openapi-generator.tech). The package version tracks the spec's `info.version`. Do not edit the generated files by hand — change the spec and regenerate.
+This package is **generated from the OpenAPI spec** with [openapi-generator](https://openapi-generator.tech). Do not edit the generated files by hand — change the spec and regenerate.
 
 ## Install
 
@@ -30,7 +30,7 @@ from debitura_debt_collection import Configuration, ApiClient
 from debitura_debt_collection.api.cases_api import CasesApi
 
 config = Configuration(
-    host="https://api.debitura.com",  # your assigned Customer API base URL
+    host="https://customer-api.debitura.com",  # the Customer API
 )
 # The 'ApiKey' scheme is sent as the `XApiKey` header.
 config.api_key["ApiKey"] = os.environ["DEBITURA_API_KEY"]
@@ -49,7 +49,7 @@ from debitura_debt_collection.models import (
     DebituraWebExternalApiContractsV1CasesRequestsPreviewDebtorDto as PreviewDebtor,
 )
 
-config = Configuration(host="https://api.debitura.com")
+config = Configuration(host="https://customer-api.debitura.com")
 config.api_key["ApiKey"] = os.environ["DEBITURA_API_KEY"]
 
 with ApiClient(config) as client:

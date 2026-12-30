@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "debitura-debt-collection"
 homepage = "https://www.debitura.com/integration/debt-collection-api"
-version = "1.0.0"
+version = "1.1.0"
 description = "Official Debitura client for the Debt Collection (Customer) API."
 authors = ["Debitura Support <contact@debitura.com>"]
 license = "MIT"

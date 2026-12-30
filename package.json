@@ -1,5 +1,6 @@
 {
   "name": "debitura-sdk-build",
+  "version": "1.1.0",
   "private": true,
   "description": "Build tooling for the Debitura Customer API SDKs (not published). Generates @debitura/debt-collection (npm) and debitura-debt-collection (PyPI) from spec/customer-api.json.",
   "scripts": {
