@@ -103,14 +103,12 @@ function patchPackageJson() {
     "openapi",
   ];
   pkg.publishConfig = { access: "public" };
-  // axios 1.19.0 changed the return type of `request()` to AxiosResponseResult
-  // and exposed a `unique symbol` in its public types. The typescript-axios
-  // template predates that: `createRequestFunction` in common.ts has no return
-  // annotation, so with `declaration: true` tsc cannot name the inferred type
-  // and fails with TS2527 — breaking `npm run build`, and with it the `prepare`
-  // script, the generate workflow, and the npm half of publish.yml.
-  // Cap the range until the generator template supports axios >= 1.19.
-  pkg.dependencies = { ...pkg.dependencies, axios: ">=1.6.1 <1.19.0" };
+  // Rule: customers get axios 1.22.0 or newer.
+  // Why: 1.22.0 is the first version without known security advisories. The .d.ts files we publish also name
+  //   axios's `AxiosResponseDefault` type, which only exists from 1.21.0 (1.19 and 1.20 do not compile at all).
+  // Breaks if: the minimum goes below 1.21.0. Our own build still passes, because it installs the newest axios,
+  //   but a customer whose app has an older axios gets type errors from our package.
+  pkg.dependencies = { ...pkg.dependencies, axios: "^1.22.0" };
   writeFileSync(p, JSON.stringify(pkg, null, 2) + "\n");
   console.log("Patched typescript/package.json metadata.");
 }
@@ -133,6 +131,7 @@ function generatePython() {
   // the curated metadata must be stamped there too (pyproject alone is not
   // authoritative for the shipped sdist/wheel).
   patchSetupPy();
+  patchUrllib3Range();
   // Ship the MIT license inside the sdist (referenced via license_files).
   copyLicense("python");
   normalizePythonManifest();
@@ -231,6 +230,24 @@ function patchSetupPy() {
 
   writeFileSync(p, py);
   console.log("Patched python/setup.py metadata + license.");
+}
+
+// Rule: the Python client accepts every urllib3 from 1.25.3 up to, but not including, 3.0.0.
+// Why: generator 7.6.0 writes "< 2.1.0", and every version below that has known security advisories. The minimum
+//   stays low on purpose: the fixed versions need Python 3.10, so requiring them would make the package impossible
+//   to install on Python 3.8 and 3.9.
+// Breaks if: a new generator version writes the line differently. Generation then stops here, instead of
+//   publishing the generator's own limit again.
+function patchUrllib3Range() {
+  const line = /^(\s*"?urllib3 (?:= ")?)>= [\d.]+(?:, < [\d.]+)?(?="|$)/m;
+  // setup.py decides what the published package requires; the other two are kept equal to it.
+  for (const file of ["setup.py", "requirements.txt", "pyproject.toml"]) {
+    const p = resolve(ROOT, "python", file);
+    const text = readFileSync(p, "utf8");
+    if (!line.test(text)) throw new Error(`No recognisable urllib3 requirement in python/${file}.`);
+    writeFileSync(p, text.replace(line, "$1>= 1.25.3, < 3.0.0"));
+  }
+  console.log("Patched the urllib3 range in setup.py, requirements.txt and pyproject.toml.");
 }
 
 const which = process.argv[2];
