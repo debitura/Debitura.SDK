@@ -103,11 +103,11 @@ function patchPackageJson() {
     "openapi",
   ];
   pkg.publishConfig = { access: "public" };
-  // Rule: customers get axios 1.22.0 or newer.
-  // Why: 1.22.0 is the first version without known security advisories. The .d.ts files we publish also name
-  //   axios's `AxiosResponseDefault` type, which only exists from 1.21.0 (1.19 and 1.20 do not compile at all).
-  // Breaks if: the minimum goes below 1.21.0. Our own build still passes, because it installs the newest axios,
-  //   but a customer whose app has an older axios gets type errors from our package.
+  // Rule: our package brings axios 1.22.0 or newer.
+  // Why: 1.22.0 is the first version without known security advisories. The .d.ts files we publish are also
+  //   written with the axios types of that generation, and 1.19 and 1.20 cannot build this client at all (TS2527).
+  // Breaks if: the minimum is lowered. Our own build still passes, because it installs the newest axios, but a
+  //   customer whose app pins an axios below 1.19 gets type errors from our package.
   pkg.dependencies = { ...pkg.dependencies, axios: "^1.22.0" };
   writeFileSync(p, JSON.stringify(pkg, null, 2) + "\n");
   console.log("Patched typescript/package.json metadata.");
@@ -236,10 +236,10 @@ function patchSetupPy() {
 // Why: generator 7.6.0 writes "< 2.1.0", and every version below that has known security advisories. The minimum
 //   stays low on purpose: the fixed versions need Python 3.10, so requiring them would make the package impossible
 //   to install on Python 3.8 and 3.9.
-// Breaks if: a new generator version writes the line differently. Generation then stops here, instead of
-//   publishing the generator's own limit again.
+// Breaks if: a new generator version writes the line differently or needs a newer minimum. Generation then stops
+//   here, instead of publishing the generator's own limit or a minimum its code no longer supports.
 function patchUrllib3Range() {
-  const line = /^(\s*"?urllib3 (?:= ")?)>= [\d.]+(?:, < [\d.]+)?(?="|$)/m;
+  const line = /^(\s*"?urllib3 (?:= ")?)>= 1\.25\.3(?:, < [\d.]+)?(?="|$)/m;
   // setup.py decides what the published package requires; the other two are kept equal to it.
   for (const file of ["setup.py", "requirements.txt", "pyproject.toml"]) {
     const p = resolve(ROOT, "python", file);
